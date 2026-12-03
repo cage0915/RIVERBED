@@ -2000,7 +2000,7 @@
         };
 
         const regionChoice = (regionId: string, label: string) =>
-            `<button class="dev-mountain-dropdown-choice" type="button" role="option" aria-selected="${String(currentRegionId === regionId)}" data-region-id="${escapeHtml(regionId)}">${escapeHtml(label)}<span class="dev-mountain-dropdown-count">${mountainsInRegion(regionId).length}</span></button>`;
+            `<button class="dev-mountain-dropdown-choice" type="button" role="option" aria-selected="${String(filterRegionId === regionId)}" data-region-id="${escapeHtml(regionId)}">${escapeHtml(label)}<span class="dev-mountain-dropdown-count">${mountainsInRegion(regionId).length}</span></button>`;
 
         /** Pins the current mountain to a region. The pin stays visible on the region it is in; on the others it shows on hover. */
         const regionPin = (regionId: string, label: string) => {
@@ -2035,7 +2035,8 @@
         };
 
         const renderRegionTrigger = () => {
-            regionTriggerLabel.textContent = managerData?.regions[currentRegionId]?.label ?? "Unassigned";
+            // The trigger names the listed region; the pin marks the current mountain's.
+            regionTriggerLabel.textContent = managerData?.regions[filterRegionId]?.label ?? "Unassigned";
             const region = managerData?.regions[currentRegionId];
             saveRegionRangeButton.disabled = !region;
             saveRegionRangeButton.title = region
@@ -2087,16 +2088,15 @@
             renderRegionTrigger();
         };
 
-        /** Assigns the current mountain and keeps the Mountain dropdown on the same region. */
+        /** Assigns the current mountain and lists the region it ends up in, which is its family's when it has one. */
         const chooseRegion = (regionId: string) => {
             assignRegion(regionId);
-            filterRegion(regionId);
+            filterRegion(currentMountain ? listedRegionId(currentMountain) : regionId);
         };
 
-        /** Lists a region's mountains without touching the current one, and opens the first
-            unless the current mountain is already listed there. Picking Unassigned uses this:
-            assigning it would strip the current mountain's region and leave a draft that cannot
-            be saved, when the point is to find a mountain that still needs one. */
+        /** Lists a region's mountains without touching the current one's region, and opens the
+            first unless the current mountain is already listed there. Picking a region row does
+            this; only its pin assigns the current mountain to the region. */
         const showRegion = (regionId: string) => {
             filterRegion(regionId);
             const mountains = listedMountains();
@@ -3353,9 +3353,9 @@
                     )?.focus();
                     return;
                 default:
+                    // Only the pin moves the mountain; the row just lists that region.
                     closeRegionMenu(true);
-                    if (regionId) chooseRegion(regionId);
-                    else showRegion(regionId);
+                    showRegion(regionId);
             }
         });
 

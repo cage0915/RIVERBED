@@ -1536,23 +1536,24 @@ test("covered client scripts do not retain after-swap initializers", () => {
     );
 });
 
-test("mountain manager region picker assigns the displayed region", () => {
+test("mountain manager region picker browses on a row and assigns only on the pin", () => {
     const manager = readProjectFile("src/components/MountainDevTool.astro");
 
+    // The trigger names the listed region; the pin marks the current mountain's.
     assert.match(
         manager,
-        /regionTriggerLabel\.textContent = managerData\?\.regions\[currentRegionId\]\?\.label/,
+        /regionTriggerLabel\.textContent = managerData\?\.regions\[filterRegionId\]\?\.label/,
     );
+    // A family member stays in its family's region, so the list follows where it ends up.
     assert.match(
         manager,
-        /const chooseRegion = \(regionId: string\) => \{\s*assignRegion\(regionId\);\s*filterRegion\(regionId\);/,
+        /const chooseRegion = \(regionId: string\) => \{\s*assignRegion\(regionId\);\s*filterRegion\(currentMountain \? listedRegionId\(currentMountain\) : regionId\);/,
     );
     assert.match(manager, /case "pin":\s*chooseRegion\(regionId\);/);
-    // Unassigned only browses, so finding an unassigned mountain never strips
-    // the current one of its region.
+    // A row only lists its region, so browsing never moves the current mountain.
     assert.match(
         manager,
-        /default:\s*closeRegionMenu\(true\);\s*if \(regionId\) chooseRegion\(regionId\);\s*else showRegion\(regionId\);/,
+        /default:[^]*?closeRegionMenu\(true\);\s*showRegion\(regionId\);\s*\}/,
     );
 });
 
