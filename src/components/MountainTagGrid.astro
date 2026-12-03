@@ -579,18 +579,31 @@ const sortedGroups = groups.map((group) => ({
             display: flex;
         }
 
+        /* Phones show names and heights 1.2 times larger. */
+        .mountain-tag-card__overlay h3 {
+            font-size: clamp(0.78rem, 10.8cqw, 1.5rem);
+        }
+
+        .mountain-tag-card__overlay p {
+            font-size: clamp(0.66rem, 7.2cqw, 1.2rem);
+        }
+
+        .mountain-tag-card__overlay p span {
+            font-size: clamp(0.54rem, 4.8cqw, 0.78rem);
+        }
+
         .mountain-tag-card--without-cover .mountain-tag-card__overlay {
             padding: 0.35rem;
         }
 
         .mountain-tag-card--without-cover .mountain-tag-card__overlay h3 {
-            font-size: 0.65rem;
+            font-size: 0.78rem;
             letter-spacing: 0.02em;
         }
 
         .mountain-tag-card--without-cover .mountain-tag-card__overlay p {
             margin-top: 0.25rem;
-            font-size: 0.55rem;
+            font-size: 0.66rem;
         }
     }
 </style>
