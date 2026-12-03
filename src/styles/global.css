@@ -26,6 +26,8 @@
    variables directly. `static` keeps them in the output even where only
    component styles use them.
      page … surface-2   backgrounds, from the page up to raised panels
+     panel              a mountain's map, contour and panorama: one step off
+                        the page, darker in the light theme, lighter in dark
      fg-strong … faint  text, brightest to faintest
      line-*             borders
      divider            horizontal rules between sections
@@ -41,6 +43,7 @@
   --color-page: #121212;
   --color-surface: #1a1a1a;
   --color-surface-2: #27272a;
+  --color-panel: #28282a;
 
   --color-fg-strong: #ffffff;
   --color-fg: #f4f4f5;
@@ -82,6 +85,7 @@
   --color-page: #e4e4e7;
   --color-surface: #d4d4d8;
   --color-surface-2: #c4c4cc;
+  --color-panel: #d4d4d8;
 
   --color-fg-strong: #09090b;
   --color-fg: #18181b;
