@@ -990,7 +990,8 @@
     .dev-mountain-photos h3 { margin: 0; color: #334155; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; }
     .dev-mountain-photos__count { color: #64748b; font-size: 0.68rem; }
     .dev-mountain-photos__list { display: grid; gap: 0.5rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }
-    .dev-mountain-photos__list li { position: relative; }
+    .dev-mountain-photos__frame { position: relative; }
+    .dev-mountain-photos__frame:hover > .tags-overlay { opacity: 1; }
     .dev-mountain-photos__list img { display: block; width: 100%; height: auto; }
     .dev-mountain-photos__album { margin: 0.25rem 0 0; color: #64748b; font-size: 0.62rem; letter-spacing: 0.04em; }
     .dev-mountain-photos__empty { margin: 0.75rem 0 0; color: #64748b; font-size: 0.72rem; }
@@ -1000,6 +1001,7 @@
         position: absolute;
         top: 0.75rem;
         right: 0.75rem;
+        z-index: 20;
         padding: 0.45rem 0.7rem;
         border: 1px solid rgb(255 255 255 / 0.12);
         border-radius: 999px;
@@ -1346,7 +1348,16 @@
             width?: number;
             height?: number;
             color?: string;
+            tags: Array<MountainRef & { x: number; y: number }>;
         };
+        /** A photo's tags in the markup PhotoTags.astro draws. Their look comes
+            from DevTool.astro's global sheet, which SiteDevTools always loads
+            alongside the manager. */
+        const photoTagsHtml = (tags: CoverPhoto["tags"]) => tags.length === 0
+            ? ""
+            : `<div class="tags-overlay">${tags.map((tag) =>
+                `<div class="tag-marker" style="left: ${Number(tag.x)}%; top: ${Number(tag.y)}%;"><div class="tag-content"><div class="tag-line"></div><a href="${escapeHtml(mountainTagHref(tag))}" class="tag-link"><span class="tag-name">${escapeHtml(tag.name)}</span></a></div></div>`,
+            ).join("")}</div>`;
         /** Which mountain the photo list shows, so reloading the same mountain keeps it. */
         let photosMountainKey = "";
         let photosRequest: AbortController | null = null;
@@ -1392,7 +1403,7 @@
                     // As Photo.astro does: the local copy in development, else the published one.
                     const encodedKey = photo.assetKey.split("/").map(encodeURIComponent).join("/");
                     const fallback = `this.onerror=null; this.src='${R2_DOMAIN}/${encodedKey}';`;
-                    return `<li><img src="${escapeHtml(getThumbnailUrl(encodedKey, 1100))}" onerror="${escapeHtml(fallback)}" alt=""${size}${background} loading="lazy" decoding="async"><button class="dev-mountain-cover-choice" type="button" data-cover-key="${escapeHtml(photo.assetKey)}"></button><p class="dev-mountain-photos__album">${escapeHtml(photo.albumTitle)}</p></li>`;
+                    return `<li><div class="dev-mountain-photos__frame"><img src="${escapeHtml(getThumbnailUrl(encodedKey, 1100))}" onerror="${escapeHtml(fallback)}" alt=""${size}${background} loading="lazy" decoding="async">${photoTagsHtml(photo.tags)}<button class="dev-mountain-cover-choice" type="button" data-cover-key="${escapeHtml(photo.assetKey)}"></button></div><p class="dev-mountain-photos__album">${escapeHtml(photo.albumTitle)}</p></li>`;
                 }).join("");
                 photosCount.textContent = String(photos.length);
                 photosEmpty.hidden = photos.length > 0;

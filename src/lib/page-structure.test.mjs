@@ -42,14 +42,14 @@ test('production configuration builds static pages without a Workers runtime', (
 test('mountain navigation uses the static yama tag route hierarchy', () => {
     const mountainGrid = readProjectFile('src/components/MountainTagGrid.astro');
     const folderPage = readProjectFile('src/pages/[folder]/index.astro');
-    const photo = readProjectFile('src/components/Photo.astro');
+    const photoTags = readProjectFile('src/components/PhotoTags.astro');
     const devTool = readDevToolSource();
     const mountainDevTool = readProjectFile('src/components/MountainDevTool.astro');
     const siteDevTools = readProjectFile('src/components/SiteDevTools.astro');
     const mountainMap = readProjectFile('src/components/MountainMap.astro');
 
     assert.match(folderPage, /href=[{]["']\/yama\/tags["'][}]/);
-    for (const source of [mountainGrid, photo, devTool, mountainDevTool, mountainMap]) {
+    for (const source of [mountainGrid, photoTags, devTool, mountainDevTool, mountainMap]) {
         assert.doesNotMatch(source, /\/tags\/\$\{/);
         assert.match(source, /mountainTagHref/);
     }
@@ -687,19 +687,11 @@ test('mobile album media is full bleed while captions keep the content gutter', 
 });
 
 test('tagged photos reveal tags without a grey image overlay on hover or touch', () => {
-    const photo = readProjectFile('src/components/Photo.astro');
+    const photoTags = readProjectFile('src/components/PhotoTags.astro');
     const devTool = readDevToolSource();
 
-    assert.match(photo, /\.photo-wrapper:hover \.tags-overlay\s*\{\s*opacity:\s*1/);
-    assert.match(photo, /\.photo-wrapper\.show-info \.tags-overlay\s*\{\s*opacity:\s*1/);
-    assert.doesNotMatch(
-        photo,
-        /\.photo-wrapper:hover \.tags-overlay\s*\{[^}]*background:/,
-    );
-    assert.doesNotMatch(
-        photo,
-        /\.photo-wrapper\.show-info \.tags-overlay\s*\{[^}]*background:/,
-    );
+    assert.match(photoTags, /:global\(:hover\) > \.tags-overlay\s*\{\s*opacity:\s*1;\s*\}/);
+    assert.match(photoTags, /:global\(\.show-info\) > \.tags-overlay\s*\{\s*opacity:\s*1;\s*\}/);
     assert.doesNotMatch(
         devTool,
         /\.photo-wrapper:hover \.tags-overlay,[\s\S]*?\.photo-wrapper\.show-info \.tags-overlay\s*\{[^}]*background:/,

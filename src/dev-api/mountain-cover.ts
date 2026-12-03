@@ -27,6 +27,7 @@ export const GET: APIRoute = async ({ url }) => {
             width: photo.width,
             height: photo.height,
             color: photo.color,
+            tags: photo.tags,
         })),
     });
 };

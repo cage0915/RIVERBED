@@ -2,6 +2,7 @@
 import Layout from "../../../../layouts/Layout.astro";
 import Row from "../../../../components/Row.astro";
 import Photo from "../../../../components/Photo.astro";
+import PhotoTags from "../../../../components/PhotoTags.astro";
 import MountainProfile from "../../../../components/MountainProfile.astro";
 // Mountain details and tagged albums use light, medium and bold CJK faces.
 import "@fontsource/noto-sans-jp/300.css";
@@ -201,6 +202,7 @@ function chunkArray<T>(array: T[], size: number): T[][] {
                             : undefined
                     }
                 />
+                <PhotoTags tags={representativePhoto?.tags ?? []} />
             </figure>
         )}
         {mountain && isDev && (
@@ -287,11 +289,12 @@ function chunkArray<T>(array: T[], size: number): T[][] {
 </Layout>
 
 <style>
+    /* No overflow clipping: tag names near the top edge reach past it, as on
+       every other photo. */
     .mountain-representative-photo {
         position: relative;
         width: 100%;
         margin: -1.5rem 0 4rem;
-        overflow: hidden;
     }
 
     .mountain-cover-choice {
@@ -545,6 +548,10 @@ function chunkArray<T>(array: T[], size: number): T[][] {
                             delete coverImage.dataset.loaded;
                             coverImage.src = sourceUrl;
                         }
+                        // And the entry's tags, which the cover shows too.
+                        figure.querySelector(".tags-overlay")?.remove();
+                        const sourceTags = entry.querySelector(".tags-overlay");
+                        if (sourceTags) figure.append(sourceTags.cloneNode(true));
                     }
 
                     history.scrollRestoration = "manual";
