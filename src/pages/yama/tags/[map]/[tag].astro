@@ -177,6 +177,33 @@ function chunkArray<T>(array: T[], size: number): T[][] {
             </div>
         </a>
         <button
+            class="tag-page-tags-toggle group text-subtle max-md:text-fg-soft hover:text-fg-strong transition-all duration-(--duration-moderate) ease-emphasized"
+            id="toggle-all-tags"
+            aria-label="Toggle all photo tags"
+            aria-pressed="false"
+            data-active="false"
+            data-visible="false"
+            type="button"
+        >
+            <div
+                class="w-8 h-8 rounded-full border border-line flex items-center justify-center group-hover:border-line-strong transition-colors bg-fill-strong backdrop-blur-xs max-md:border-line-strong max-md:bg-page/60 max-md:backdrop-blur-md max-md:shadow-md max-md:shadow-black/40"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    ><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg
+                >
+            </div>
+        </button>
+        <button
             onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})"
             class="group text-subtle max-md:text-fg-soft hover:text-fg-strong transition-all duration-(--duration-moderate) ease-emphasized opacity-0 translate-y-4 pointer-events-none max-md:hidden"
             id="scroll-to-bottom"
@@ -435,7 +462,30 @@ function chunkArray<T>(array: T[], size: number): T[][] {
         }
     }
 
+    /* Phones can't hover a photo to see its tags, so they get a button that
+       shows them all, as on an album page. */
+    .tag-page-tags-toggle {
+        display: none;
+    }
+
+    .tag-page-tags-toggle[data-active="true"] > div {
+        background: var(--color-fg-soft);
+        color: var(--color-page);
+        border-color: var(--color-fg-soft);
+    }
+
+    @media (max-width: 768px) and (hover: none) {
+        .tag-page-tags-toggle[data-visible="true"] {
+            display: block;
+        }
+    }
+
     @media (max-width: 767px) {
+        /* Shown tag names near a photo's edge must not widen the page. */
+        .tag-page {
+            overflow-x: clip;
+        }
+
         .mountain-representative-photo {
             margin-top: -1rem;
             margin-bottom: 3rem;
@@ -640,6 +690,40 @@ function chunkArray<T>(array: T[], size: number): T[][] {
         };
     };
 
+    const initTagPageTagToggle = (page: HTMLElement, signal: AbortSignal) => {
+        const toggleButton = document.getElementById("toggle-all-tags") as HTMLButtonElement | null;
+        if (!toggleButton) return;
+
+        let visible = false;
+        // The cover can be replaced while the page is open, so look each time.
+        const taggedPhotos = () => [
+            ...page.querySelectorAll<HTMLElement>(".photo-wrapper[data-has-tags='true']"),
+            ...Array.from(
+                page.querySelectorAll<HTMLElement>(".mountain-representative-photo"),
+            ).filter((figure) => figure.querySelector(".tags-overlay .tag-marker")),
+        ];
+        const sync = () => {
+            const photos = taggedPhotos();
+            if (!photos.length) visible = false;
+            toggleButton.dataset.visible = photos.length ? "true" : "false";
+            toggleButton.dataset.active = visible ? "true" : "false";
+            toggleButton.setAttribute("aria-pressed", String(visible));
+            photos.forEach((photo) => photo.classList.toggle("show-info", visible));
+        };
+
+        toggleButton.addEventListener("click", (event) => {
+            event.preventDefault();
+            visible = !visible;
+            sync();
+        }, { signal });
+        sync();
+
+        return () => {
+            visible = false;
+            sync();
+        };
+    };
+
     const handleScroll = () => {
         const backToTop = document.getElementById("back-to-top");
         const scrollToBottom = document.getElementById("scroll-to-bottom");
@@ -677,6 +761,7 @@ function chunkArray<T>(array: T[], size: number): T[][] {
             controller.signal,
         );
         const clearCoverChooser = initMountainCoverChooser(controller.signal);
+        const clearTagToggle = initTagPageTagToggle(page, controller.signal);
         handleScroll();
         window.addEventListener("scroll", handleScroll, {
             passive: true,
@@ -693,6 +778,7 @@ function chunkArray<T>(array: T[], size: number): T[][] {
             controller.abort();
             clearCoverScrollReset?.();
             clearCoverChooser?.();
+            clearTagToggle?.();
         };
     });
 </script>
