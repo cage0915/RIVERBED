@@ -1,10 +1,45 @@
 [
   {
+    "id": "戸隠裏山",
+    "map": "japan",
+    "region": "jp-myoko-togakushi-renzan",
+    "name": "戸隠裏山",
+    "alternateName": "とがくしうらやま",
+    "description": "",
+    "coverKey": "yama/2026-hakuba/KCS01412.jpg"
+  },
+  {
     "id": "立山",
     "map": "japan",
     "region": "jp-northern-alps",
     "name": "立山",
     "alternateName": "たてやま",
-    "description": ""
+    "description": "",
+    "coverKey": "yama/2026-tateyama-tsurugi/KCS05788.jpg"
+  },
+  {
+    "id": "頸城三山",
+    "map": "japan",
+    "region": "jp-myoko-togakushi-renzan",
+    "name": "頸城三山",
+    "alternateName": "くびきさんざん",
+    "description": "",
+    "coverKey": "yama/2026-hakuba-sansan/KCS05547.jpg"
+  },
+  {
+    "id": "七星山",
+    "map": "taiwan",
+    "region": "tw-datun-volcano-group",
+    "name": "七星山",
+    "description": "",
+    "coverKey": "y/2023-fishroad/011.jpg"
+  },
+  {
+    "id": "雲峰",
+    "map": "taiwan",
+    "region": "tw-central-range-south",
+    "name": "雲峰",
+    "description": "",
+    "coverKey": "yama/2026-jiaminghu-2/KCS04254.jpg"
   }
 ]

@@ -68,10 +68,10 @@
       "level": "region",
       "source": "taiwan",
       "bounds": {
-        "west": 120.882506,
-        "south": 24.019355,
-        "east": 121.551433,
-        "north": 24.677199
+        "west": 120.846883,
+        "south": 24.084556,
+        "east": 121.616782,
+        "north": 24.84101
       }
     },
     "tw-yushan-range": {
@@ -84,6 +84,90 @@
         "south": 23.187463,
         "east": 121.285445,
         "north": 23.84955
+      }
+    },
+    "tw-central-range-south": {
+      "id": "tw-central-range-south",
+      "label": "中央山脈南段",
+      "level": "region",
+      "source": "taiwan",
+      "bounds": {
+        "west": 120.285508,
+        "south": 22.499514,
+        "east": 121.627295,
+        "north": 23.935183
+      }
+    },
+    "tw-datun-volcano-group": {
+      "id": "tw-datun-volcano-group",
+      "label": "大屯火山群",
+      "level": "region",
+      "source": "taiwan",
+      "bounds": {
+        "west": 121.333158,
+        "south": 24.992912,
+        "east": 121.731963,
+        "north": 25.413037
+      }
+    },
+    "tw-central-range-north": {
+      "id": "tw-central-range-north",
+      "label": "中央山脈北段",
+      "level": "region",
+      "source": "taiwan",
+      "bounds": {
+        "west": 120.838227,
+        "south": 23.561721,
+        "east": 122.015848,
+        "north": 24.812421
+      }
+    },
+    "tw-coastal-range": {
+      "id": "tw-coastal-range",
+      "label": "海岸山脈",
+      "level": "region",
+      "source": "taiwan",
+      "bounds": {
+        "west": 120.94344,
+        "south": 22.754211,
+        "east": 121.694873,
+        "north": 23.558607
+      }
+    },
+    "tw-alishan-range": {
+      "id": "tw-alishan-range",
+      "label": "阿里山山脈",
+      "level": "region",
+      "source": "taiwan",
+      "bounds": {
+        "west": 120.259693,
+        "south": 23.129621,
+        "east": 121.037225,
+        "north": 23.959524
+      }
+    },
+    "tw-keelung-group": {
+      "id": "tw-keelung-group",
+      "label": "基隆火山群",
+      "level": "region",
+      "source": "taiwan",
+      "bounds": {
+        "west": 121.427128,
+        "south": 24.763882,
+        "east": 122.153827,
+        "north": 25.529776
+      }
+    },
+    "jp-myoko-togakushi-renzan": {
+      "id": "jp-myoko-togakushi-renzan",
+      "label": "妙高戶隱藏連峰",
+      "level": "region",
+      "source": "japan",
+      "bounds": {
+        "west": 137.477502,
+        "south": 36.553035,
+        "east": 138.619064,
+        "north": 37.335567
       }
     }
   }

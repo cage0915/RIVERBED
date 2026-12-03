@@ -1,24 +1,36 @@
 [
   {
-    "name": "七星山",
+    "name": "七星山主峰",
     "elevation": 1120,
     "description": "",
-    "coverKey": "yama/2026-yangmin-ten-peaks/KCS00986.jpg",
+    "familyId": "七星山",
     "location": {
       "latitude": 25.170725,
       "longitude": 121.553454,
-      "region": "tw-mainland"
+      "region": "tw-datun-volcano-group"
     }
   },
   {
     "name": "七星山東峰",
-    "elevation": null,
-    "description": ""
+    "elevation": 1108,
+    "description": "",
+    "familyId": "七星山",
+    "location": {
+      "latitude": 25.16953,
+      "longitude": 121.55559,
+      "region": "tw-datun-volcano-group"
+    }
   },
   {
     "name": "七星山南峰",
-    "elevation": null,
-    "description": ""
+    "elevation": 1088,
+    "description": "",
+    "familyId": "七星山",
+    "location": {
+      "latitude": 25.16884,
+      "longitude": 121.55196,
+      "region": "tw-datun-volcano-group"
+    }
   },
   {
     "name": "七腳川山",
@@ -49,11 +61,12 @@
     "name": "三叉山",
     "elevation": 3257,
     "description": "",
+    "alternateName": "Hainsaran",
     "coverKey": "yama/2026-jiaminghu-2/KCS04340.jpg",
     "location": {
       "latitude": 23.297239,
       "longitude": 121.028688,
-      "region": "tw-mainland"
+      "region": "tw-central-range-south"
     }
   },
   {
@@ -64,7 +77,7 @@
     "location": {
       "latitude": 24.209582,
       "longitude": 121.590528,
-      "region": "tw-mainland"
+      "region": "tw-central-range-north"
     }
   },
   {
@@ -75,7 +88,7 @@
     "location": {
       "latitude": 25.1786,
       "longitude": 121.522,
-      "region": "tw-mainland"
+      "region": "tw-datun-volcano-group"
     }
   },
   {
@@ -86,7 +99,7 @@
     "location": {
       "latitude": 25.171115,
       "longitude": 121.513467,
-      "region": "tw-mainland"
+      "region": "tw-datun-volcano-group"
     }
   },
   {
@@ -97,7 +110,7 @@
     "location": {
       "latitude": 25.169972,
       "longitude": 121.517647,
-      "region": "tw-mainland"
+      "region": "tw-datun-volcano-group"
     }
   },
   {
@@ -124,7 +137,7 @@
     "location": {
       "latitude": 23.589997,
       "longitude": 120.623146,
-      "region": "tw-mainland"
+      "region": "tw-alishan-range"
     }
   },
   {
@@ -156,7 +169,7 @@
     "location": {
       "latitude": 23.487134,
       "longitude": 120.637259,
-      "region": "tw-mainland"
+      "region": "tw-alishan-range"
     }
   },
   {
@@ -167,7 +180,7 @@
     "location": {
       "latitude": 23.53579,
       "longitude": 120.808,
-      "region": "tw-mainland"
+      "region": "tw-alishan-range"
     }
   },
   {
@@ -248,7 +261,7 @@
     "location": {
       "latitude": 24.310175,
       "longitude": 121.416257,
-      "region": "tw-mainland"
+      "region": "tw-central-range-north"
     }
   },
   {
@@ -268,18 +281,38 @@
   },
   {
     "name": "井步山",
-    "elevation": null,
-    "description": ""
+    "elevation": 2066,
+    "description": "",
+    "alternateName": "Alruane",
+    "coverKey": "yama/2026-hitoride/KCS06374.jpg",
+    "location": {
+      "latitude": 22.720944,
+      "longitude": 120.739028,
+      "region": "tw-central-range-south"
+    }
   },
   {
     "name": "天雲山",
-    "elevation": null,
-    "description": ""
+    "elevation": 1355,
+    "description": "",
+    "coverKey": "yama/2026-tataka/KCS00670.jpg",
+    "location": {
+      "latitude": 23.4936,
+      "longitude": 120.6408,
+      "region": "tw-alishan-range"
+    }
   },
   {
     "name": "太魯閣大山",
-    "elevation": null,
-    "description": ""
+    "elevation": 3283,
+    "description": "",
+    "alternateName": "Dgyaq hqulan",
+    "coverKey": "yama/2024-dajian/KCS01540.jpg",
+    "location": {
+      "latitude": 24.079056,
+      "longitude": 121.421028,
+      "region": "tw-central-range-north"
+    }
   },
   {
     "name": "巴紗拉雲山",
@@ -289,7 +322,7 @@
     "location": {
       "latitude": 24.439004,
       "longitude": 121.258111,
-      "region": "tw-mainland"
+      "region": "tw-xueshan-range"
     }
   },
   {
@@ -347,7 +380,7 @@
     "location": {
       "latitude": 22.626995,
       "longitude": 120.761369,
-      "region": "tw-mainland"
+      "region": "tw-central-range-south"
     }
   },
   {
@@ -363,7 +396,7 @@
     "location": {
       "latitude": 24.791941,
       "longitude": 121.453774,
-      "region": "tw-mainland"
+      "region": "tw-xueshan-range"
     }
   },
   {
@@ -426,7 +459,7 @@
     "location": {
       "latitude": 23.233115,
       "longitude": 121.078602,
-      "region": "tw-mainland"
+      "region": "tw-central-range-south"
     }
   },
   {
@@ -580,7 +613,7 @@
     "location": {
       "latitude": 24.181363,
       "longitude": 121.281327,
-      "region": "tw-mainland"
+      "region": "tw-central-range-north"
     }
   },
   {
@@ -591,7 +624,7 @@
     "location": {
       "latitude": 24.13567,
       "longitude": 121.28111,
-      "region": "tw-mainland"
+      "region": "tw-central-range-north"
     }
   },
   {
@@ -602,7 +635,7 @@
     "location": {
       "latitude": 25.17288,
       "longitude": 121.50268,
-      "region": "tw-mainland"
+      "region": "tw-datun-volcano-group"
     }
   },
   {
@@ -613,7 +646,7 @@
     "location": {
       "latitude": 23.284301,
       "longitude": 120.992489,
-      "region": "tw-mainland"
+      "region": "tw-central-range-south"
     }
   },
   {
@@ -624,7 +657,7 @@
     "location": {
       "latitude": 23.2913,
       "longitude": 121.00848,
-      "region": "tw-mainland"
+      "region": "tw-central-range-south"
     }
   },
   {
@@ -655,7 +688,7 @@
     "location": {
       "latitude": 25.214109,
       "longitude": 121.563397,
-      "region": "tw-mainland"
+      "region": "tw-datun-volcano-group"
     }
   },
   {
@@ -687,7 +720,7 @@
     "location": {
       "latitude": 23.497013,
       "longitude": 121.057764,
-      "region": "tw-mainland"
+      "region": "tw-central-range-south"
     }
   },
   {
@@ -714,7 +747,7 @@
     "location": {
       "latitude": 23.051099,
       "longitude": 120.87421,
-      "region": "tw-mainland"
+      "region": "tw-central-range-south"
     }
   },
   {
@@ -740,7 +773,7 @@
     "location": {
       "latitude": 24.086327,
       "longitude": 121.323332,
-      "region": "tw-mainland"
+      "region": "tw-central-range-north"
     }
   },
   {
@@ -751,7 +784,7 @@
     "location": {
       "latitude": 24.118527,
       "longitude": 121.335854,
-      "region": "tw-mainland"
+      "region": "tw-central-range-north"
     }
   },
   {
@@ -819,7 +852,7 @@
     "location": {
       "latitude": 23.562513,
       "longitude": 120.820732,
-      "region": "tw-mainland"
+      "region": "tw-alishan-range"
     }
   },
   {
@@ -872,7 +905,7 @@
     "location": {
       "latitude": 22.57222,
       "longitude": 120.74861,
-      "region": "tw-mainland"
+      "region": "tw-central-range-south"
     }
   },
   {
@@ -894,7 +927,7 @@
     "location": {
       "latitude": 24.361795,
       "longitude": 121.439461,
-      "region": "tw-mainland"
+      "region": "tw-central-range-north"
     }
   },
   {
@@ -905,7 +938,7 @@
     "location": {
       "latitude": 23.345824,
       "longitude": 121.010571,
-      "region": "tw-mainland"
+      "region": "tw-central-range-south"
     }
   },
   {
@@ -937,7 +970,7 @@
     "location": {
       "latitude": 25.1742,
       "longitude": 121.505,
-      "region": "tw-mainland"
+      "region": "tw-datun-volcano-group"
     }
   },
   {
@@ -959,7 +992,7 @@
     "location": {
       "latitude": 23.186396,
       "longitude": 120.912054,
-      "region": "tw-mainland"
+      "region": "tw-central-range-south"
     }
   },
   {
@@ -970,7 +1003,7 @@
     "location": {
       "latitude": 25.14842,
       "longitude": 121.543287,
-      "region": "tw-mainland"
+      "region": "tw-datun-volcano-group"
     }
   },
   {
@@ -1001,7 +1034,7 @@
     "location": {
       "latitude": 23.57732,
       "longitude": 120.96274,
-      "region": "tw-mainland"
+      "region": "tw-yushan-range"
     }
   },
   {
@@ -1027,7 +1060,7 @@
     "location": {
       "latitude": 23.521949,
       "longitude": 121.11739,
-      "region": "tw-mainland"
+      "region": "tw-central-range-south"
     }
   },
   {
@@ -1048,7 +1081,7 @@
     "location": {
       "latitude": 25.118889,
       "longitude": 121.849189,
-      "region": "tw-mainland"
+      "region": "tw-keelung-group"
     }
   },
   {
@@ -1059,13 +1092,19 @@
     "location": {
       "latitude": 25.1201,
       "longitude": 121.85528,
-      "region": "tw-mainland"
+      "region": "tw-keelung-group"
     }
   },
   {
     "name": "基隆嶼",
-    "elevation": null,
-    "description": ""
+    "elevation": 182,
+    "description": "",
+    "coverKey": "y/2026-keelungyu/KCS03475.jpg",
+    "location": {
+      "latitude": 25.1922,
+      "longitude": 121.7856,
+      "region": "tw-keelung-group"
+    }
   },
   {
     "name": "清水大山",
@@ -1075,7 +1114,7 @@
     "location": {
       "latitude": 24.235402,
       "longitude": 121.651605,
-      "region": "tw-mainland"
+      "region": "tw-central-range-north"
     }
   },
   {
@@ -1086,7 +1125,7 @@
     "location": {
       "latitude": 24.213596,
       "longitude": 121.3472,
-      "region": "tw-mainland"
+      "region": "tw-central-range-north"
     }
   },
   {
@@ -1103,7 +1142,7 @@
     "location": {
       "latitude": 22.895095,
       "longitude": 121.188404,
-      "region": "tw-mainland"
+      "region": "tw-coastal-range"
     }
   },
   {
@@ -1152,7 +1191,7 @@
     "location": {
       "latitude": 22.801309,
       "longitude": 120.760396,
-      "region": "tw-mainland"
+      "region": "tw-central-range-south"
     }
   },
   {
@@ -1173,7 +1212,7 @@
     "location": {
       "latitude": 25.106393,
       "longitude": 121.865823,
-      "region": "tw-mainland"
+      "region": "tw-keelung-group"
     }
   },
   {
@@ -1184,7 +1223,7 @@
     "location": {
       "latitude": 24.255698,
       "longitude": 121.384775,
-      "region": "tw-mainland"
+      "region": "tw-central-range-north"
     }
   },
   {
@@ -1193,25 +1232,37 @@
     "description": ""
   },
   {
-    "name": "雲峰",
-    "elevation": 3564,
+    "name": "雲峰中峰",
+    "elevation": 3515,
     "description": "",
-    "coverKey": "yama/2026-jiaminghu-2/KCS04254.jpg",
+    "familyId": "雲峰",
     "location": {
-      "latitude": 23.353791,
-      "longitude": 120.975828,
-      "region": "tw-mainland"
+      "latitude": 23.353196,
+      "longitude": 120.982678,
+      "region": "tw-central-range-south"
     }
   },
   {
-    "name": "雲峰中峰",
-    "elevation": null,
-    "description": ""
+    "name": "雲峰主峰",
+    "elevation": 3564,
+    "description": "",
+    "familyId": "雲峰",
+    "location": {
+      "latitude": 23.353791,
+      "longitude": 120.975828,
+      "region": "tw-central-range-south"
+    }
   },
   {
     "name": "雲峰東峰",
-    "elevation": null,
-    "description": ""
+    "elevation": 3454,
+    "description": "",
+    "familyId": "雲峰",
+    "location": {
+      "latitude": 23.358812,
+      "longitude": 120.986921,
+      "region": "tw-central-range-south"
+    }
   },
   {
     "name": "塔山",
@@ -1221,7 +1272,7 @@
     "location": {
       "latitude": 23.52926,
       "longitude": 120.7813,
-      "region": "tw-mainland"
+      "region": "tw-alishan-range"
     }
   },
   {
@@ -1242,7 +1293,7 @@
     "location": {
       "latitude": 23.316461,
       "longitude": 121.127403,
-      "region": "tw-mainland"
+      "region": "tw-central-range-south"
     }
   },
   {
@@ -1253,7 +1304,7 @@
     "location": {
       "latitude": 23.296028,
       "longitude": 120.782759,
-      "region": "tw-mainland"
+      "region": "tw-yushan-range"
     }
   },
   {
@@ -1264,7 +1315,7 @@
     "location": {
       "latitude": 23.13973,
       "longitude": 121.32227,
-      "region": "tw-mainland"
+      "region": "tw-coastal-range"
     }
   },
   {
@@ -1275,7 +1326,7 @@
     "location": {
       "latitude": 23.27779,
       "longitude": 120.968403,
-      "region": "tw-mainland"
+      "region": "tw-central-range-south"
     }
   },
   {
@@ -1418,7 +1469,7 @@
     "location": {
       "latitude": 24.610166,
       "longitude": 121.075664,
-      "region": "tw-mainland"
+      "region": "tw-xueshan-range"
     }
   },
   {
@@ -1434,7 +1485,7 @@
     "location": {
       "latitude": 23.228129,
       "longitude": 120.91173,
-      "region": "tw-mainland"
+      "region": "tw-central-range-south"
     }
   },
   {
@@ -1455,7 +1506,7 @@
     "location": {
       "latitude": 22.695957,
       "longitude": 120.784528,
-      "region": "tw-mainland"
+      "region": "tw-central-range-south"
     }
   },
   {
@@ -1466,7 +1517,7 @@
     "location": {
       "latitude": 23.28184,
       "longitude": 120.97256,
-      "region": "tw-mainland"
+      "region": "tw-central-range-south"
     }
   },
   {
@@ -1487,7 +1538,7 @@
     "location": {
       "latitude": 23.24491,
       "longitude": 120.93768,
-      "region": "tw-mainland"
+      "region": "tw-central-range-south"
     }
   },
   {
@@ -1498,7 +1549,7 @@
     "location": {
       "latitude": 25.135957,
       "longitude": 121.426525,
-      "region": "tw-mainland"
+      "region": "tw-datun-volcano-group"
     }
   }
 ]

@@ -1,8 +1,15 @@
 [
   {
     "name": "乙妻山",
-    "elevation": null,
-    "description": ""
+    "elevation": 2318,
+    "description": "",
+    "alternateName": "おとつまやま",
+    "familyId": "戸隠裏山",
+    "location": {
+      "latitude": 36.809167,
+      "longitude": 138.047222,
+      "region": "jp-myoko-togakushi-renzan"
+    }
   },
   {
     "name": "七倉岳",
@@ -36,8 +43,15 @@
   },
   {
     "name": "大天井岳",
-    "elevation": null,
-    "description": ""
+    "elevation": 2922,
+    "description": "",
+    "alternateName": "おてんしょうだけ",
+    "coverKey": "yama/2025-omoteginza-d2/KCS07094.jpg",
+    "location": {
+      "latitude": 36.36499,
+      "longitude": 137.70112,
+      "region": "jp-northern-alps"
+    }
   },
   {
     "name": "大汝山",
@@ -88,8 +102,15 @@
   },
   {
     "name": "五竜岳",
-    "elevation": null,
-    "description": ""
+    "elevation": 2814,
+    "description": "",
+    "alternateName": "ごりゅうだけ",
+    "coverKey": "yama/2026-hakuba/KCS01562.jpg",
+    "location": {
+      "latitude": 36.65833,
+      "longitude": 137.75278,
+      "region": "jp-northern-alps"
+    }
   },
   {
     "name": "双六岳",
@@ -108,8 +129,15 @@
   },
   {
     "name": "火打山",
-    "elevation": null,
-    "description": ""
+    "elevation": 2462,
+    "description": "",
+    "alternateName": "ひうちやま",
+    "familyId": "頸城三山",
+    "location": {
+      "latitude": 36.9227,
+      "longitude": 138.06812,
+      "region": "jp-myoko-togakushi-renzan"
+    }
   },
   {
     "name": "北岳",
@@ -118,13 +146,27 @@
   },
   {
     "name": "北葛岳",
-    "elevation": null,
-    "description": ""
+    "elevation": 2551,
+    "description": "",
+    "alternateName": "きたくずだけ",
+    "coverKey": "yama/2026-shinano-omachi/KCS01682.jpg",
+    "location": {
+      "latitude": 36.5175,
+      "longitude": 137.705278,
+      "region": "jp-northern-alps"
+    }
   },
   {
     "name": "北穂高岳",
-    "elevation": null,
-    "description": ""
+    "elevation": 3106,
+    "description": "",
+    "alternateName": "きたほたかだけ",
+    "coverKey": "yama/2025-omoteginza-d3/KCS07615.jpg",
+    "location": {
+      "latitude": 36.3036,
+      "longitude": 137.65259,
+      "region": "jp-northern-alps"
+    }
   },
   {
     "name": "北鎌尾根",
@@ -177,8 +219,15 @@
   },
   {
     "name": "立山真砂岳",
-    "elevation": null,
-    "description": ""
+    "elevation": 2861,
+    "description": "",
+    "alternateName": "まさごだけ",
+    "coverKey": "yama/2026-tateyama-tsurugi/KCS06074.jpg",
+    "location": {
+      "latitude": 36.58667,
+      "longitude": 137.62,
+      "region": "jp-northern-alps"
+    }
   },
   {
     "name": "有明山",
@@ -204,8 +253,15 @@
   },
   {
     "name": "妙高山",
-    "elevation": null,
-    "description": ""
+    "elevation": 2454,
+    "description": "",
+    "alternateName": "みょうこうさん",
+    "familyId": "頸城三山",
+    "location": {
+      "latitude": 36.888083,
+      "longitude": 138.116639,
+      "region": "jp-myoko-togakushi-renzan"
+    }
   },
   {
     "name": "杓子岳",
@@ -221,8 +277,15 @@
   },
   {
     "name": "赤牛岳",
-    "elevation": null,
-    "description": ""
+    "elevation": 2864,
+    "description": "",
+    "alternateName": "あかうしだけ",
+    "coverKey": "yama/2026-tateyama-tsurugi/KCS05704.jpg",
+    "location": {
+      "latitude": 36.46167,
+      "longitude": 137.60333,
+      "region": "jp-northern-alps"
+    }
   },
   {
     "name": "赤石山脈",
@@ -341,11 +404,11 @@
     "elevation": 2353,
     "description": "",
     "alternateName": "たかづまやま",
-    "coverKey": "yama/2026-hakuba/KCS01412.jpg",
+    "familyId": "戸隠裏山",
     "location": {
       "latitude": 36.80009,
       "longitude": 138.05194,
-      "region": "jp-honshu"
+      "region": "jp-myoko-togakushi-renzan"
     }
   },
   {
@@ -374,9 +437,15 @@
   },
   {
     "name": "笠ヶ岳",
-    "elevation": null,
+    "elevation": 2898,
     "description": "",
-    "coverKey": "yama/2025-omoteginza-d3/KCS07871.jpg"
+    "alternateName": "かさがたけ",
+    "coverKey": "yama/2025-omoteginza-d3/KCS07988.jpg",
+    "location": {
+      "latitude": 36.31556,
+      "longitude": 137.55028,
+      "region": "jp-northern-alps"
+    }
   },
   {
     "name": "経ヶ岳",
@@ -447,7 +516,6 @@
     "description": "",
     "alternateName": "ふじのおりたて",
     "familyId": "立山",
-    "coverKey": "yama/2026-tateyama-tsurugi/KCS05755.jpg",
     "location": {
       "latitude": 36.57919,
       "longitude": 137.62138,
@@ -456,8 +524,15 @@
   },
   {
     "name": "焼山",
-    "elevation": null,
-    "description": ""
+    "elevation": 2400,
+    "description": "",
+    "alternateName": "やけやま",
+    "familyId": "頸城三山",
+    "location": {
+      "latitude": 36.92083,
+      "longitude": 138.03583,
+      "region": "jp-myoko-togakushi-renzan"
+    }
   },
   {
     "name": "硫黃岳",
