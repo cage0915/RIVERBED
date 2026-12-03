@@ -1,15 +1,5 @@
 {
     "version": 1,
-    "include": [
-        "/*"
-    ],
-    "exclude": [
-        "/_astro/*",
-        "/fonts/*",
-        "/images/*",
-        "/assets/*",
-        "/contour-assets/*",
-        "/favicon.ico",
-        "/favicon.png"
-    ]
+    "include": ["/s/*"],
+    "exclude": []
 }

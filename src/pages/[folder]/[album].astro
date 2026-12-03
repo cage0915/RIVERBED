@@ -350,6 +350,24 @@ const titleSections = extractTitleSections(albumRecord.blocks);
         opacity: 1;
     }
 
+    /*
+     * The photo a shared link points at is framed once on arrival. The frame
+     * sits inside the photo so a carousel's clipping cannot cut it off.
+     */
+    .album-content :global(.photo-wrapper[data-linked]::after) {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        box-shadow: inset 0 0 0 3px rgb(255 255 255 / 0.9);
+        animation: album-linked-photo 2.4s var(--ease-standard) both;
+    }
+
+    @keyframes album-linked-photo {
+        0%, 40% { opacity: 1; }
+        100% { opacity: 0; }
+    }
+
     .album-breadcrumb-link[data-active="true"] {
         color: var(--color-fg-strong);
     }
@@ -589,6 +607,7 @@ const titleSections = extractTitleSections(albumRecord.blocks);
     import { installFloatingControlsAutoHide } from "../../lib/floating-controls";
     import { justifiedRows } from "../../lib/justified-rows";
     import { installMobileAlbumTagPan } from "../../lib/mobile-album-tag-pan";
+    import { assetKeyHasStem, linkedPhotoStem } from "../../lib/photo-links";
 
     const GRID_ROW_HEIGHT_DESKTOP = 150;
     const GRID_ROW_HEIGHT_MOBILE = 96;
@@ -602,6 +621,33 @@ const titleSections = extractTitleSections(albumRecord.blocks);
         .replace(/[^a-z0-9\s-]/g, "")
         .trim()
         .replace(/\s+/g, "-") || "section";
+
+    // A shared link (#KCS00306) brings its photo's block to the middle of the
+    // screen and marks the photo briefly; PhotoCarousel centres its slide.
+    const focusLinkedPhoto = () => {
+        const stem = linkedPhotoStem(location.hash);
+        if (!stem) return;
+        const photo = Array.from(
+            document.querySelectorAll<HTMLElement>(".album-content .photo-wrapper[data-item-key]"),
+        ).find((wrapper) => assetKeyHasStem(wrapper.dataset.itemKey!, stem));
+        if (!photo) return;
+
+        const block = photo.closest<HTMLElement>(".album-content > *") ?? photo;
+        // A tall block or a hidden panorama source would miss; aim at whichever fits.
+        const photoRect = photo.getBoundingClientRect();
+        const target = block.getBoundingClientRect().height > window.innerHeight && photoRect.height > 0
+            ? photoRect
+            : block.getBoundingClientRect();
+        window.scrollTo({
+            top: window.scrollY + target.top - (window.innerHeight - target.height) / 2,
+            behavior: "instant",
+        });
+
+        photo.removeAttribute("data-linked");
+        void photo.offsetWidth;
+        photo.setAttribute("data-linked", "");
+        photo.addEventListener("animationend", () => photo.removeAttribute("data-linked"), { once: true });
+    };
 
     const initAlbumBreadcrumbs = () => {
         const titleNodes = Array.from(document.querySelectorAll(".album-content .text-block--title"));
@@ -1074,6 +1120,8 @@ const titleSections = extractTitleSections(albumRecord.blocks);
             cleanupBreadcrumbs = initAlbumBreadcrumbs();
         }, { signal: controller.signal });
         initAlbumTagToggle(controller.signal);
+        focusLinkedPhoto();
+        window.addEventListener("hashchange", focusLinkedPhoto, { signal: controller.signal });
         const cleanupPhotoGrid = initAlbumPhotoGrid(controller.signal);
         const article = page.querySelector<HTMLElement>('.album-content');
         const cleanupTagPan = article ? installMobileAlbumTagPan(article) : undefined;

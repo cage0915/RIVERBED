@@ -111,6 +111,7 @@ const showArrows = peek === 0;
 
 <script>
     import { installPageLifecycle } from "../lib/client-page-lifecycle";
+    import { assetKeyHasStem, linkedPhotoStem } from "../lib/photo-links";
 
     installPageLifecycle(document, () => {
         const controller = new AbortController();
@@ -265,8 +266,21 @@ const showArrows = peek === 0;
                     });
                 observers.push(observer);
 
+                // A shared link (#KCS00306) to one of these photos opens on it.
+                const linkedIndex = () => {
+                    const stem = linkedPhotoStem(location.hash);
+                    return stem === null ? -1 : slides.findIndex((slide) => Array.from(
+                        slide.querySelectorAll<HTMLElement>("[data-item-key]"),
+                    ).some((wrapper) => assetKeyHasStem(wrapper.dataset.itemKey!, stem)));
+                };
+                window.addEventListener("hashchange", () => {
+                    const index = linkedIndex();
+                    if (index >= 0) centerSlide(index);
+                }, { signal: controller.signal });
+
                 // Setup initial active slide and scroll position
-                const initialIndex = parseInt(section.dataset.initialSlide || "0");
+                const linked = linkedIndex();
+                const initialIndex = linked >= 0 ? linked : parseInt(section.dataset.initialSlide || "0");
                 const targetSlide = slides[initialIndex] || slides[0];
                 activeIndex = slides[initialIndex] ? initialIndex : 0;
                 updateArrows();

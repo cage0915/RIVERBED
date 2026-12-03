@@ -35,3 +35,6 @@ pnpm-debug.log*
 # browser test artifacts
 /test-results/
 /playwright-report/
+
+# wrangler pages dev local state
+.wrangler/

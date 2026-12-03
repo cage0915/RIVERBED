@@ -1,6 +1,69 @@
 <script>
     import PhotoSwipeLightbox from "photoswipe/lightbox";
     import { installPageLifecycle } from "../lib/client-page-lifecycle";
+    import { photoSharePath } from "../lib/photo-links";
+
+    // Up-arrow-from-tray for share, a tick once the link is copied.
+    const SHARE_ICON = `<svg class="pswp__icn" viewBox="0 0 32 32" aria-hidden="true"
+        style="fill: none; stroke: var(--pswp-icon-color); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round">
+        <path data-share-icon="share" d="M16 7v12M11.5 11.5 16 7l4.5 4.5M10 15.5V24h12v-8.5" />
+        <path data-share-icon="done" d="m9.5 16.5 4.5 4.5 8.5-9" display="none" />
+    </svg>`;
+
+    // A notice at the foot of the lightbox, made once per open lightbox.
+    const copiedNotice = (button: HTMLElement) => {
+        const root = button.closest<HTMLElement>(".pswp")!;
+        let notice = root.querySelector<HTMLElement>("[data-share-notice]");
+        if (notice) return notice;
+        notice = document.createElement("div");
+        notice.dataset.shareNotice = "";
+        notice.setAttribute("role", "status");
+        notice.textContent = "已複製連結";
+        Object.assign(notice.style, {
+            position: "absolute",
+            left: "50%",
+            bottom: "2.5rem",
+            zIndex: "10",
+            padding: "0.5rem 1rem",
+            borderRadius: "999px",
+            background: "rgb(0 0 0 / 0.7)",
+            color: "#fff",
+            fontSize: "0.875rem",
+            letterSpacing: "0.05em",
+            pointerEvents: "none",
+            transform: "translate(-50%, 0.5rem)",
+            opacity: "0",
+            transition: "opacity 200ms ease, transform 200ms ease",
+        });
+        root.append(notice);
+        return notice;
+    };
+
+    const showCopied = (button: HTMLElement, copied: boolean) => {
+        button.querySelector('[data-share-icon="share"]')?.setAttribute("display", copied ? "none" : "inline");
+        button.querySelector('[data-share-icon="done"]')?.setAttribute("display", copied ? "inline" : "none");
+        button.setAttribute("aria-label", copied ? "已複製照片連結" : "分享照片");
+        const notice = copiedNotice(button);
+        notice.style.opacity = copied ? "1" : "0";
+        notice.style.transform = copied ? "translate(-50%, 0)" : "translate(-50%, 0.5rem)";
+    };
+
+    const photoKeyOf = (element: HTMLElement | undefined) =>
+        element?.closest<HTMLElement>("[data-item-key]")?.dataset.itemKey;
+
+    // Phones hand the link to the system share sheet; computers copy it.
+    const sharePhoto = async (assetKey: string, button: HTMLElement) => {
+        const url = new URL(photoSharePath(assetKey), location.origin).href;
+        if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+            await navigator.share({ url }).catch(() => {});
+            return;
+        }
+        await navigator.clipboard.writeText(url);
+        showCopied(button, true);
+        window.clearTimeout(copiedTimer);
+        copiedTimer = window.setTimeout(() => showCopied(button, false), 1600);
+    };
+    let copiedTimer = 0;
 
     installPageLifecycle(document, () => {
         const links = Array.from(
@@ -67,6 +130,29 @@
             const right = Math.max(...rects.map((rect) => rect.right));
             const top = Math.min(...rects.map((rect) => rect.top));
             return { x: left, y: top, w: right - left };
+        });
+
+        lightbox.on("uiRegister", () => {
+            lightbox.pswp?.ui?.registerElement({
+                name: "share",
+                title: "分享照片",
+                ariaLabel: "分享照片",
+                order: 9,
+                isButton: true,
+                html: SHARE_ICON,
+                onInit: (button, pswp) => {
+                    // Photos outside an album have no share page.
+                    const sync = () => {
+                        button.hidden = !photoKeyOf(pswp.currSlide?.data.element);
+                    };
+                    pswp.on("change", sync);
+                    sync();
+                },
+                onClick: (_event, button, pswp) => {
+                    const assetKey = photoKeyOf(pswp.currSlide?.data.element);
+                    if (assetKey) void sharePhoto(assetKey, button);
+                },
+            });
         });
 
         lightbox.on("beforeOpen", () => {
