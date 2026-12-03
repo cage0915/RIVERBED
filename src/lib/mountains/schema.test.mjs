@@ -40,6 +40,11 @@ test("parses canonical stored Mountains", () => {
     );
 });
 
+test("accepts an optional canonical family id", () => {
+    assert.equal(parseMountain(valid({ familyId: "tateyama" }), regions).familyId, "tateyama");
+    assert.throws(() => parseMountain(valid({ familyId: " tateyama " }), regions), /familyId/);
+});
+
 test("rejects unknown root and nested fields", () => {
     assert.throws(
         () => parseMountain(valid({ dataSource: {} }), regions),

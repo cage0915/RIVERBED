@@ -1,4 +1,10 @@
-import { isSameMountain, type MountainRef } from "../mountains/ref.ts";
+import {
+    isSameMountain,
+    isMountainFamilyRef,
+    isSameMountainTag,
+    type MountainRef,
+    type MountainTagRef,
+} from "../mountains/ref.ts";
 import { validateAlbumSlug } from "./keys.ts";
 import { albumBlockPhotos } from "./blocks.ts";
 import type {
@@ -22,6 +28,7 @@ export type AlbumCatalog = {
     getAlbums(): NormalizedAlbum[];
     getAlbumsInFolder(folder: string): NormalizedAlbum[];
     getTaggedPhotos(mountain: MountainRef): TaggedPhoto[];
+    getTaggedPhotosForTags(tags: MountainTagRef[]): TaggedPhoto[];
     /** Any registered photo by its asset key (`folder/album/filename`), e.g. a cover. */
     getPhoto(assetKey: string): ResolvedAlbumPhoto | null;
     getExternalCoverReferences(assetKey: string): AlbumSlug[];
@@ -241,9 +248,21 @@ export function createAlbumCatalog(records: AlbumSourceRecord[]): AlbumCatalog {
         getTaggedPhotos(mountain) {
             return albums.flatMap((album) =>
                 indexedBySlug.get(album.slug)!.contentPhotos.filter((photo) =>
-                    photo.tags.some((tag) => isSameMountain(tag, mountain)),
+                    photo.tags.some((tag) =>
+                        !isMountainFamilyRef(tag) && isSameMountain(tag, mountain),
+                    ),
                 ).map(cloneTaggedPhoto)
             );
+        },
+        getTaggedPhotosForTags(tags) {
+            const photos = albums.flatMap((album) =>
+                indexedBySlug.get(album.slug)!.contentPhotos.filter((photo) =>
+                    photo.tags.some((tag) =>
+                        tags.some((target) => isSameMountainTag(tag, target)),
+                    ),
+                ).map(cloneTaggedPhoto)
+            );
+            return [...new Map(photos.map((photo) => [photo.assetKey, photo])).values()];
         },
         getPhoto(assetKey) {
             const photo = photosByAssetKey.get(assetKey);

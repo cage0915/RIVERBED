@@ -1,6 +1,11 @@
 import { validateLocalPhotoFilename } from './albums/keys.ts';
 import type { PhotoTag } from './albums/types.ts';
-import { isSameMountain, mountainKey, type MountainRef } from './mountains/ref.ts';
+import {
+    isMountainFamilyRef,
+    isSameMountainTag,
+    mountainKey,
+    type MountainRef,
+} from './mountains/ref.ts';
 
 export type Tag = PhotoTag;
 export type TagMap = Record<string, Tag[]>;
@@ -12,17 +17,25 @@ function roundCoord(value: number) {
 }
 
 function normalizeTag(tag: Tag): Tag {
-    return {
-        name: tag.name,
-        map: tag.map,
-        x: roundCoord(tag.x),
-        y: roundCoord(tag.y),
-    };
+    return isMountainFamilyRef(tag)
+        ? {
+              kind: 'family',
+              familyId: tag.familyId,
+              map: tag.map,
+              x: roundCoord(tag.x),
+              y: roundCoord(tag.y),
+          }
+        : {
+              name: tag.name,
+              map: tag.map,
+              x: roundCoord(tag.x),
+              y: roundCoord(tag.y),
+          };
 }
 
 function isSameTag(left: Tag, right: Tag) {
     return (
-        isSameMountain(left, right)
+        isSameMountainTag(left, right)
         && Math.abs(left.x - right.x) < TAG_EPSILON
         && Math.abs(left.y - right.y) < TAG_EPSILON
     );
@@ -88,12 +101,18 @@ export function parseTagMapInput(input: unknown): TagMap {
         validateLocalPhotoFilename(filename);
         if (!Array.isArray(tags)) throw new Error('Invalid tagsMap');
         for (const tag of tags) {
+            const isFamily =
+                typeof tag === 'object'
+                && tag !== null
+                && !Array.isArray(tag)
+                && (tag as Record<string, unknown>).kind === 'family';
             if (
                 typeof tag !== 'object'
                 || tag === null
                 || Array.isArray(tag)
-                || typeof tag.name !== 'string'
-                || !tag.name.trim()
+                || (isFamily
+                    ? typeof tag.familyId !== 'string' || !tag.familyId.trim()
+                    : typeof tag.name !== 'string' || !tag.name.trim())
                 || typeof tag.map !== 'string'
                 || !tag.map
                 || typeof tag.x !== 'number'
@@ -116,7 +135,9 @@ export function parseTagMapInput(input: unknown): TagMap {
 /** The distinct Mountains tagged anywhere in the map. */
 export function collectTaggedMountains(tagMap: TagMap): MountainRef[] {
     const mountains = new Map<string, MountainRef>();
-    for (const { map, name } of Object.values(tagMap).flat()) {
+    for (const tag of Object.values(tagMap).flat()) {
+        if (isMountainFamilyRef(tag)) continue;
+        const { map, name } = tag;
         mountains.set(mountainKey({ map, name }), { map, name });
     }
     return [...mountains.values()];

@@ -16,6 +16,8 @@ import {
     writeMountainMap,
 } from '../lib/mountains/files';
 import { isSameMountain } from '../lib/mountains/ref';
+import { isMountainFamilyRef } from '../lib/mountains/ref';
+import { readMountainFamilies } from '../lib/mountains/family-files';
 import { json } from './_http';
 
 export const POST: APIRoute = async ({ request }) => {
@@ -47,6 +49,9 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     const newlyTagged = findNewlyTaggedMountains(previousTagMap, normalizedTagMap);
+    const taggedFamilies = Object.values(normalizedTagMap)
+        .flat()
+        .flatMap((tag) => isMountainFamilyRef(tag) ? [tag] : []);
     const invalidMaps = newlyTagged.filter((mountain) => !isMountainMap(mountain.map));
     if (invalidMaps.length > 0) {
         return json({
@@ -54,6 +59,15 @@ export const POST: APIRoute = async ({ request }) => {
         }, 400);
     }
     const allMountains = await readAllMountainMaps();
+    const families = await readMountainFamilies();
+    const unknownFamilies = taggedFamilies.filter(
+        (tagged) => !families.some(
+            (family) => family.map === tagged.map && family.id === tagged.familyId,
+        ),
+    );
+    if (unknownFamilies.length > 0) {
+        return json({ error: 'Unknown mountain family tag' }, 400);
+    }
     const newMountains = newlyTagged.filter(
         (tagged) => !allMountains.some((mountain) => isSameMountain(mountain, tagged)),
     );

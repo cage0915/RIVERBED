@@ -7,7 +7,7 @@ import {
     readMountainMap,
     writeMountainMap,
 } from "../lib/mountains/files";
-import { isSameMountain } from "../lib/mountains/ref";
+import { isMountainFamilyRef, isSameMountain } from "../lib/mountains/ref";
 import { getTaggedPhotos } from "../lib/albums/catalog";
 import { json } from "./_http";
 
@@ -56,7 +56,9 @@ export const POST: APIRoute = async ({ request }) => {
         const mountain = mountains.find((entry) => entry.name === mountainName);
         if (!mountain) return json({ error: "Mountain not found" }, 404);
         const sourcePhoto = manifest.photos.find((photo) => photo.filename === photoKey);
-        if (!sourcePhoto?.tags.some((tag) => isSameMountain(tag, { map, name: mountainName }))) {
+        if (!sourcePhoto?.tags.some((tag) =>
+            !isMountainFamilyRef(tag) && isSameMountain(tag, { map, name: mountainName }),
+        )) {
             return json({ error: "Photo does not contain this mountain tag" }, 400);
         }
 

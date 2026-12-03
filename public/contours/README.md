@@ -24,18 +24,23 @@ Unicode copies from `dist`.
   tiles, resampled from 10m to 20m:
   <https://maps.gsi.go.jp/development/ichiran.html#dem>.
 
-Download and extract Taiwan's `dem_20m.tif`, then run:
+The elevation data lives in `.dem/` at the project root, which git ignores:
+Taiwan's `dem_20m.tif` at `.dem/taiwan/dem_20m.tif` and GSI tiles under
+`.dem/japan/`. Then run:
 
 ```sh
-npm run contours:generate -- --taiwan-dem /absolute/path/to/dem_20m.tif
+npm run contours:generate
 ```
 
-Use `--region taiwan|japan` or `--mountain 山名` to generate a subset. GSI
-tiles are cached under `/private/tmp/riverbed-gsi-dem-cache` by default.
+Use `--map taiwan|japan` or `--mountain 山名` to generate a subset. From the
+command line the generator downloads GSI tiles it lacks; `--taiwan-dem` and
+`--cache` point it elsewhere.
 
-In development, saving a mountain whose latitude or longitude changed calls the
-same generator for that mountain. Set `TAIWAN_DEM_PATH` to the local
-`dem_20m.tif` path so Taiwan contours can be refreshed automatically.
+In development, saving a mountain whose contour must be redrawn calls the same
+generator with `--offline`, so it only reads `.dem/`. When data is missing, the
+save writes nothing and the mountain manager offers a Download button: the
+whole Taiwan DEM (about 101 MB), or the Japan tiles that contour needs. The
+save runs again once the download finishes.
 
 Raw DEM formats, coordinate systems, and GSI tile encoding are in
 [docs/elevation-data.md](../../docs/elevation-data.md).

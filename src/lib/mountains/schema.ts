@@ -12,6 +12,7 @@ export type Mountain = {
     alternateName?: string;
     elevation: number | null;
     description: string;
+    familyId?: string;
     coverKey?: string;
     location?: MountainLocation;
 };
@@ -28,6 +29,7 @@ const ROOT_FIELDS = [
     "alternateName",
     "elevation",
     "description",
+    "familyId",
     "coverKey",
     "location",
 ] as const;
@@ -203,6 +205,14 @@ export function parseMountain(
             candidate.alternateName,
             "alternateName",
             200,
+            false,
+        );
+    }
+    if (candidate.familyId !== undefined) {
+        result.familyId = requireCanonicalString(
+            candidate.familyId,
+            "familyId",
+            120,
             false,
         );
     }

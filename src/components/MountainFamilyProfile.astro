@@ -1,0 +1,177 @@
+---
+import MountainViewer from "./MountainViewer.astro";
+import RichText from "./RichText.astro";
+import type { MountainWithMap } from "../lib/mountains/catalog";
+import type { MountainFamily } from "../lib/mountains/family-schema";
+import {
+    mountainFamilyCentre,
+    mountainFamilyContourMarkers,
+} from "../lib/mountains/family-geometry";
+import { isMapRegionId } from "../lib/mountains/map";
+import { resolveFeatureFlag } from "../lib/feature-flags";
+
+interface Props {
+    family: MountainFamily;
+    members: MountainWithMap[];
+}
+
+const { family, members } = Astro.props;
+const locatedMembers = members.flatMap((mountain) =>
+    mountain.location
+        ? [{
+              name: mountain.name,
+              latitude: mountain.location.latitude,
+              longitude: mountain.location.longitude,
+              elevation: mountain.elevation,
+          }]
+        : [],
+);
+const centre = mountainFamilyCentre(locatedMembers);
+const highest = [...locatedMembers].sort(
+    (left, right) => (right.elevation ?? Number.NEGATIVE_INFINITY) -
+        (left.elevation ?? Number.NEGATIVE_INFINITY),
+)[0];
+const hasViewer = Boolean(
+    centre && highest && isMapRegionId(family.region),
+);
+const peakFinderEnabled = resolveFeatureFlag(
+    import.meta.env.PEAKFINDER_ENABLED,
+    true,
+);
+---
+
+<section
+    class:list={[
+        "mountain-family-profile",
+        hasViewer && "mountain-family-profile--split",
+    ]}
+    aria-label={`${family.name} family information`}
+>
+    <div class="mountain-family-profile__details">
+        <h1>{family.name}</h1>
+        {family.alternateName && <p class="mountain-family-profile__kana">{family.alternateName}</p>}
+
+        <ul class="mountain-family-profile__members" aria-label={`${family.name} mountains`}>
+            {members.map((mountain) => (
+                <li>
+                    <span class="mountain-family-profile__member-name">{mountain.name}</span>
+                    {mountain.alternateName && <span>{mountain.alternateName}</span>}
+                    {mountain.elevation !== null && (
+                        <span class="mountain-family-profile__member-elevation">
+                            {mountain.elevation.toLocaleString("en-US")} m
+                        </span>
+                    )}
+                </li>
+            ))}
+        </ul>
+
+        {family.description.trim() && (
+            <p class="mountain-family-profile__description">
+                <RichText text={family.description.trim()} />
+            </p>
+        )}
+    </div>
+
+    {hasViewer && centre && highest && isMapRegionId(family.region) && (
+        <MountainViewer
+            latitude={centre.latitude}
+            longitude={centre.longitude}
+            regionId={family.region}
+            mountainName={family.name}
+            elevation={null}
+            focusMountains={locatedMembers}
+            contourAssetName={family.name}
+            contourMarkers={mountainFamilyContourMarkers(locatedMembers)}
+            panoramaName={highest.name}
+            panoramaElevation={highest.elevation}
+            peakFinderEnabled={peakFinderEnabled}
+        />
+    )}
+</section>
+
+<style>
+    .mountain-family-profile {
+        display: grid;
+        gap: 2rem;
+        margin: 0 auto 4rem;
+        padding: 1.5rem 0;
+        border-top: 1px solid var(--color-divider);
+        border-bottom: 1px solid var(--color-divider);
+    }
+
+    .mountain-family-profile--split {
+        grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+        align-items: start;
+    }
+
+    .mountain-family-profile__details { min-width: 0; }
+
+    h1 {
+        margin: 0 0 0.45rem;
+        color: var(--color-fg);
+        font-family: "Noto Sans TC", "Noto Sans JP", sans-serif;
+        font-size: clamp(1.75rem, 3.8vw, 2.5rem);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0.1em;
+    }
+
+    .mountain-family-profile__kana {
+        margin: 0 0 1.5rem 0.35rem;
+        color: var(--color-subtle);
+        font-size: 0.8125rem;
+        font-weight: 300;
+        letter-spacing: 0.08em;
+    }
+
+    .mountain-family-profile__members {
+        display: grid;
+        gap: 0.45rem;
+        margin: 1.5rem 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .mountain-family-profile__members li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.45rem 0.75rem;
+        color: var(--color-subtle);
+        font-size: 0.75rem;
+    }
+
+    .mountain-family-profile__member-name {
+        color: var(--color-fg-soft);
+        font-size: 0.875rem;
+    }
+
+    .mountain-family-profile__member-elevation {
+        margin-left: auto;
+        font-family: "PT Sans", sans-serif;
+    }
+
+    .mountain-family-profile__description {
+        max-height: min(18rem, 40vh);
+        margin: 1.5rem 0 0;
+        padding-right: 0.75rem;
+        overflow-y: auto;
+        color: var(--color-muted);
+        font-size: 0.8125rem;
+        font-weight: 300;
+        line-height: 1.9;
+        letter-spacing: 0.035em;
+    }
+
+    @media (max-width: 767px) {
+        .mountain-family-profile,
+        .mountain-family-profile--split {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .mountain-family-profile {
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            padding: 1.25rem 0;
+        }
+    }
+</style>

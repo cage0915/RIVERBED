@@ -17,6 +17,15 @@ interface Props {
     elevation: number | null;
     initialBounds?: MapBounds;
     peakFinderEnabled?: boolean;
+    focusMountains?: Array<{
+        name: string;
+        latitude: number;
+        longitude: number;
+    }>;
+    contourAssetName?: string;
+    contourMarkers?: Array<{ name: string; left: number; top: number }>;
+    panoramaName?: string;
+    panoramaElevation?: number | null;
 }
 
 const {
@@ -27,13 +36,18 @@ const {
     elevation,
     initialBounds,
     peakFinderEnabled = true,
+    focusMountains,
+    contourAssetName = mountainName,
+    contourMarkers = [{ name: mountainName, left: 50, top: 50 }],
+    panoramaName = mountainName,
+    panoramaElevation = elevation,
 } = Astro.props;
 const panoramaUrl = peakFinderEnabled
     ? buildPeakFinderEmbedUrl({
           latitude,
           longitude,
-          mountainName,
-          elevation,
+          mountainName: panoramaName,
+          elevation: panoramaElevation,
       })
     : null;
 const viewerId = `mountain-viewer-${regionId}`;
@@ -45,7 +59,7 @@ const contourTabId = `${viewerId}-contour-tab`;
 const contourPanelId = `${viewerId}-contour-panel`;
 const contourUrl = getMountainContourAssetUrl(
     MAP_REGIONS[regionId].source,
-    mountainName,
+    contourAssetName,
 );
 const contourSource = MAP_SOURCES[MAP_REGIONS[regionId].source].elevation;
 ---
@@ -115,6 +129,7 @@ const contourSource = MAP_SOURCES[MAP_REGIONS[regionId].source].elevation;
             regionId={regionId}
             mountainName={mountainName}
             initialBounds={initialBounds}
+            focusMountains={focusMountains}
         />
     </div>
 
@@ -133,7 +148,14 @@ const contourSource = MAP_SOURCES[MAP_REGIONS[regionId].source].elevation;
                 role="img"
                 aria-label={`${mountainName} contour map`}
             ></div>
-            <span class="mountain-viewer__contour-marker" aria-hidden="true"></span>
+            {contourMarkers.map((marker) => (
+                <span
+                    class="mountain-viewer__contour-marker"
+                    style={`left:${marker.left}%;top:${marker.top}%`}
+                    title={marker.name}
+                    aria-label={marker.name}
+                ></span>
+            ))}
         </div>
         <div class="mountain-viewer__footer">
             Contour data · <a href={contourSource.url} target="_blank" rel="noreferrer">
@@ -156,7 +178,7 @@ const contourSource = MAP_SOURCES[MAP_REGIONS[regionId].source].elevation;
                     <iframe
                         class="mountain-viewer__panorama"
                         data-peakfinder-src={panoramaUrl}
-                        title={`Mountain panorama viewed from ${mountainName}`}
+                        title={`Mountain panorama viewed from ${panoramaName}`}
                         loading="lazy"
                         allow="fullscreen"
                         allowfullscreen

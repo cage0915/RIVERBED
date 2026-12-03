@@ -28,6 +28,28 @@ test('findNewlyTaggedMountains ignores Mountains already tagged in the album', (
     ]);
 });
 
+test('family tags round-trip without being treated as newly tagged Mountains', () => {
+    const input = {
+        'view.jpg': [{
+            kind: 'family',
+            familyId: 'tateyama',
+            map: 'japan',
+            x: 12.345,
+            y: 67.891,
+        }],
+    };
+    assert.deepEqual(parseTagMapInput(input), {
+        'view.jpg': [{
+            kind: 'family',
+            familyId: 'tateyama',
+            map: 'japan',
+            x: 12.35,
+            y: 67.89,
+        }],
+    });
+    assert.deepEqual(findNewlyTaggedMountains({}, input), []);
+});
+
 test('tags of same-named Mountains in different maps are distinct', () => {
     const japan = { name: '大雪山', map: 'japan', x: 10, y: 20 };
     const taiwan = { name: '大雪山', map: 'taiwan', x: 10, y: 20 };

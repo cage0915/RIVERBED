@@ -1,6 +1,12 @@
 // DEV-ONLY album editing tools; DevTool.astro is rendered only by `astro dev`.
 import { addOrUpdateTag, collectTaggedMountains, deleteTag as removeTagFromMap, normalizeTagMap, type TagMap } from "../../lib/dev-tag-state";
-import { isSameMountain, mountainTagHref, type MountainRef } from "../../lib/mountains/ref";
+import {
+    isMountainFamilyRef,
+    isSameMountain,
+    mountainFamilyTagHref,
+    mountainTagHref,
+    type MountainTagRef,
+} from "../../lib/mountains/ref";
 import { isMountainTagIndex, isMountainTagPage } from "../../lib/dev-route-state";
 import { installPageLifecycle } from "../../lib/client-page-lifecycle";
 import { remValueForInput, remValueFromInput } from "../../lib/rem-spacing";
@@ -25,6 +31,12 @@ type CachedMountain = {
     elevation: number | null;
     description: string;
     map: MountainMapId;
+    familyId?: string;
+};
+type CachedFamily = {
+    id: string;
+    map: MountainMapId;
+    name: string;
 };
 type MediaBlockType = 'Row' | 'PhotoCarousel' | 'PhotoPanorama';
 const isCarouselLikeType = (type: unknown) => type === 'PhotoCarousel' || type === 'PhotoPanorama';
@@ -80,6 +92,7 @@ type PendingPageStructureChange = {
     imports: File[];
 };
 let mountainCache: CachedMountain[] = [];
+let familyCache: CachedFamily[] = [];
 let mountainMaps: MountainMapDefinition[] = [];
 let savedAlbumTagMap: TagMap = {};
 let currentAlbumTagMap: TagMap = {};
@@ -94,7 +107,7 @@ let pendingStructurePhotoNodes: Map<string, HTMLElement> | null = null;
 const pendingStructureObjectUrls = new Map<File, string>();
 let pendingSaveInProgress = false;
 let activeTagMode = false;
-let copiedTag: MountainRef | null = null;
+let copiedTag: MountainTagRef | null = null;
 let activeBlockEditMode = false;
 let pendingTextBlockEditorKey: string | null = null;
 type InlineOrderPhotoAction = 'merge' | 'split' | null;
@@ -122,6 +135,7 @@ async function fetchMountains() {
         if (res.ok) {
             const data = await res.json();
             mountainCache = data.mountains || [];
+            familyCache = data.families || [];
             mountainMaps = data.maps || [];
         }
     } catch {}
@@ -139,17 +153,46 @@ const getPhotoIdFromWrapper = (wrapper: HTMLElement) =>
 
 const COPIED_TAG_KEY = 'devCopiedTag';
 
-const setCopiedTag = (tag: MountainRef | null) => {
+const familyForTag = (tag: MountainTagRef) =>
+    isMountainFamilyRef(tag)
+        ? familyCache.find(
+              (family) => family.map === tag.map && family.id === tag.familyId,
+          )
+        : undefined;
+
+const tagLabel = (tag: MountainTagRef) =>
+    isMountainFamilyRef(tag) ? familyForTag(tag)?.name ?? tag.familyId : tag.name;
+
+const tagHref = (tag: MountainTagRef) => {
+    if (!isMountainFamilyRef(tag)) {
+        const mountain = mountainCache.find((candidate) => isSameMountain(candidate, tag));
+        const family = mountain?.familyId
+            ? familyCache.find(
+                  (candidate) =>
+                      candidate.map === mountain.map && candidate.id === mountain.familyId,
+              )
+            : undefined;
+        return family ? mountainFamilyTagHref(family) : mountainTagHref(tag);
+    }
+    const family = familyForTag(tag);
+    return family ? mountainFamilyTagHref(family) : "#";
+};
+
+const setCopiedTag = (tag: MountainTagRef | null) => {
     copiedTag = tag;
     document.documentElement.classList.toggle('dev-tag-copy-active', Boolean(tag));
-    if (tag) localStorage.setItem(COPIED_TAG_KEY, JSON.stringify({ map: tag.map, name: tag.name }));
+    if (tag) localStorage.setItem(COPIED_TAG_KEY, JSON.stringify(tag));
     else localStorage.removeItem(COPIED_TAG_KEY);
 };
 
-const readStoredCopiedTag = (): MountainRef | null => {
+const readStoredCopiedTag = (): MountainTagRef | null => {
     try {
         const stored = JSON.parse(localStorage.getItem(COPIED_TAG_KEY) || 'null');
-        return typeof stored?.map === 'string' && typeof stored?.name === 'string'
+        if (typeof stored?.map !== 'string') return null;
+        if (stored.kind === 'family' && typeof stored.familyId === 'string') {
+            return { kind: 'family', map: stored.map, familyId: stored.familyId };
+        }
+        return typeof stored.name === 'string'
             ? { map: stored.map, name: stored.name }
             : null;
     } catch {
@@ -237,7 +280,8 @@ const updateSaveButtonState = (isSaving = false) => {
     updateEditModeAvailability(isSaving);
 };
 
-const rememberMountain = (tagged: MountainRef) => {
+const rememberMountain = (tagged: MountainTagRef) => {
+    if (isMountainFamilyRef(tagged)) return;
     if (mountainCache.some((mountain) => isSameMountain(mountain, tagged))) return;
     mountainCache = [...mountainCache, { ...tagged, elevation: null, description: '' }]
         .sort((left, right) => left.name.localeCompare(right.name, 'zh-Hant'));
@@ -252,13 +296,17 @@ const readAlbumTagStateFromDom = () => {
 
         const tags = Array.from(wrapper.querySelectorAll('.tag-name')).map((tagName) => {
             const el = tagName as HTMLElement;
-            return {
-                name: el.dataset.name || '',
+            const base = {
                 map: el.dataset.map || '',
                 x: parseFloat(el.dataset.x || '0'),
                 y: parseFloat(el.dataset.y || '0'),
             };
-        }).filter((tag) => tag.name && tag.map);
+            return el.dataset.kind === 'family' && el.dataset.familyId
+                ? { ...base, kind: 'family' as const, familyId: el.dataset.familyId }
+                : { ...base, name: el.dataset.name || '' };
+        }).filter((tag) => tag.map && (
+            isMountainFamilyRef(tag) ? tag.familyId : tag.name
+        ));
 
         if (tags.length > 0) {
             nextTagMap[getTagKeyFromPhotoId(photoId)] = tags;
@@ -306,16 +354,22 @@ const renderTagOverlay = (wrapper: HTMLElement) => {
 
     const overlay = document.createElement('div');
     overlay.className = 'tags-overlay';
-    overlay.innerHTML = displayTags.map((tag) => `
+    overlay.innerHTML = displayTags.map((tag) => {
+        const label = tagLabel(tag);
+        const familyData = isMountainFamilyRef(tag)
+            ? ` data-kind="family" data-family-id="${escapeHtml(tag.familyId)}"`
+            : '';
+        return `
         <div class="tag-marker" style="left: ${tag.displayX}%; top: ${tag.y}%;">
             <div class="tag-content">
                 <div class="tag-line"></div>
-                <a href="${escapeHtml(mountainTagHref(tag))}" class="tag-link" data-mountain-tag-link>
-                    <span class="tag-name" data-name="${escapeHtml(tag.name)}" data-map="${escapeHtml(tag.map)}" data-x="${tag.x}" data-y="${tag.y}">${escapeHtml(tag.name)}</span>
+                <a href="${escapeHtml(tagHref(tag))}" class="tag-link" data-mountain-tag-link>
+                    <span class="tag-name" data-name="${escapeHtml(label)}" data-map="${escapeHtml(tag.map)}"${familyData} data-x="${tag.x}" data-y="${tag.y}">${escapeHtml(label)}</span>
                 </a>
             </div>
         </div>
-    `).join('');
+    `;
+    }).join('');
     wrapper.appendChild(overlay);
 };
 
@@ -638,11 +692,11 @@ function createTagDialog() {
 }
 
 type TagDialogResult =
-    | { action: 'save'; mountain: MountainRef }
+    | { action: 'save'; mountain: MountainTagRef }
     | { action: 'delete' | 'cancel' };
 
 function showTagDialog(options: {
-    title: string; photoId: string; x: number; y: number; initial?: MountainRef; showDelete?: boolean
+    title: string; photoId: string; x: number; y: number; initial?: MountainTagRef; showDelete?: boolean
 }): Promise<TagDialogResult> {
     return new Promise(async (resolve) => {
         const mountains = await fetchMountains();
@@ -660,7 +714,7 @@ function showTagDialog(options: {
 
         titleEl.textContent = options.title;
         coordsEl.textContent = `${options.photoId.split('/').pop()}  x:${options.x.toFixed(1)}%  y:${options.y.toFixed(1)}%`;
-        input.value = options.initial?.name || "";
+        input.value = options.initial ? tagLabel(options.initial) : "";
         mapSelect.innerHTML = [
             '<option value="">Choose a map</option>',
             ...mountainMaps.map(
@@ -684,8 +738,15 @@ function showTagDialog(options: {
             const mapMountains = mountains.filter(
                 (mountain) => mountain.map === map,
             );
-            datalist.innerHTML = mapMountains
-                .map((mountain) => `<option value="${escapeHtml(mountain.name)}"></option>`)
+            const mapFamilies = familyCache.filter((family) => family.map === map);
+            datalist.innerHTML = [
+                ...mapFamilies.map(
+                    (family) => `<option value="${escapeHtml(family.name)}" label="Family"></option>`,
+                ),
+                ...mapMountains.map(
+                    (mountain) => `<option value="${escapeHtml(mountain.name)}"></option>`,
+                ),
+            ]
                 .join("");
             input.disabled = !map;
             input.placeholder = map
@@ -705,7 +766,7 @@ function showTagDialog(options: {
         const storedCopiedTag = readStoredCopiedTag();
         if (storedCopiedTag && !options.initial) {
             pasteBtn.style.display = 'flex';
-            pasteBtn.title = `Paste: ${storedCopiedTag.name}`;
+            pasteBtn.title = `Paste: ${tagLabel(storedCopiedTag)}`;
         } else {
             pasteBtn.style.display = 'none';
         }
@@ -720,20 +781,32 @@ function showTagDialog(options: {
             resolve(result);
         };
 
+        const selectedTag = (): MountainTagRef | null => {
+            const name = input.value.trim();
+            const map = mapSelect.value as MountainMapId | '';
+            if (!name || !map) return null;
+            const family = familyCache.find(
+                (candidate) => candidate.map === map && candidate.name === name,
+            );
+            return family
+                ? { kind: 'family', map, familyId: family.id }
+                : { map, name };
+        };
+
         const submitHandler = (e: Event) => {
             e.preventDefault();
-            const name = input.value.trim();
             const map = mapSelect.value as MountainMapId | '';
             if (!map) {
                 mapSelect.focus();
                 return;
             }
-            if (!name) {
+            const tag = selectedTag();
+            if (!tag) {
                 input.focus();
                 return;
             }
             dialog.close();
-            cleanup({ action: 'save', mountain: { map, name } });
+            cleanup({ action: 'save', mountain: tag });
         };
 
         const cancelHandler = () => {
@@ -747,11 +820,10 @@ function showTagDialog(options: {
         };
 
         const copyHandler = () => {
-            const tagName = input.value.trim();
-            const map = mapSelect.value;
-            if (tagName && map) {
-                setCopiedTag({ map, name: tagName });
-                showToast(`📄 Copied tag: ${tagName}`);
+            const tag = selectedTag();
+            if (tag) {
+                setCopiedTag(tag);
+                showToast(`📄 Copied tag: ${tagLabel(tag)}`);
             }
             dialog.close();
             cleanup({ action: 'cancel' });
@@ -765,8 +837,8 @@ function showTagDialog(options: {
                     localStorage.setItem('devTagMap', stored.map);
                     renderMapMountains();
                 }
-                input.value = stored.name;
-                showToast(`📋 Pasted "${stored.name}"`);
+                input.value = tagLabel(stored);
+                showToast(`📋 Pasted "${tagLabel(stored)}"`);
                 pasteBtn.style.display = 'none';
             }
         };
@@ -3095,7 +3167,7 @@ const performTagging = async (e: MouseEvent, wrapper: HTMLElement) => {
         currentAlbumTagMap = addOrUpdateTag(currentAlbumTagMap, photoKey, { ...res.mountain, x, y });
         rememberMountain(res.mountain);
         renderTagOverlaysForPhoto(photoId);
-        showToast(`📝 Pending addition: "${res.mountain.name}"`);
+        showToast(`📝 Pending addition: "${tagLabel(res.mountain)}"`);
     }
 };
 
@@ -3115,7 +3187,7 @@ const pasteCopiedTagAtPointer = (e: MouseEvent, wrapper: HTMLElement) => {
         y,
     });
     renderTagOverlaysForPhoto(photoId);
-    showToast(`📋 Pasted "${copiedTag.name}"`);
+    showToast(`📋 Pasted "${tagLabel(copiedTag)}"`);
     return true;
 };
 
@@ -3138,6 +3210,14 @@ const initTagEditButtons = () => {
             const photoId = wrapper ? getPhotoIdFromWrapper(wrapper) : '';
             const oldName = nameSpan.dataset.name || "";
             const oldMap = nameSpan.dataset.map || "";
+            const oldTag: MountainTagRef =
+                nameSpan.dataset.kind === 'family' && nameSpan.dataset.familyId
+                    ? {
+                          kind: 'family',
+                          map: oldMap,
+                          familyId: nameSpan.dataset.familyId,
+                      }
+                    : { map: oldMap, name: oldName };
             const oldX = parseFloat(nameSpan.dataset.x || "0");
             const oldY = parseFloat(nameSpan.dataset.y || "0");
 
@@ -3145,13 +3225,13 @@ const initTagEditButtons = () => {
 
             const res = await showTagDialog({
                 title: "Edit Tag",
-                photoId, x: oldX, y: oldY, initial: { map: oldMap, name: oldName }, showDelete: true
+                photoId, x: oldX, y: oldY, initial: oldTag, showDelete: true
             });
 
             if (res.action === 'cancel') return;
 
             const photoKey = getTagKeyFromPhotoId(photoId);
-            const previousTag = { name: oldName, map: oldMap, x: oldX, y: oldY };
+            const previousTag = { ...oldTag, x: oldX, y: oldY };
 
             if (res.action === 'delete') {
                 currentAlbumTagMap = removeTagFromMap(currentAlbumTagMap, photoKey, previousTag);
@@ -3169,7 +3249,7 @@ const initTagEditButtons = () => {
                 );
                 rememberMountain(res.mountain);
                 renderTagOverlaysForPhoto(photoId);
-                showToast(`📝 Pending update: "${res.mountain.name}"`);
+                showToast(`📝 Pending update: "${tagLabel(res.mountain)}"`);
             }
         });
 

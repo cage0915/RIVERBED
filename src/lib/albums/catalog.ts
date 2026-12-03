@@ -1,4 +1,4 @@
-import type { MountainRef } from "../mountains/ref.ts";
+import type { MountainRef, MountainTagRef } from "../mountains/ref.ts";
 import type { AlbumCatalog } from "./catalog-core.ts";
 import {
     buildAlbumCatalogFromManifests,
@@ -45,4 +45,8 @@ export async function getAlbumBySlug(slug: string): Promise<NormalizedAlbum | nu
 
 export async function getTaggedPhotos(mountain: MountainRef): Promise<TaggedPhoto[]> {
     return (await getAlbumCatalog()).getTaggedPhotos(mountain);
+}
+
+export async function getTaggedPhotosForTags(tags: MountainTagRef[]): Promise<TaggedPhoto[]> {
+    return (await getAlbumCatalog()).getTaggedPhotosForTags(tags);
 }

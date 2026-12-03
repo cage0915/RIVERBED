@@ -6,11 +6,19 @@ import { fileURLToPath } from "node:url";
 import { fromFile as openGeoTiff } from "geotiff";
 import sharp from "sharp";
 
+import {
+  JAPAN_TILE_ROOT,
+  TAIWAN_DEM_FILE,
+  formatDemMissing,
+  japanTileUrl,
+} from "../src/lib/mountains/dem.ts";
+
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(SCRIPT_DIR, "..");
 const GRID_SPACING_METRES = 20;
-const GRID_WIDTH = 21;
-const GRID_HEIGHT = 21;
+let GRID_WIDTH = 21;
+let GRID_HEIGHT = 21;
+let BOUNDARY_METRES = 400;
 const INTERPOLATION_SCALE = 4;
 const WORKING_GRID_SPACING_METRES =
   GRID_SPACING_METRES / INTERPOLATION_SCALE;
@@ -19,8 +27,6 @@ const INDEX_CONTOUR_INTERVAL_METRES = 100;
 const SVG_WIDTH = 177;
 const SVG_HEIGHT = 100;
 const GSI_ZOOM = 14;
-const GSI_TILE_URL =
-  "https://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{x}/{y}.png";
 const WEB_MERCATOR_RADIUS = 6_378_137;
 const WEB_MERCATOR_CIRCUMFERENCE = 2 * Math.PI * WEB_MERCATOR_RADIUS;
 
@@ -32,6 +38,7 @@ const option = (name) => {
 
 const selectedMap = option("--map");
 const selectedMountain = option("--mountain");
+const selectedFamily = option("--family");
 const overrideLatitude = option("--latitude");
 const overrideLongitude = option("--longitude");
 const debug = args.includes("--debug");
@@ -39,9 +46,17 @@ const outputRoot = path.resolve(
   PROJECT_ROOT,
   option("--output") ?? "public/contours",
 );
-const taiwanDemPath = option("--taiwan-dem") ?? process.env.TAIWAN_DEM_PATH;
+// Elevation data lives under .dem/ (see src/lib/mountains/dem.ts). With
+// --offline nothing is downloaded: missing data is reported as DEM_MISSING
+// for the mountain manager to download, which is how the dev server runs it.
+const offline = args.includes("--offline");
+const taiwanDemPath = path.resolve(
+  PROJECT_ROOT,
+  option("--taiwan-dem") ?? TAIWAN_DEM_FILE,
+);
 const tileCacheRoot = path.resolve(
-  option("--cache") ?? "/private/tmp/riverbed-gsi-dem-cache",
+  PROJECT_ROOT,
+  option("--cache") ?? JAPAN_TILE_ROOT,
 );
 
 const hasCoordinateOverride =
@@ -450,9 +465,9 @@ function renderSvg(values, width, height, metadata) {
     }
   }
 
-  const description = `${metadata.name} contours for a 400m by 400m area, generated from ${metadata.source} with a ${WORKING_GRID_SPACING_METRES}m interpolated working grid`;
+  const description = `${metadata.name} contours for a ${BOUNDARY_METRES}m by ${BOUNDARY_METRES}m area, generated from ${metadata.source} with a ${WORKING_GRID_SPACING_METRES}m interpolated working grid`;
   return [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SVG_WIDTH} ${SVG_HEIGHT}" preserveAspectRatio="none" role="presentation" data-boundary-metres="400" data-source-grid-spacing="${GRID_SPACING_METRES}" data-working-grid-spacing="${WORKING_GRID_SPACING_METRES}" data-contour-interval="${CONTOUR_INTERVAL_METRES}">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SVG_WIDTH} ${SVG_HEIGHT}" preserveAspectRatio="none" role="presentation" data-boundary-metres="${BOUNDARY_METRES}" data-source-grid-spacing="${GRID_SPACING_METRES}" data-working-grid-spacing="${WORKING_GRID_SPACING_METRES}" data-contour-interval="${CONTOUR_INTERVAL_METRES}">`,
     `<desc>${description}</desc>`,
     `<path d="${paths.minor.join("")}" fill="none" stroke="#111827" stroke-opacity=".7" stroke-width=".42" stroke-linecap="round" stroke-linejoin="round"/>`,
     `<path d="${paths.index.join("")}" fill="none" stroke="#111827" stroke-opacity=".7" stroke-width=".42" stroke-linecap="round" stroke-linejoin="round"/>`,
@@ -517,10 +532,10 @@ function wgs84ToTwd97(latitude, longitude) {
 }
 
 async function createTaiwanSampler(demPath) {
-  if (!demPath) {
-    throw new Error(
-      "Taiwan generation requires --taiwan-dem /path/to/dem_20m.tif or TAIWAN_DEM_PATH",
-    );
+  try {
+    await fs.access(demPath);
+  } catch {
+    throw new Error(formatDemMissing({ map: "taiwan" }));
   }
   const tiff = await openGeoTiff(demPath);
   const image = await tiff.getImage();
@@ -606,25 +621,35 @@ function coordinatesToGlobalPixels(latitude, longitude, zoom) {
   };
 }
 
-async function loadGsiTile(x, y) {
-  const cachePath = path.join(
-    tileCacheRoot,
-    String(GSI_ZOOM),
-    String(x),
-    `${y}.png`,
+const fileExists = (file) =>
+  fs.access(file).then(
+    () => true,
+    () => false,
   );
+
+/** A tile's pixels, or null where GSI has no data (open sea). Offline, a tile
+    not downloaded yet is added to `notDownloaded` instead. */
+async function loadGsiTile(x, y, notDownloaded) {
+  const tile = `${GSI_ZOOM}/${x}/${y}`;
+  const cachePath = path.join(tileCacheRoot, `${tile}.png`);
   let data;
-  try {
+  if (await fileExists(cachePath)) {
     data = await fs.readFile(cachePath);
-  } catch {
-    const url = GSI_TILE_URL.replace("{z}", String(GSI_ZOOM))
-      .replace("{x}", String(x))
-      .replace("{y}", String(y));
-    const response = await fetch(url);
+  } else if (await fileExists(`${cachePath}.missing`)) {
+    return null;
+  } else if (offline) {
+    notDownloaded.push(tile);
+    return null;
+  } else {
+    const response = await fetch(japanTileUrl(tile));
+    await fs.mkdir(path.dirname(cachePath), { recursive: true });
+    if (response.status === 404) {
+      await fs.writeFile(`${cachePath}.missing`, "");
+      return null;
+    }
     if (!response.ok)
       throw new Error(`GSI tile ${x}/${y}: HTTP ${response.status}`);
     data = Buffer.from(await response.arrayBuffer());
-    await fs.mkdir(path.dirname(cachePath), { recursive: true });
     await fs.writeFile(cachePath, data);
   }
   const { data: pixels } = await sharp(data)
@@ -657,6 +682,7 @@ async function sampleJapan({ latitude, longitude }) {
     (centre.y + halfHeightPixels + interpolationHaloPixels) / 256,
   );
   const tiles = new Map();
+  const notDownloaded = [];
 
   await Promise.all(
     Array.from(
@@ -667,10 +693,16 @@ async function sampleJapan({ latitude, longitude }) {
         { length: maximumTileY - minimumTileY + 1 },
         (_, yOffset) => minimumTileY + yOffset,
       ).map(async (tileY) => {
-        tiles.set(`${tileX}/${tileY}`, await loadGsiTile(tileX, tileY));
+        const pixels = await loadGsiTile(tileX, tileY, notDownloaded);
+        if (pixels) tiles.set(`${tileX}/${tileY}`, pixels);
       }),
     ),
   );
+  if (notDownloaded.length > 0) {
+    throw new Error(
+      formatDemMissing({ map: "japan", tiles: notDownloaded.sort() }),
+    );
+  }
 
   const elevationAtPixel = (globalPixelX, globalPixelY) => {
     const tileX = Math.floor(globalPixelX / 256);
@@ -746,9 +778,42 @@ async function loadMountains(map) {
     )
     .map((mountain) =>
       overriddenLocation
-        ? { ...mountain, location: { ...mountain.location, ...overriddenLocation } }
-        : mountain,
+        ? { ...mountain, location: { ...mountain.location, ...overriddenLocation }, boundaryMetres: 400 }
+        : { ...mountain, boundaryMetres: 400 },
     );
+}
+
+function familyGeometry(members) {
+  const latitude = members.reduce((sum, member) => sum + member.location.latitude, 0) / members.length;
+  const longitude = members.reduce((sum, member) => sum + member.location.longitude, 0) / members.length;
+  const radians = Math.PI / 180;
+  const radius = 6_378_137;
+  const furthestAxis = members.reduce((maximum, member) => {
+    const east = (member.location.longitude - longitude) * radians * radius * Math.cos(latitude * radians);
+    const north = (member.location.latitude - latitude) * radians * radius;
+    return Math.max(maximum, Math.abs(east), Math.abs(north));
+  }, 0);
+  return {
+    location: { latitude, longitude },
+    boundaryMetres: Math.max(400, Math.ceil((2 * (furthestAxis + 100)) / 20) * 20),
+  };
+}
+
+async function loadFamilies(map) {
+  const [families, mountains] = await Promise.all([
+    JSON.parse(await fs.readFile(path.join(PROJECT_ROOT, "src/mountain-families.json"), "utf8")),
+    JSON.parse(await fs.readFile(path.join(PROJECT_ROOT, "src/mountains", `${map}.json`), "utf8")),
+  ]);
+  return families
+    .filter((family) => family.map === map && (!selectedFamily || family.id === selectedFamily))
+    .flatMap((family) => {
+      const members = mountains.filter(
+        (mountain) => mountain.familyId === family.id &&
+          Number.isFinite(mountain.location?.latitude) &&
+          Number.isFinite(mountain.location?.longitude),
+      );
+      return members.length > 0 ? [{ ...family, ...familyGeometry(members) }] : [];
+    });
 }
 
 async function main() {
@@ -762,10 +827,15 @@ async function main() {
     if (map !== "taiwan" && map !== "japan") {
       throw new Error(`Unsupported contour map: ${map}`);
     }
-    const mountains = await loadMountains(map);
+    const mountains = selectedFamily ? [] : await loadMountains(map);
+    const families = selectedMountain ? [] : await loadFamilies(map);
+    const contourTargets = [...mountains, ...families];
     const outputDirectory = path.join(outputRoot, map);
     await fs.mkdir(outputDirectory, { recursive: true });
-    for (const mountain of mountains) {
+    for (const mountain of contourTargets) {
+      BOUNDARY_METRES = mountain.boundaryMetres;
+      GRID_WIDTH = BOUNDARY_METRES / GRID_SPACING_METRES + 1;
+      GRID_HEIGHT = GRID_WIDTH;
       const sample =
         map === "taiwan"
           ? await taiwanSampler(mountain.location)
@@ -810,9 +880,9 @@ async function main() {
       process.stdout.write(`Generated ${map}/${mountain.name}\n`);
     }
 
-    if (!selectedMountain) {
+    if (!selectedMountain && !selectedFamily) {
       const generatedNames = new Set(
-        mountains.map((mountain) => `${assetName(mountain.name)}.svg`),
+        contourTargets.map((mountain) => `${assetName(mountain.name)}.svg`),
       );
       const existingFiles = await fs.readdir(outputDirectory);
       await Promise.all(

@@ -2,21 +2,42 @@ import type { APIRoute } from "astro";
 
 import { sanitizeMountainEntry } from "../lib/mountains/editor";
 import {
+    createMountainMapProposal,
     isMountainSourceMap,
     readAllMountainMaps,
     readMountainMap,
-    writeMountainMap,
 } from "../lib/mountains/files";
+import {
+    createMountainFamilyProposal,
+    readMountainFamilies,
+} from "../lib/mountains/family-files";
+import { parseMountainFamilies } from "../lib/mountains/family-schema";
+import { commitTextFiles } from "../lib/source-transaction";
 import {
     MOUNTAIN_MAP_DEFINITIONS,
     type MountainMapId,
 } from "../lib/mountains/catalog";
 import { MAP_SOURCES } from "../lib/mountains/map";
 import {
+    generateMountainContourPreview,
     mountainContourFileExists,
-    regenerateMountainContour,
+    regenerateMountainFamilyContour,
+    taiwanDemExists,
+    writeMountainContour,
 } from "../lib/mountains/contour-files";
+import { DemMissingError } from "../lib/mountains/dem";
 import { json } from "./_http";
+import { readAllAlbumManifestFiles } from "../lib/albums/manifest-files";
+import { isMountainFamilyRef } from "../lib/mountains/ref";
+
+const familyTagsInAlbums = async () => {
+    const manifests = await readAllAlbumManifestFiles(process.cwd());
+    return Object.values(manifests).flatMap((manifest) =>
+        manifest.photos.flatMap((photo) => photo.tags.flatMap((tag) =>
+            isMountainFamilyRef(tag) ? [tag] : [],
+        )),
+    );
+};
 
 const readJson = async <T>(file: string): Promise<T> => {
     const fs = await import("node:fs/promises");
@@ -26,8 +47,10 @@ const readJson = async <T>(file: string): Promise<T> => {
 export const GET: APIRoute = async () => {
     const path = await import("node:path");
     const regionsFile = path.resolve(process.cwd(), "src/map-regions.json");
-    const [mountains, mapConfig] = await Promise.all([
+    const [mountains, families, familyTags, mapConfig] = await Promise.all([
         readAllMountainMaps(),
+        readMountainFamilies(),
+        familyTagsInAlbums(),
         readJson<{
             regions: Record<string, unknown>;
         }>(regionsFile),
@@ -35,6 +58,13 @@ export const GET: APIRoute = async () => {
 
     return json({
         mountains,
+        families,
+        familyTagCounts: Object.fromEntries(families.map((family) => [
+            `${family.map}\0${family.id}`,
+            familyTags.filter(
+                (tag) => tag.map === family.map && tag.familyId === family.id,
+            ).length,
+        ])),
         maps: MOUNTAIN_MAP_DEFINITIONS,
         regions: mapConfig.regions,
         sources: MAP_SOURCES,
@@ -48,8 +78,35 @@ type MountainChangeRequest = {
     forceContour?: boolean;
 };
 
+const validateFamilyMembership = (
+    mountains: Awaited<ReturnType<typeof readAllMountainMaps>>,
+    families: ReturnType<typeof parseMountainFamilies>,
+) => {
+    for (const family of families) {
+        if (mountains.some((mountain) =>
+            mountain.map === family.map && mountain.name === family.name
+        )) {
+            throw new Error(`Family name collides with mountain: ${family.name}`);
+        }
+    }
+    for (const mountain of mountains) {
+        if (!mountain.familyId) continue;
+        const family = families.find(
+            (candidate) =>
+                candidate.map === mountain.map && candidate.id === mountain.familyId,
+        );
+        if (!family) throw new Error(`Unknown family for ${mountain.name}`);
+        if (mountain.location && mountain.location.region !== family.region) {
+            throw new Error(`${mountain.name} must use family region ${family.region}`);
+        }
+    }
+};
+
 export const POST: APIRoute = async ({ request }) => {
-    let body: MountainChangeRequest & { changes?: MountainChangeRequest[] };
+    let body: MountainChangeRequest & {
+        changes?: MountainChangeRequest[];
+        families?: unknown;
+    };
     try {
         body = await request.json();
     } catch {
@@ -65,14 +122,20 @@ export const POST: APIRoute = async ({ request }) => {
     const regionsFile = path.resolve(process.cwd(), "src/map-regions.json");
 
     try {
-        const mapConfig = await readJson<{ regions: Record<string, unknown> }>(
-            regionsFile,
-        );
+        const [mapConfig, originalFamilies] = await Promise.all([
+            readJson<{ regions: Record<string, unknown> }>(regionsFile),
+            readMountainFamilies(),
+        ]);
         const validRegions = new Set(Object.keys(mapConfig.regions));
         const mapMountains = new Map<MountainMapId, Awaited<ReturnType<typeof readMountainMap>>>();
         const originalMaps = new Map<MountainMapId, Awaited<ReturnType<typeof readMountainMap>>>();
         const changedMaps = new Set<MountainMapId>();
-        const contourJobs: Array<{ map: MountainMapId; name: string }> = [];
+        const contourJobs: Array<{
+            map: MountainMapId;
+            name: string;
+            location: { latitude: number; longitude: number };
+        }> = [];
+        const familyContourJobs = new Set<string>();
         const savedMountains = [];
         const seen = new Set<string>();
 
@@ -120,26 +183,109 @@ export const POST: APIRoute = async ({ request }) => {
                 hasCoordinates &&
                 (change.forceContour === true || coordinatesChanged || contourMissing)
             ) {
-                contourJobs.push({ map: change.map, name: mountain.name });
+                contourJobs.push({
+                    map: change.map,
+                    name: mountain.name,
+                    location: mountain.location!,
+                });
+            }
+            if (
+                coordinatesChanged ||
+                previousMountain.familyId !== mountain.familyId ||
+                change.forceContour === true
+            ) {
+                for (const familyId of [previousMountain.familyId, mountain.familyId]) {
+                    if (familyId) familyContourJobs.add(`${change.map}\0${familyId}`);
+                }
             }
             savedMountains.push({ ...mountain, map: change.map });
         }
 
-        try {
-            await Promise.all(
-                [...changedMaps].map((map) =>
-                    writeMountainMap(map, mapMountains.get(map)!),
-                ),
+        const maps = MOUNTAIN_MAP_DEFINITIONS.map((definition) => definition.id);
+        const finalMountains = (await Promise.all(
+            maps.map(async (map) => ({
+                map,
+                mountains: mapMountains.get(map) ?? await readMountainMap(map),
+            })),
+        )).flatMap(({ map, mountains }) =>
+            mountains.map((mountain) => ({ ...mountain, map })),
+        );
+        const proposedFamilies = body.families === undefined
+            ? originalFamilies
+            : parseMountainFamilies(body.families, validRegions);
+        const families = proposedFamilies.filter((family) =>
+            finalMountains.some(
+                (mountain) =>
+                    mountain.map === family.map && mountain.familyId === family.id,
+            ),
+        );
+        validateFamilyMembership(finalMountains, families);
+        const familyTags = await familyTagsInAlbums();
+        const orphanedTag = familyTags.find((tag) => !families.some(
+            (family) => family.map === tag.map && family.id === tag.familyId,
+        ));
+        if (orphanedTag) {
+            throw new Error("Remove photo tags for this family before deleting its last mountain");
+        }
+        const familiesChanged = JSON.stringify(originalFamilies) !== JSON.stringify(families);
+        for (const family of families) {
+            const previous = originalFamilies.find(
+                (candidate) => candidate.map === family.map && candidate.id === family.id,
             );
-            for (const job of contourJobs) {
-                await regenerateMountainContour(job.map, job.name);
+            if (!previous || previous.name !== family.name) {
+                familyContourJobs.add(`${family.map}\0${family.id}`);
+            }
+        }
+
+        // Draw every new contour before writing anything. A failure, such as
+        // elevation data not downloaded yet, then leaves the source files
+        // untouched, so the dev server does not reload the page and the
+        // manager keeps the unsaved edits beside the error.
+        if (
+            [...familyContourJobs].some((key) => key.startsWith("taiwan\0")) &&
+            !(await taiwanDemExists())
+        ) {
+            throw new DemMissingError({ map: "taiwan" });
+        }
+        const contourSvgs = [];
+        for (const job of contourJobs) {
+            contourSvgs.push({
+                ...job,
+                svg: await generateMountainContourPreview(job.map, job.name, job.location),
+            });
+        }
+
+        try {
+            await commitTextFiles([
+                ...await Promise.all(
+                    [...changedMaps].map((map) =>
+                        createMountainMapProposal(map, mapMountains.get(map)!, validRegions),
+                    ),
+                ),
+                ...(familiesChanged
+                    ? [await createMountainFamilyProposal(families, validRegions)]
+                    : []),
+            ]);
+            for (const job of contourSvgs) {
+                await writeMountainContour(job.map, job.name, job.svg);
+            }
+            for (const key of familyContourJobs) {
+                const [map, familyId] = key.split("\0") as [MountainMapId, string];
+                if (families.some((family) => family.map === map && family.id === familyId)) {
+                    await regenerateMountainFamilyContour(map, familyId);
+                }
             }
         } catch (error) {
-            await Promise.all(
-                [...changedMaps].map((map) =>
-                    writeMountainMap(map, originalMaps.get(map)!),
+            await commitTextFiles([
+                ...await Promise.all(
+                    [...changedMaps].map((map) =>
+                        createMountainMapProposal(map, originalMaps.get(map)!, validRegions),
+                    ),
                 ),
-            );
+                ...(familiesChanged
+                    ? [await createMountainFamilyProposal(originalFamilies, validRegions)]
+                    : []),
+            ]);
             throw error;
         }
 
@@ -148,14 +294,20 @@ export const POST: APIRoute = async ({ request }) => {
                 success: true,
                 mountain: savedMountains[0],
                 contourGenerated: contourJobs.length > 0,
+                families,
             });
         }
         return json({
             success: true,
             mountains: savedMountains,
             contoursGenerated: contourJobs.length,
+            familyContoursGenerated: familyContourJobs.size,
+            families,
         });
     } catch (error) {
+        if (error instanceof DemMissingError) {
+            return json({ error: error.message, dem: error.missing }, 409);
+        }
         return json(
             { error: error instanceof Error ? error.message : "Unable to save mountain" },
             400,

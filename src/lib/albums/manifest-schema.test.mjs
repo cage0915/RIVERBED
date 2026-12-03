@@ -44,6 +44,21 @@ test("parses a valid local cover and defaults omitted photo tags", () => {
     assert.notEqual(manifest.photos[1], input.photos[1]);
 });
 
+test("parses family photo tags without changing legacy Mountain tags", () => {
+    const input = validManifest();
+    input.photos[0].tags.push({
+        kind: "family",
+        familyId: "tateyama",
+        map: "japan",
+        x: 40,
+        y: 50,
+    });
+    assert.deepEqual(
+        parseAlbumManifest(input, "taiwan/morning-walk").photos[0].tags,
+        input.photos[0].tags,
+    );
+});
+
 test("parses optional intrinsic photo dimensions", () => {
     const input = validManifest();
     input.photos[0].width = 3000;

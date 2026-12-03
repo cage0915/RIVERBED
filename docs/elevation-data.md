@@ -24,7 +24,9 @@ resolution or product names.
   `不分幅_全台及澎湖DEM.zip`, about 96 MB, at
   `https://www.tgos.tw/MDE/VirtualDir_TC/Product/9981ede9-584a-4470-8c5c-dbe579d4ecb4/不分幅_全台及澎湖DEM.zip`.
   Per-county zips are also listed, but together they are larger than the
-  whole-island zip.
+  whole-island zip. The contour generator reads `dem_20m.tif` from
+  `.dem/taiwan/` (git ignores `.dem/`); the mountain manager's Download button
+  fetches the zip and extracts it there.
 - Contents:
 
   | File | Size | Samples | Origin (`.tfw`, top-left sample centre) | Notes |
@@ -64,9 +66,9 @@ resolution or product names.
   20 m). The relief generator uses z8, where one pixel is about 490 m at 36°N,
   about the size of Japan's relief grid cell. All of Japan at z8 spans about 480
   tiles, and only 96 of them contain land.
-- Cache: the contour generator defaults to `/private/tmp/riverbed-gsi-dem-cache`,
-  and the relief generator to `riverbed-gsi-dem-cache` under the system temp
-  directory. Pass `--cache` to either generator to override.
+- Cache: both generators keep tiles under `.dem/japan/` (git ignores `.dem/`).
+  The mountain manager downloads the tiles a contour needs into it. Pass
+  `--cache` to either generator to override.
 
 ## Relief settings and why
 

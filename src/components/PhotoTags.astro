@@ -1,6 +1,13 @@
 ---
 import type { PhotoTag } from "../lib/albums/types";
-import { mountainTagHref } from "../lib/mountains/ref";
+import {
+    getMountainFamily,
+    getMountainPageHref,
+} from "../lib/mountains/catalog";
+import {
+    isMountainFamilyRef,
+    mountainFamilyTagHref,
+} from "../lib/mountains/ref";
 
 /** A photo's mountain tags, drawn over the photo. Place it inside the
     positioned element that holds the photo. */
@@ -9,12 +16,38 @@ interface Props {
 }
 
 const { tags } = Astro.props;
+type DisplayTag = {
+    map: string;
+    x: number;
+    y: number;
+    label: string;
+    href: string;
+    kind?: "family";
+    familyId?: string;
+};
+const displayTags: DisplayTag[] = tags.flatMap<DisplayTag>((tag) => {
+    if (!isMountainFamilyRef(tag)) {
+        return [{ map: tag.map, x: tag.x, y: tag.y, label: tag.name, href: getMountainPageHref(tag) }];
+    }
+    const family = getMountainFamily(tag.map, tag.familyId);
+    return family
+        ? [{
+              map: tag.map,
+              x: tag.x,
+              y: tag.y,
+              kind: "family",
+              familyId: tag.familyId,
+              label: family.name,
+              href: mountainFamilyTagHref(family),
+          }]
+        : [];
+});
 ---
 
 {
-    tags.length > 0 && (
+    displayTags.length > 0 && (
         <div class="tags-overlay">
-            {tags.map((tag) => (
+            {displayTags.map((tag) => (
                 <div
                     class="tag-marker"
                     style={`left: ${tag.x}%; top: ${tag.y}%;`}
@@ -22,18 +55,20 @@ const { tags } = Astro.props;
                     <div class="tag-content">
                         <div class="tag-line" />
                         <a
-                            href={mountainTagHref(tag)}
+                            href={tag.href}
                             class="tag-link"
                             data-mountain-tag-link
                         >
                             <span
                                 class="tag-name"
-                                data-name={tag.name}
+                                data-name={tag.label}
                                 data-map={tag.map}
+                                data-kind={tag.kind}
+                                data-family-id={tag.familyId}
                                 data-x={tag.x}
                                 data-y={tag.y}
                             >
-                                {tag.name}
+                                {tag.label}
                             </span>
                         </a>
                     </div>

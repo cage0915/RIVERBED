@@ -134,6 +134,36 @@ test("projects tags only from block content in stable Album and content order", 
     assert.equal(catalog.getPhoto("yama/first/missing.jpg"), null);
 });
 
+test("family aggregation matches direct and member tags without duplicate photos", () => {
+    const member = { name: "雄山", map: "japan", x: 10, y: 20 };
+    const family = {
+        kind: "family",
+        familyId: "tateyama",
+        map: "japan",
+        x: 30,
+        y: 40,
+    };
+    const catalog = createAlbumCatalog([
+        record("yama/tateyama", manifest({
+            title: "立山",
+            order: 1,
+            photos: [
+                { filename: "both.jpg", tags: [member, family] },
+                { filename: "member.jpg", tags: [member] },
+                { filename: "family.jpg", tags: [family] },
+            ],
+        }), ["both.jpg", "member.jpg", "family.jpg"]),
+    ]);
+
+    assert.deepEqual(
+        catalog.getTaggedPhotosForTags([
+            { map: "japan", name: "雄山" },
+            { kind: "family", map: "japan", familyId: "tateyama" },
+        ]).map((photo) => photo.filename),
+        ["both.jpg", "member.jpg", "family.jpg"],
+    );
+});
+
 test("resolves external covers only to tracked manifest inventory", () => {
     const catalog = createAlbumCatalog([
         record("yama/source", manifest({

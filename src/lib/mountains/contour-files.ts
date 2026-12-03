@@ -1,8 +1,6 @@
 import { getMountainContourAssetName } from "./contours";
 import type { MountainMapId } from "./catalog";
-
-const DEFAULT_TAIWAN_DEM_PATH =
-    "/private/tmp/riverbed-taiwan-dem/不分幅_全台及澎湖DEM/dem_20m.tif";
+import { DemMissingError, parseDemMissing, TAIWAN_DEM_FILE } from "./dem";
 
 export const mountainContourFileExists = async (
     map: MountainMapId,
@@ -25,6 +23,39 @@ export const mountainContourFileExists = async (
     }
 };
 
+/** Runs scripts/generate-mountain-contours.mjs offline: it reads elevation
+    data only from .dem/ and reports what is missing as a DemMissingError. */
+const runContourGenerator = async (generatorArgs: string[]) => {
+    const path = await import("node:path");
+    const { execFile } = await import("node:child_process");
+    const script = path.resolve(
+        process.cwd(),
+        "scripts/generate-mountain-contours.mjs",
+    );
+    await new Promise<void>((resolve, reject) => {
+        execFile(
+            process.execPath,
+            [script, "--offline", ...generatorArgs],
+            {
+                cwd: process.cwd(),
+                timeout: 120_000,
+                maxBuffer: 2 * 1024 * 1024,
+            },
+            (error, _stdout, stderr) => {
+                if (!error) return resolve();
+                const missing = parseDemMissing(stderr);
+                if (missing) return reject(new DemMissingError(missing));
+                reject(
+                    new Error(
+                        stderr.trim() ||
+                            `Unable to generate contour: ${error.message}`,
+                    ),
+                );
+            },
+        );
+    });
+};
+
 const runMountainContourGenerator = async (
     map: MountainMapId,
     name: string,
@@ -33,14 +64,7 @@ const runMountainContourGenerator = async (
         location?: { latitude: number; longitude: number };
     } = {},
 ) => {
-    const fs = await import("node:fs/promises");
-    const path = await import("node:path");
-    const { execFile } = await import("node:child_process");
-    const script = path.resolve(
-        process.cwd(),
-        "scripts/generate-mountain-contours.mjs",
-    );
-    const args = [script, "--map", map, "--mountain", name];
+    const args = ["--map", map, "--mountain", name];
     if (options.outputRoot) args.push("--output", options.outputRoot);
     if (options.location) {
         args.push(
@@ -50,57 +74,43 @@ const runMountainContourGenerator = async (
             String(options.location.longitude),
         );
     }
-
-    if (map === "taiwan") {
-        const candidates = [
-            import.meta.env.TAIWAN_DEM_PATH,
-            process.env.TAIWAN_DEM_PATH,
-            DEFAULT_TAIWAN_DEM_PATH,
-        ].filter((value): value is string => Boolean(value));
-        let demPath: string | undefined;
-        for (const candidate of candidates) {
-            try {
-                await fs.access(candidate);
-                demPath = candidate;
-                break;
-            } catch {
-                // Try the next configured DEM path.
-            }
-        }
-        if (!demPath) {
-            throw new Error(
-                "Taiwan contour generation requires TAIWAN_DEM_PATH to point to dem_20m.tif",
-            );
-        }
-        args.push("--taiwan-dem", demPath);
-    }
-
-    await new Promise<void>((resolve, reject) => {
-        execFile(
-            process.execPath,
-            args,
-            {
-                cwd: process.cwd(),
-                timeout: 120_000,
-                maxBuffer: 2 * 1024 * 1024,
-            },
-            (error, _stdout, stderr) => {
-                if (!error) return resolve();
-                reject(
-                    new Error(
-                        stderr.trim() ||
-                            `Unable to generate contour for ${name}: ${error.message}`,
-                    ),
-                );
-            },
-        );
-    });
+    await runContourGenerator(args);
 };
 
-export const regenerateMountainContour = async (
+const runMountainFamilyContourGenerator = async (
+    map: MountainMapId,
+    familyId: string,
+) => runContourGenerator(["--map", map, "--family", familyId]);
+
+export const taiwanDemExists = async () => {
+    const fs = await import("node:fs/promises");
+    const path = await import("node:path");
+    return fs.access(path.resolve(process.cwd(), TAIWAN_DEM_FILE)).then(
+        () => true,
+        () => false,
+    );
+};
+
+/** Puts a contour drawn by generateMountainContourPreview in place. */
+export const writeMountainContour = async (
     map: MountainMapId,
     name: string,
-) => runMountainContourGenerator(map, name);
+    svg: string,
+) => {
+    const fs = await import("node:fs/promises");
+    const path = await import("node:path");
+    const directory = path.resolve(process.cwd(), "public/contours", map);
+    await fs.mkdir(directory, { recursive: true });
+    await fs.writeFile(
+        path.join(directory, `${getMountainContourAssetName(name)}.svg`),
+        svg,
+    );
+};
+
+export const regenerateMountainFamilyContour = async (
+    map: MountainMapId,
+    familyId: string,
+) => runMountainFamilyContourGenerator(map, familyId);
 
 export const generateMountainContourPreview = async (
     map: MountainMapId,

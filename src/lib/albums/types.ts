@@ -1,9 +1,9 @@
-import type { MountainRef } from "../mountains/ref.ts";
+import type { MountainTagRef } from "../mountains/ref.ts";
 
 export type AlbumSlug = `${string}/${string}`;
 
 /** A Mountain marked at a point on a photo, in percent of its width and height. */
-export type PhotoTag = MountainRef & {
+export type PhotoTag = MountainTagRef & {
     x: number;
     y: number;
 };

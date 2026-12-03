@@ -436,8 +436,16 @@
   },
   {
     "name": "富士ノ折立",
-    "elevation": null,
-    "description": ""
+    "elevation": 2999,
+    "description": "",
+    "alternateName": "ふじのおりたて",
+    "familyId": "立山",
+    "coverKey": "yama/2026-tateyama-tsurugi/KCS05755.jpg",
+    "location": {
+      "latitude": 36.57919,
+      "longitude": 137.62138,
+      "region": "jp-northern-alps"
+    }
   },
   {
     "name": "焼山",

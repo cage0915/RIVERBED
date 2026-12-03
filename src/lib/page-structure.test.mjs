@@ -51,8 +51,12 @@ test('mountain navigation uses the static yama tag route hierarchy', () => {
     assert.match(folderPage, /href=[{]["']\/yama\/tags["'][}]/);
     for (const source of [mountainGrid, photoTags, devTool, mountainDevTool, mountainMap]) {
         assert.doesNotMatch(source, /\/tags\/\$\{/);
-        assert.match(source, /mountainTagHref/);
     }
+    assert.match(mountainGrid, /getMountainPageHref/);
+    assert.match(photoTags, /getMountainPageHref/);
+    assert.match(devTool, /mountainTagHref/);
+    assert.match(mountainDevTool, /mountainTagHref/);
+    assert.match(mountainMap, /getMountainPageHref/);
     assert.doesNotMatch(siteDevTools, /["'`]\/tags\//);
     assert.match(siteDevTools, /\/yama\/tags\//);
     assert.equal(
@@ -890,14 +894,14 @@ test('inline editor provides F1 tag, F2 merge, and F3 split shortcuts', () => {
 test('copied tags paste directly on right click and Escape clears the copy state', () => {
     const devTool = readDevToolSource();
 
-    assert.match(devTool, /let copiedTag: MountainRef \| null = null;/);
-    assert.match(devTool, /const setCopiedTag = \(tag: MountainRef \| null\) =>/);
+    assert.match(devTool, /let copiedTag: MountainTagRef \| null = null;/);
+    assert.match(devTool, /const setCopiedTag = \(tag: MountainTagRef \| null\) =>/);
     assert.match(devTool, /html\.dev-tag-copy-active[\s\S]*?cursor: url\("data:image\/svg\+xml/);
     assert.match(devTool, /fill='%23facc15'/);
     assert.match(devTool, /M12 4v6M12 14v6M4 12h6M14 12h6/);
     assert.match(devTool, /const pasteCopiedTagAtPointer = \(e: MouseEvent, wrapper: HTMLElement\) =>/);
     assert.match(devTool, /if \(pasteCopiedTagAtPointer\(e as MouseEvent, wrapper as HTMLElement\)\) return;/);
-    assert.match(devTool, /setCopiedTag\(\{ map, name: tagName \}\);/);
+    assert.match(devTool, /setCopiedTag\(tag\);/);
     assert.match(devTool, /if \(activeTagMode && copiedTag\) \{[\s\S]*?setCopiedTag\(null\);/);
 });
 
@@ -1529,6 +1533,60 @@ test("covered client scripts do not retain after-swap initializers", () => {
     assert.match(
         mountainTagGrid,
         /sortGroups\(\);\s*updateButtons\(\);\s*return \(\) =>/,
+    );
+});
+
+test("mountain manager region picker assigns the displayed region", () => {
+    const manager = readProjectFile("src/components/MountainDevTool.astro");
+
+    assert.match(
+        manager,
+        /regionTriggerLabel\.textContent = managerData\?\.regions\[currentRegionId\]\?\.label/,
+    );
+    assert.match(
+        manager,
+        /const chooseRegion = \(regionId: string\) => \{\s*assignRegion\(regionId\);\s*filterRegion\(regionId\);/,
+    );
+    assert.match(manager, /case "pin":\s*chooseRegion\(regionId\);/);
+    assert.match(manager, /default:\s*closeRegionMenu\(true\);\s*chooseRegion\(regionId\);/);
+});
+
+test("mountain manager survives consecutive development reloads after saving", () => {
+    const manager = readProjectFile("src/components/MountainDevTool.astro");
+
+    assert.doesNotMatch(
+        manager,
+        /dialog\.addEventListener\("close", clearPreservedManagerState\)/,
+    );
+    assert.match(
+        manager,
+        /closeButton\.addEventListener\("click",[\s\S]*?clearPreservedManagerState\(\);\s*dialog\.close\(\);/,
+    );
+    assert.match(
+        manager,
+        /dialog\.addEventListener\("cancel",[\s\S]*?clearPreservedManagerState\(\);\s*}\);/,
+    );
+    assert.doesNotMatch(manager, /setTimeout\(clearPreservedManagerState/);
+    assert.doesNotMatch(
+        manager,
+        /sessionStorage\.removeItem\(REOPEN_MANAGER_KEY\);\s*button\.click\(\)/,
+    );
+    assert.equal(
+        manager.match(/sessionStorage\.removeItem\(RESTORE_MANAGER_KEY\)/g)?.length,
+        1,
+    );
+});
+
+test("mountain manager follows the current tag page when reopened", () => {
+    const manager = readProjectFile("src/components/MountainDevTool.astro");
+
+    assert.match(
+        manager,
+        /const isBackgroundMountain = \(mountain: MountainRef\) => \{\s*const backgroundMountain = parseMountainTagPath\(location\.pathname\)/,
+    );
+    assert.match(
+        manager,
+        /if \(managerPagePathname !== location\.pathname\) \{\s*managerPagePathname = location\.pathname;\s*const mountain = pageMountain\(\);\s*if \(mountain\) loadMountain\(mountain\);/,
     );
 });
 

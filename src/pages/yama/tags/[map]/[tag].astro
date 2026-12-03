@@ -4,6 +4,7 @@ import Row from "../../../../components/Row.astro";
 import Photo from "../../../../components/Photo.astro";
 import PhotoTags from "../../../../components/PhotoTags.astro";
 import MountainProfile from "../../../../components/MountainProfile.astro";
+import MountainFamilyProfile from "../../../../components/MountainFamilyProfile.astro";
 // Mountain details and tagged albums use light, medium and bold CJK faces.
 import "@fontsource/noto-sans-jp/300.css";
 import "@fontsource/noto-sans-jp/500.css";
@@ -14,8 +15,15 @@ import "@fontsource/noto-sans-tc/700.css";
 import {
     getAlbumCatalog,
     getTaggedPhotos,
+    getTaggedPhotosForTags,
 } from "../../../../lib/albums/catalog";
-import { allMountains as mountainsData } from "../../../../lib/mountains/catalog";
+import {
+    allMountainFamilies,
+    allMountains as mountainsData,
+    getMountainFamily,
+    getMountainFamilyByName,
+    getMountainFamilyMembers,
+} from "../../../../lib/mountains/catalog";
 import {
     getThumbnailSrcSet,
     getThumbnailUrl,
@@ -23,16 +31,31 @@ import {
 } from "../../../../lib/constants";
 import { photoColorStyle } from "../../../../lib/photo-color";
 import { tagPathParams } from "../../../../lib/static-paths";
-import { isSameMountain } from "../../../../lib/mountains/ref";
+import {
+    isMountainFamilyRef,
+    isSameMountain,
+    mountainFamilyTagHref,
+} from "../../../../lib/mountains/ref";
 
 export async function getStaticPaths() {
     const albums = (await getAlbumCatalog()).getAlbums();
     return tagPathParams(
-        mountainsData,
+        [
+            ...mountainsData,
+            ...allMountainFamilies.map((family) => ({
+                map: family.map,
+                name: family.name,
+            })),
+        ],
         albums.flatMap((album) =>
             album.photos
                 .filter((photo) => photo.isContent)
                 .flatMap((photo) => photo.tags)
+                .flatMap((tag) => {
+                    if (!isMountainFamilyRef(tag)) return [tag];
+                    const family = getMountainFamily(tag.map, tag.familyId);
+                    return family ? [{ map: family.map, name: family.name }] : [];
+                })
         ),
     );
 }
@@ -42,8 +65,19 @@ const { map, tag } = Astro.params as { map: string; tag: string };
 const decodedTag = decodeURIComponent(tag);
 const mountainRef = { map, name: decodedTag };
 const mountain = mountainsData.find((entry) => isSameMountain(entry, mountainRef));
-const matchingPhotos = await getTaggedPhotos(mountainRef);
-const representativePhotoKey = mountain?.coverKey;
+const family = getMountainFamilyByName(map, decodedTag);
+if (mountain?.familyId) {
+    const parent = getMountainFamily(mountain.map, mountain.familyId);
+    if (parent) return Astro.redirect(mountainFamilyTagHref(parent), 301);
+}
+const familyMembers = family ? getMountainFamilyMembers(family) : [];
+const matchingPhotos = family
+    ? await getTaggedPhotosForTags([
+          { kind: "family", map: family.map, familyId: family.id },
+          ...familyMembers.map(({ map, name }) => ({ map, name })),
+      ])
+    : await getTaggedPhotos(mountainRef);
+const representativePhotoKey = mountain?.coverKey ?? familyMembers.find((member) => member.coverKey)?.coverKey;
 const representativePhotoUrl = representativePhotoKey
     ? getThumbnailUrl(representativePhotoKey, 1100)
     : undefined;
@@ -92,7 +126,7 @@ function chunkArray<T>(array: T[], size: number): T[][] {
 }
 ---
 
-<Layout title={`#${decodedTag} - RIVERBED`} shareImage={representativePhotoKey ?? matchingPhotos[0]?.assetKey}>
+<Layout title={`#${family?.name ?? decodedTag} - RIVERBED`} shareImage={representativePhotoKey ?? matchingPhotos[0]?.assetKey}>
     <div
         class="fixed bottom-8 right-8 max-sm:right-4 z-40 flex flex-col gap-3 transition-[translate,opacity] duration-(--duration-moderate) ease-emphasized data-[scroll-hidden=true]:translate-x-16 data-[scroll-hidden=true]:opacity-0"
         data-floating-controls
@@ -171,7 +205,9 @@ function chunkArray<T>(array: T[], size: number): T[][] {
         data-tag-map={map}
     >
         {
-            mountain ? (
+            family ? (
+                <MountainFamilyProfile family={family} members={familyMembers} />
+            ) : mountain ? (
                 <MountainProfile mountain={mountain} />
             ) : (
                 <h1 class="text-xl font-sans tracking-widest uppercase mb-6 text-center">
@@ -180,7 +216,7 @@ function chunkArray<T>(array: T[], size: number): T[][] {
             )
         }
 
-        {mountain && representativePhotoUrl && (
+        {(mountain || family) && representativePhotoUrl && (
             <figure
                 class="mountain-representative-photo photo-frame"
                 style={photoColorStyle(representativePhoto?.color) || undefined}

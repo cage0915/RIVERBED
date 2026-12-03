@@ -8,6 +8,7 @@ export const DEV_API_ROUTES = Object.freeze({
     'import-album-photos': './src/dev-api/import-album-photos.ts',
     'mountain-contour-preview': './src/dev-api/mountain-contour-preview.ts',
     'mountain-cover': './src/dev-api/mountain-cover.ts',
+    'mountain-dem': './src/dev-api/mountain-dem.ts',
     'mountain-lookup': './src/dev-api/mountain-lookup.ts',
     'mountain-maps': './src/dev-api/mountain-maps.ts',
     'mountain-regions': './src/dev-api/mountain-regions.ts',

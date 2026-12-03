@@ -75,7 +75,19 @@
                     </div>
                     <div class="dev-mountain-grid dev-mountain-grid--lookup">
                         <div class="dev-mountain-field">
-                            <span>Mountain</span>
+                            <span class="dev-mountain-field-heading">
+                                Mountain
+                                <button
+                                    id="dev-mountain-family-add"
+                                    class="dev-mountain-family-add"
+                                    type="button"
+                                    title="Add to a family"
+                                    aria-label="Add this mountain to a family"
+                                    aria-haspopup="true"
+                                    aria-expanded="false"
+                                    aria-controls="dev-mountain-family-menu"
+                                >＋</button>
+                            </span>
                             <div id="dev-mountain-picker" class="dev-mountain-dropdown">
                                 <button
                                     id="dev-mountain-trigger"
@@ -89,6 +101,7 @@
                                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5 5 5-5"></path></svg>
                                 </button>
                                 <div id="dev-mountain-menu" class="dev-mountain-dropdown-menu" role="listbox" hidden></div>
+                                <div id="dev-mountain-family-menu" class="dev-mountain-dropdown-menu" hidden></div>
                                 <select id="dev-mountain-select" tabindex="-1" aria-hidden="true"></select>
                             </div>
                         </div>
@@ -113,6 +126,10 @@
                         >
                             <span aria-hidden="true">G</span>
                         </button>
+                    </div>
+                    <div id="dev-mountain-family-row" class="dev-mountain-family-row" hidden>
+                        <button id="dev-mountain-family-badge" class="dev-mountain-family-badge" type="button"></button>
+                        <button id="dev-mountain-family-remove" class="dev-mountain-family-remove" type="button" title="Remove from family" aria-label="Remove this mountain from its family">×</button>
                     </div>
                     <label class="dev-mountain-field">
                         <span>Alternate Name / Kana</span>
@@ -286,6 +303,12 @@
 
         <footer class="dev-mountain-manager__footer">
             <span id="dev-mountain-save-status"></span>
+            <button
+                id="dev-mountain-dem-download"
+                class="dev-mountain-secondary-button"
+                type="button"
+                hidden
+            ></button>
         </footer>
     </form>
 </dialog>
@@ -394,6 +417,7 @@
         background: #fafafa;
     }
     .dev-mountain-manager__footer { border-top: 1px solid #e2e8f0; }
+    #dev-mountain-dem-download[hidden] { display: none; }
 
     .dev-mountain-manager__header-actions {
         display: flex;
@@ -532,6 +556,53 @@
     .dev-mountain-grid--scope { grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr) 2.25rem; }
     .dev-mountain-grid--lookup { grid-template-columns: minmax(0, 1fr) repeat(2, 2.25rem); margin-top: 0.7rem; }
     .dev-mountain-grid--location { grid-template-columns: minmax(0, 0.72fr) repeat(2, minmax(0, 1fr)) repeat(2, 2.25rem); }
+
+    .dev-mountain-field-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .dev-mountain-family-add,
+    .dev-mountain-family-remove {
+        border: 0;
+        background: transparent;
+        color: #64748b;
+        cursor: pointer;
+        font: inherit;
+    }
+
+    .dev-mountain-family-add {
+        padding: 0 0.25rem;
+        font-size: 1rem;
+        line-height: 1;
+    }
+
+    .dev-mountain-family-row {
+        display: flex;
+        width: fit-content;
+        align-items: center;
+        margin-top: 0.55rem;
+        overflow: hidden;
+        border: 1px solid #bfdbfe;
+        border-radius: 999px;
+        background: #eff6ff;
+    }
+
+    .dev-mountain-family-row[hidden] { display: none; }
+
+    .dev-mountain-family-badge,
+    .dev-mountain-family-remove {
+        padding: 0.28rem 0.55rem;
+        border: 0;
+        background: transparent;
+        color: #1d4ed8;
+        font: inherit;
+        font-size: 0.68rem;
+        cursor: pointer;
+    }
+
+    .dev-mountain-family-remove { padding-left: 0.1rem; }
 
     .dev-mountain-field {
         display: flex;
@@ -784,7 +855,9 @@
         padding: 0 0.3rem 0.35rem;
     }
 
-    .dev-mountain-region-form input[data-region-field="id"] { grid-column: 1 / -1; }
+    .dev-mountain-region-form input[data-region-field="id"],
+    .dev-mountain-region-form input[data-family-field="alternateName"] { grid-column: 1 / -1; }
+    .dev-mountain-family-menu-heading { margin: 0.35rem 0.3rem 0.3rem; color: #94a3b8; font-size: 0.62rem; letter-spacing: 0.04em; }
 
     .dev-mountain-region-form input {
         min-width: 0;
@@ -1046,9 +1119,13 @@
 
 <script>
     import type { Mountain } from "../lib/mountains/schema";
+    import type { PhotoTag } from "../lib/albums/types";
     import type { MountainWithMap } from "../lib/mountains/catalog";
+    import type { MountainFamily } from "../lib/mountains/family-schema";
     import {
         isSameMountain,
+        isMountainFamilyRef,
+        mountainFamilyTagHref,
         mountainTagHref,
         parseMountainTagPath,
         type MountainRef,
@@ -1067,6 +1144,7 @@
     import { getMountainContourAssetUrl } from "../lib/mountains/contours";
     import { parseDirectionalCoordinates } from "../lib/mountains/coordinates";
     import type { MountainLookupCandidate } from "../lib/mountains/wikidata";
+    import type { DemMissing } from "../lib/mountains/dem";
     import { installPageLifecycle } from "../lib/client-page-lifecycle";
     import { getThumbnailUrl, R2_DOMAIN } from "../lib/constants";
 
@@ -1087,6 +1165,8 @@
     };
     type ManagerData = {
         mountains: MountainWithMap[];
+        families: MountainFamily[];
+        familyTagCounts: Record<string, number>;
         maps: { id: string; label: string }[];
         regions: Record<string, RegionConfig>;
         sources: Record<string, SourceConfig>;
@@ -1152,7 +1232,9 @@
         if (!button || !dialog) return;
 
         const mountainProfile =
-            document.querySelector<HTMLElement>(".mountain-profile");
+            document.querySelector<HTMLElement>(
+                ".mountain-profile, .mountain-family-profile",
+            );
         const managerAnchor =
             mountainProfile ??
             document.querySelector<HTMLElement>(".tag-page");
@@ -1176,6 +1258,13 @@
         const mountainTrigger = byId<HTMLButtonElement>("dev-mountain-trigger")!;
         const mountainTriggerLabel = byId<HTMLElement>("dev-mountain-trigger-label")!;
         const mountainMenu = byId<HTMLElement>("dev-mountain-menu")!;
+        const familyAddButton = byId<HTMLButtonElement>("dev-mountain-family-add")!;
+        const familyRow = byId<HTMLElement>("dev-mountain-family-row")!;
+        const familyBadge = byId<HTMLButtonElement>("dev-mountain-family-badge")!;
+        const familyRemoveButton = byId<HTMLButtonElement>("dev-mountain-family-remove")!;
+        const familyMenu = byId<HTMLElement>("dev-mountain-family-menu")!;
+        /** "add": join one of the map's families or create one. "edit": rename the current family. */
+        let familyMenuMode: "add" | "edit" = "add";
         const lookupButton = byId<HTMLButtonElement>("dev-mountain-lookup-button")!;
         const googleSearchButton = byId<HTMLButtonElement>("dev-mountain-google-button")!;
         const lookupStatus = byId<HTMLElement>("dev-mountain-lookup-status")!;
@@ -1209,6 +1298,7 @@
         const mapLabel = byId<HTMLElement>("dev-mountain-map-label")!;
         const boundsOutput = byId<HTMLElement>("dev-mountain-bounds-output")!;
         const saveButton = byId<HTMLButtonElement>("dev-mountain-save")!;
+        const demDownloadButton = byId<HTMLButtonElement>("dev-mountain-dem-download")!;
         const saveBadge = byId<HTMLElement>("dev-mountain-save-badge")!;
         const saveStatus = byId<HTMLElement>("dev-mountain-save-status")!;
         const photosList = byId<HTMLOListElement>("dev-mountain-photos")!;
@@ -1222,7 +1312,9 @@
         let sourceViewBox: SvgViewBox = [0, 0, 100, 100];
         /** The current mountain's region; "" when it has none. */
         let currentRegionId = "";
-        /** The region whose mountains the Mountain dropdown lists; "" lists the unassigned ones. Choosing it never edits a mountain. */
+        let currentFamilyId = "";
+        let savedFamiliesState = "[]";
+        /** The region whose mountains the Mountain dropdown lists; "" lists the unassigned ones. */
         let filterRegionId = "";
         let regionMenuMode: RegionMenuMode = { kind: "browse" };
         const mapPointers = new Map<number, { x: number; y: number }>();
@@ -1236,10 +1328,53 @@
         let isLoadingMountain = false;
         let pendingMountainNavigation: MountainRef | null = null;
         let mountainSelectionChanged = false;
-        const backgroundMountain = parseMountainTagPath(location.pathname);
-        const isBackgroundMountain = (mountain: MountainRef) =>
-            backgroundMountain !== null && isSameMountain(mountain, backgroundMountain);
+        let managerPagePathname = location.pathname;
+        const isBackgroundMountain = (mountain: MountainRef) => {
+            const backgroundMountain = parseMountainTagPath(location.pathname);
+            if (backgroundMountain === null) return false;
+            if (isSameMountain(mountain, backgroundMountain)) return true;
+            const family = managerData?.families.find(
+                (candidate) =>
+                    candidate.map === backgroundMountain.map &&
+                    candidate.name === backgroundMountain.name,
+            );
+            const entry = managerData?.mountains.find(
+                (candidate) => isSameMountain(candidate, mountain),
+            );
+            return Boolean(family && entry?.familyId === family.id);
+        };
+        const pageMountain = () => {
+            if (!managerData) return undefined;
+            const pageRef = parseMountainTagPath(location.pathname);
+            if (!pageRef) return undefined;
+            const mountain = managerData.mountains.find(
+                (candidate) => isSameMountain(candidate, pageRef),
+            );
+            if (mountain) return mountain;
+            const family = managerData.families.find(
+                (candidate) =>
+                    candidate.map === pageRef.map && candidate.name === pageRef.name,
+            );
+            return family
+                ? managerData.mountains.find(
+                      (candidate) =>
+                          candidate.map === family.map && candidate.familyId === family.id,
+                  )
+                : undefined;
+        };
         const toRef = ({ map, name }: MountainRef): MountainRef => ({ map, name });
+        const managerMountainHref = (mountain: MountainRef) => {
+            const entry = managerData?.mountains.find(
+                (candidate) => isSameMountain(candidate, mountain),
+            );
+            const family = entry?.familyId
+                ? managerData?.families.find(
+                      (candidate) =>
+                          candidate.map === entry.map && candidate.id === entry.familyId,
+                  )
+                : undefined;
+            return family ? mountainFamilyTagHref(family) : mountainTagHref(mountain);
+        };
 
         const queueMountainNavigation = (mountain: MountainRef) => {
             mountainSelectionChanged = true;
@@ -1253,6 +1388,7 @@
             longitude: numberOrUndefined(longitudeInput) ?? null,
             description: descriptionInput.value.trim(),
             region: currentRegionId,
+            familyId: currentFamilyId,
         });
 
         type MountainFormState = ReturnType<typeof readMountainFormState>;
@@ -1288,7 +1424,9 @@
                     pendingMountainDrafts.delete(key);
                 }
             }
-            const pendingCount = pendingMountainDrafts.size;
+            const familyDirty = managerData !== null &&
+                JSON.stringify(managerData.families) !== savedFamiliesState;
+            const pendingCount = pendingMountainDrafts.size + (familyDirty ? 1 : 0);
             const dirty = pendingCount > 0;
             saveButton.dataset.dirty = String(dirty);
             saveBadge.hidden = !dirty;
@@ -1306,6 +1444,84 @@
             saveStatus.textContent = message;
             saveStatus.style.color = isError ? "#dc2626" : "#64748b";
         };
+
+        /** Elevation data a contour needs but .dem/ lacks, and the action to
+            run again once the Download button has fetched it. */
+        let demRequest: { missing: DemMissing; retry: () => void } | null = null;
+
+        const offerDemDownload = (missing: DemMissing, retry: () => void) => {
+            demRequest = { missing, retry };
+            demDownloadButton.textContent = missing.map === "taiwan"
+                ? "Download Taiwan DEM (about 101 MB)"
+                : `Download ${missing.tiles.length} Japan DEM tile${missing.tiles.length === 1 ? "" : "s"}`;
+            demDownloadButton.disabled = false;
+            demDownloadButton.hidden = false;
+        };
+
+        const hideDemDownload = () => {
+            demRequest = null;
+            demDownloadButton.hidden = true;
+        };
+
+        type DemDownloadProgress = {
+            state: "downloading" | "extracting" | "done" | "error";
+            done: number;
+            total: number | null;
+            error?: string;
+        };
+
+        const describeDemProgress = (map: DemMissing["map"], progress: DemDownloadProgress) => {
+            if (progress.state === "extracting") return "Extracting the Taiwan DEM…";
+            if (map === "japan") return `Downloading Japan DEM tiles… ${progress.done}/${progress.total ?? "?"}`;
+            const megabytes = (progress.done / 1_048_576).toFixed(0);
+            return progress.total
+                ? `Downloading the Taiwan DEM… ${Math.floor((progress.done / progress.total) * 100)}% (${megabytes} MB)`
+                : `Downloading the Taiwan DEM… ${megabytes} MB`;
+        };
+
+        /** The DEM API's JSON. A page instead means a dev server started before
+            the route existed: it reads its API routes only at startup. */
+        const readDemApiJson = async (response: Response) => {
+            if (!response.headers.get("content-type")?.includes("application/json")) {
+                throw new Error("The DEM download API is not available yet: restart the dev server");
+            }
+            return response.json();
+        };
+
+        const downloadDem = async () => {
+            if (!demRequest) return;
+            const { missing, retry } = demRequest;
+            demDownloadButton.disabled = true;
+            try {
+                const response = await fetch("/api/mountain-dem", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(missing),
+                });
+                const started = await readDemApiJson(response);
+                if (!response.ok) throw new Error(started.error || "Unable to start the download");
+                let progress = started.download as DemDownloadProgress;
+                while (progress.state === "downloading" || progress.state === "extracting") {
+                    setStatus(describeDemProgress(missing.map, progress));
+                    await new Promise((resolve) => window.setTimeout(resolve, 1000));
+                    const poll = await fetch(`/api/mountain-dem?map=${missing.map}`, { cache: "no-store" });
+                    const data = await readDemApiJson(poll);
+                    if (!poll.ok || !data.download) throw new Error(data.error || "Lost track of the download");
+                    progress = data.download;
+                }
+                if (progress.state === "error") throw new Error(progress.error || "DEM download failed");
+                hideDemDownload();
+                setStatus("Elevation data downloaded. Trying again…");
+                retry();
+            } catch (error) {
+                demDownloadButton.disabled = false;
+                setStatus(error instanceof Error ? error.message : "DEM download failed", true);
+            }
+        };
+
+        demDownloadButton.addEventListener("click", () => {
+            void downloadDem();
+        });
 
         const preserveManagerState = (
             regionId: string,
@@ -1348,16 +1564,24 @@
             width?: number;
             height?: number;
             color?: string;
-            tags: Array<MountainRef & { x: number; y: number }>;
+            tags: PhotoTag[];
         };
         /** A photo's tags in the markup PhotoTags.astro draws. Their look comes
             from DevTool.astro's global sheet, which SiteDevTools always loads
             alongside the manager. */
         const photoTagsHtml = (tags: CoverPhoto["tags"]) => tags.length === 0
             ? ""
-            : `<div class="tags-overlay">${tags.map((tag) =>
-                `<div class="tag-marker" style="left: ${Number(tag.x)}%; top: ${Number(tag.y)}%;"><div class="tag-content"><div class="tag-line"></div><a href="${escapeHtml(mountainTagHref(tag))}" class="tag-link"><span class="tag-name">${escapeHtml(tag.name)}</span></a></div></div>`,
-            ).join("")}</div>`;
+            : `<div class="tags-overlay">${tags.flatMap((tag) => {
+                if (!isMountainFamilyRef(tag)) {
+                    return [`<div class="tag-marker" style="left: ${Number(tag.x)}%; top: ${Number(tag.y)}%;"><div class="tag-content"><div class="tag-line"></div><a href="${escapeHtml(managerMountainHref(tag))}" class="tag-link"><span class="tag-name">${escapeHtml(tag.name)}</span></a></div></div>`];
+                }
+                const family = managerData?.families.find(
+                    (candidate) => candidate.map === tag.map && candidate.id === tag.familyId,
+                );
+                return family
+                    ? [`<div class="tag-marker" style="left: ${Number(tag.x)}%; top: ${Number(tag.y)}%;"><div class="tag-content"><div class="tag-line"></div><a href="${escapeHtml(mountainFamilyTagHref(family))}" class="tag-link"><span class="tag-name">${escapeHtml(family.name)}</span></a></div></div>`]
+                    : [];
+            }).join("")}</div>`;
         /** Which mountain the photo list shows, so reloading the same mountain keeps it. */
         let photosMountainKey = "";
         let photosRequest: AbortController | null = null;
@@ -1437,7 +1661,6 @@
                     renderCoverChoices();
                 }
                 setStatus(`Saved the cover of “${mountain.name}”.`);
-                window.setTimeout(clearPreservedManagerState, 3_000);
             } catch (error) {
                 clearPreservedManagerState();
                 setStatus(error instanceof Error ? error.message : "Unable to save cover", true);
@@ -1643,7 +1866,7 @@
         };
 
         const regionChoice = (regionId: string, label: string) =>
-            `<button class="dev-mountain-dropdown-choice" type="button" role="option" aria-selected="${String(filterRegionId === regionId)}" data-region-id="${escapeHtml(regionId)}">${escapeHtml(label)}<span class="dev-mountain-dropdown-count">${mountainsInRegion(regionId).length}</span></button>`;
+            `<button class="dev-mountain-dropdown-choice" type="button" role="option" aria-selected="${String(currentRegionId === regionId)}" data-region-id="${escapeHtml(regionId)}">${escapeHtml(label)}<span class="dev-mountain-dropdown-count">${mountainsInRegion(regionId).length}</span></button>`;
 
         /** Pins the current mountain to a region. The pin stays visible on the region it is in; on the others it shows on hover. */
         const regionPin = (regionId: string, label: string) => {
@@ -1678,7 +1901,7 @@
         };
 
         const renderRegionTrigger = () => {
-            regionTriggerLabel.textContent = managerData?.regions[filterRegionId]?.label ?? "Unassigned";
+            regionTriggerLabel.textContent = managerData?.regions[currentRegionId]?.label ?? "Unassigned";
             const region = managerData?.regions[currentRegionId];
             saveRegionRangeButton.disabled = !region;
             saveRegionRangeButton.title = region
@@ -1719,16 +1942,10 @@
             renderRegionTrigger();
         };
 
-        /** Picking a region in the Region menu opens its first mountain, as picking a map does,
-            unless the current mountain is already listed there. */
-        const showRegion = (regionId: string) => {
+        /** Assigns the current mountain and keeps the Mountain dropdown on the same region. */
+        const chooseRegion = (regionId: string) => {
+            assignRegion(regionId);
             filterRegion(regionId);
-            const mountains = listedMountains();
-            if (currentMountain && mountains.some((mountain) => isSameMountain(mountain, currentMountain!))) return;
-            const nextMountain = mountains[0];
-            if (!nextMountain) return;
-            loadMountain(nextMountain);
-            queueMountainNavigation(nextMountain);
         };
 
         const pointInsideViewBox = (point: { x: number; y: number }, viewBox: SvgViewBox) =>
@@ -1882,8 +2099,12 @@
                 });
                 if (!response.ok) {
                     const data = await response.json().catch(() => null);
+                    if (data?.dem) {
+                        offerDemDownload(data.dem, () => void refreshLocationAndContourPreview());
+                    }
                     throw new Error(data?.error || "Unable to generate contour preview");
                 }
+                hideDemDownload();
                 const svg = await response.text();
                 releaseContourPreviewObjectUrl();
                 contourPreviewObjectUrl = URL.createObjectURL(
@@ -1956,6 +2177,23 @@
             );
         };
 
+        const currentFamily = () => managerData?.families.find(
+            (family) =>
+                family.map === currentMountain?.map && family.id === currentFamilyId,
+        );
+
+        const renderFamilyBadge = () => {
+            const family = currentFamily();
+            familyRow.hidden = !family;
+            familyAddButton.hidden = Boolean(family);
+            familyBadge.textContent = family?.name ?? "";
+            familyBadge.title = family ? `Edit ${family.name}` : "";
+        };
+
+        const familyIdForMountain = (mountain: MountainWithMap) =>
+            pendingMountainDrafts.get(mountainDraftKey(mountain.map, mountain.name))
+                ?.state.familyId ?? mountain.familyId ?? "";
+
         const loadMountain = (target: MountainRef) => {
             if (!managerData) return;
             const mountain = managerData.mountains.find((entry) => isSameMountain(entry, target));
@@ -1968,17 +2206,22 @@
             mapSelect.value = mountain.map;
             mountainTriggerLabel.textContent = mountain.name;
             currentMountain = structuredClone(mountain);
+            currentFamilyId = mountain.familyId ?? "";
+            const family = managerData.families.find(
+                (candidate) =>
+                    candidate.map === mountain.map && candidate.id === currentFamilyId,
+            );
             void showMountainPhotos(mountain);
             alternateNameInput.value = mountain.alternateName ?? "";
             elevationInput.value = mountain.elevation === null ? "" : String(mountain.elevation);
-            descriptionInput.value = mountain.description;
+            descriptionInput.value = family?.description ?? mountain.description;
             latitudeInput.value = mountain.location ? String(mountain.location.latitude) : "";
             longitudeInput.value = mountain.location ? String(mountain.location.longitude) : "";
             candidatesRoot.innerHTML = "";
             lookupStatus.textContent = "";
             panoramaFrame.removeAttribute("src");
             refreshContour(false, true);
-            selectRegion(mountain.location?.region ?? "");
+            selectRegion(family?.region ?? mountain.location?.region ?? "");
             savedMountainFormState = getMountainFormState();
             const pendingDraft = pendingMountainDrafts.get(
                 mountainDraftKey(mountain.map, mountain.name),
@@ -1996,6 +2239,7 @@
                     ? ""
                     : String(state.longitude);
                 descriptionInput.value = state.description;
+                currentFamilyId = state.familyId;
                 selectRegion(state.region);
                 contourPreviewNeedsSave = pendingDraft.forceContour;
                 updateMapMarker();
@@ -2003,6 +2247,7 @@
             filterRegionId = listedRegionId(mountain);
             populateMountainSelect(mountain.name);
             renderRegionTrigger();
+            renderFamilyBadge();
             if (activePreviewMode === "panorama") {
                 refreshPanorama();
             }
@@ -2017,6 +2262,7 @@
             const data = await response.json();
             if (!response.ok) throw new Error(data.error || "Unable to load mountain data");
             managerData = data as ManagerData;
+            savedFamiliesState = JSON.stringify(managerData.families);
             mapSelect.innerHTML = managerData.maps
                 .map(
                     (map) =>
@@ -2034,7 +2280,6 @@
             try {
                 const storedState = sessionStorage.getItem(RESTORE_MANAGER_KEY);
                 restoreState = storedState ? JSON.parse(storedState) : null;
-                sessionStorage.removeItem(RESTORE_MANAGER_KEY);
             } catch {
                 restoreState = null;
             }
@@ -2051,10 +2296,11 @@
             const initialMountain = (restoredMountain
                 ? managerData.mountains.find((mountain) => isSameMountain(mountain, restoredMountain))
                 : undefined)
-                ?? managerData.mountains.find(isBackgroundMountain)
+                ?? pageMountain()
                 ?? managerData.mountains.find((mountain) => mountain.location)
                 ?? managerData.mountains[0];
             if (initialMountain) loadMountain(initialMountain);
+            managerPagePathname = location.pathname;
             if (restoreState?.navigationMountain) {
                 queueMountainNavigation(restoreState.navigationMountain);
             }
@@ -2142,7 +2388,8 @@
                     state.elevation === null
                         ? null
                         : roundNumber(state.elevation, 0),
-                description: state.description,
+                description: state.familyId ? "" : state.description,
+                ...(state.familyId ? { familyId: state.familyId } : {}),
                 ...(baseMountain.coverKey
                     ? { coverKey: baseMountain.coverKey }
                     : {}),
@@ -2166,6 +2413,11 @@
                     setStatus(error instanceof Error ? error.message : "Unable to load data", true);
                 }
             } else {
+                if (managerPagePathname !== location.pathname) {
+                    managerPagePathname = location.pathname;
+                    const mountain = pageMountain();
+                    if (mountain) loadMountain(mountain);
+                }
                 renderViewBox(currentViewBox);
             }
         });
@@ -2185,6 +2437,7 @@
         closeButton.addEventListener("click", () => {
             if (!confirmDiscardPendingDrafts()) return;
             discardPendingDrafts();
+            clearPreservedManagerState();
             dialog.close();
             const destination =
                 mountainSelectionChanged && currentMountain && !isBackgroundMountain(currentMountain)
@@ -2193,14 +2446,14 @@
             mountainSelectionChanged = false;
             pendingMountainNavigation = null;
             if (!destination) return;
-            clearPreservedManagerState();
-            location.assign(mountainTagHref(destination));
+            location.assign(managerMountainHref(destination));
         });
         dialog.addEventListener("click", (event) => {
             if (event.target !== dialog || !confirmDiscardPendingDrafts()) return;
             discardPendingDrafts();
             mountainSelectionChanged = false;
             pendingMountainNavigation = null;
+            clearPreservedManagerState();
             dialog.close();
         });
         dialog.addEventListener("cancel", (event) => {
@@ -2211,6 +2464,7 @@
             discardPendingDrafts();
             mountainSelectionChanged = false;
             pendingMountainNavigation = null;
+            clearPreservedManagerState();
         });
 
         const closeMountainMenu = (restoreFocus = false) => {
@@ -2246,6 +2500,217 @@
 
         document.addEventListener("click", (event) => {
             if (!mountainMenu.hidden && !mountainPicker.contains(event.target as Node)) closeMountainMenu();
+        });
+
+        const familyForm = (action: "create" | "rename", name: string, alternateName: string) =>
+            `<div class="dev-mountain-region-form">` +
+            `<input data-family-field="name" type="text" value="${escapeHtml(name)}" placeholder="${action === "create" ? "New family name" : "Family name"}" aria-label="Family name" />` +
+            regionActionButton(`family-${action}`, "", action === "create" ? "Create family" : "Save family", REGION_ICONS.confirm) +
+            regionActionButton("family-cancel", "", "Cancel", REGION_ICONS.cancel) +
+            `<input data-family-field="alternateName" type="text" value="${escapeHtml(alternateName)}" placeholder="Alternate name / kana" aria-label="Family alternate name" />` +
+            `</div>`;
+
+        const renderFamilyMenu = () => {
+            if (!managerData || !currentMountain) return;
+            if (familyMenuMode === "edit") {
+                const family = currentFamily();
+                familyMenu.innerHTML = family
+                    ? familyForm("rename", family.name, family.alternateName ?? "")
+                    : "";
+                return;
+            }
+            const families = managerData.families.filter(
+                (family) => family.map === currentMountain!.map,
+            );
+            familyMenu.innerHTML = [
+                ...(families.length
+                    ? [
+                        `<p class="dev-mountain-family-menu-heading">Join a family</p>`,
+                        ...families.map((family) =>
+                            `<div class="dev-mountain-dropdown-option"><button class="dev-mountain-dropdown-choice" type="button" data-family-id="${escapeHtml(family.id)}">${escapeHtml(family.name)}</button></div>`),
+                        `<p class="dev-mountain-family-menu-heading">Or create one</p>`,
+                    ]
+                    : []),
+                familyForm("create", "", ""),
+            ].join("");
+        };
+
+        const closeFamilyMenu = (restoreFocus = false) => {
+            familyMenu.hidden = true;
+            familyAddButton.setAttribute("aria-expanded", "false");
+            if (restoreFocus) (familyRow.hidden ? familyAddButton : familyBadge).focus();
+        };
+
+        const openFamilyMenu = (mode: "add" | "edit") => {
+            if (!managerData || !currentMountain) return;
+            closeMountainMenu();
+            familyMenuMode = mode;
+            renderFamilyMenu();
+            familyMenu.hidden = false;
+            familyAddButton.setAttribute("aria-expanded", String(mode === "add"));
+            familyMenu.querySelector<HTMLInputElement>('[data-family-field="name"]')?.focus();
+        };
+
+        const readFamilyForm = () => {
+            const value = (field: string) =>
+                familyMenu.querySelector<HTMLInputElement>(`[data-family-field="${field}"]`)?.value.trim() ?? "";
+            return { name: value("name"), alternateName: value("alternateName") };
+        };
+
+        /** Puts the current mountain in a family, as an unsaved draft. */
+        const joinFamily = (family: MountainFamily) => {
+            if (!currentMountain) return;
+            currentFamilyId = family.id;
+            descriptionInput.value = family.description;
+            selectRegion(family.region);
+            renderFamilyBadge();
+            updateSaveButtonState();
+            closeFamilyMenu(true);
+            setStatus(`Assigned “${currentMountain.name}” to ${family.name}.`);
+        };
+
+        const createFamily = () => {
+            if (!managerData || !currentMountain) return;
+            const { name, alternateName } = readFamilyForm();
+            if (!name) return setStatus("Enter a family name.", true);
+            if (managerData.mountains.some(
+                (mountain) => mountain.map === currentMountain!.map && mountain.name === name,
+            )) {
+                return setStatus(`“${name}” is already a mountain name.`, true);
+            }
+            const existing = managerData.families.find(
+                (candidate) => candidate.map === currentMountain!.map && candidate.name === name,
+            );
+            if (existing) return joinFamily(existing);
+            if (!currentRegionId) {
+                return setStatus("Choose a region before creating a family.", true);
+            }
+            let id = name;
+            let suffix = 2;
+            while (managerData.families.some(
+                (candidate) => candidate.map === currentMountain!.map && candidate.id === id,
+            )) {
+                id = `${name}-${suffix}`;
+                suffix += 1;
+            }
+            const family: MountainFamily = {
+                id,
+                map: currentMountain.map,
+                region: currentRegionId,
+                name,
+                ...(alternateName ? { alternateName } : {}),
+                description: descriptionInput.value.trim(),
+            };
+            managerData.families.push(family);
+            joinFamily(family);
+        };
+
+        const renameFamily = () => {
+            if (!managerData) return;
+            const family = currentFamily();
+            if (!family) return;
+            const { name, alternateName } = readFamilyForm();
+            if (!name) return setStatus("Enter a family name.", true);
+            if (managerData.mountains.some(
+                (mountain) => mountain.map === family.map && mountain.name === name,
+            ) || managerData.families.some(
+                (candidate) =>
+                    candidate !== family && candidate.map === family.map && candidate.name === name,
+            )) {
+                return setStatus(`“${name}” is already in use.`, true);
+            }
+            family.name = name;
+            if (alternateName) family.alternateName = alternateName;
+            else delete family.alternateName;
+            renderFamilyBadge();
+            updateSaveButtonState();
+            closeFamilyMenu(true);
+            setStatus(`Renamed the family to ${name}. Changes are not saved yet.`);
+        };
+
+        familyAddButton.addEventListener("click", () => {
+            if (!familyMenu.hidden && familyMenuMode === "add") return closeFamilyMenu();
+            openFamilyMenu("add");
+        });
+
+        familyBadge.addEventListener("click", () => {
+            if (!familyMenu.hidden && familyMenuMode === "edit") return closeFamilyMenu();
+            openFamilyMenu("edit");
+        });
+
+        familyMenu.addEventListener("click", (event) => {
+            const target = (event.target as Element).closest<HTMLButtonElement>("button");
+            if (!target) return;
+            const familyId = target.dataset.familyId;
+            if (familyId) {
+                const family = managerData?.families.find(
+                    (candidate) => candidate.map === currentMountain?.map && candidate.id === familyId,
+                );
+                if (family) joinFamily(family);
+                return;
+            }
+            switch (target.dataset.regionAction) {
+                case "family-create":
+                    return createFamily();
+                case "family-rename":
+                    return renameFamily();
+                case "family-cancel":
+                    return closeFamilyMenu(true);
+            }
+        });
+
+        familyMenu.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                event.stopPropagation();
+                return closeFamilyMenu(true);
+            }
+            if (event.key !== "Enter" || !(event.target as Element).closest("[data-family-field]")) return;
+            event.preventDefault();
+            familyMenuMode === "edit" ? renameFamily() : createFamily();
+        });
+
+        // composedPath, not contains: a click that re-renders the menu detaches its target.
+        document.addEventListener("click", (event) => {
+            if (familyMenu.hidden) return;
+            const path = event.composedPath();
+            if (!path.includes(familyMenu) && !path.includes(familyAddButton) && !path.includes(familyBadge)) {
+                closeFamilyMenu();
+            }
+        });
+
+        familyRemoveButton.addEventListener("click", () => {
+            if (!managerData || !currentMountain) return;
+            const family = currentFamily();
+            if (!family || !window.confirm(`Remove “${currentMountain.name}” from ${family.name}?`)) {
+                return;
+            }
+            currentFamilyId = "";
+            descriptionInput.value = family.description;
+            const hasOtherMember = managerData.mountains.some(
+                (mountain) =>
+                    !isSameMountain(mountain, currentMountain!) &&
+                    mountain.map === family.map &&
+                    familyIdForMountain(mountain) === family.id,
+            );
+            if (!hasOtherMember) {
+                const tagCount = managerData.familyTagCounts[`${family.map}\0${family.id}`] ?? 0;
+                if (tagCount > 0) {
+                    currentFamilyId = family.id;
+                    descriptionInput.value = family.description;
+                    renderFamilyBadge();
+                    updateSaveButtonState();
+                    return setStatus(
+                        `Remove ${tagCount} photo family tag${tagCount === 1 ? "" : "s"} before deleting ${family.name}.`,
+                        true,
+                    );
+                }
+                managerData.families = managerData.families.filter(
+                    (candidate) => candidate !== family,
+                );
+            }
+            renderFamilyBadge();
+            updateSaveButtonState();
         });
 
         mountainSelect.addEventListener("change", async () => {
@@ -2408,7 +2873,6 @@
                 clearPreservedManagerState();
                 throw new Error(data.error || "Unable to save region");
             }
-            window.setTimeout(clearPreservedManagerState, 2000);
             return data as { region: RegionConfig; affectedMountains?: number };
         };
 
@@ -2556,14 +3020,14 @@
                 case "save-create":
                     return void createRegion(regionId, target);
                 case "pin":
-                    assignRegion(regionId);
+                    chooseRegion(regionId);
                     regionMenu.querySelector<HTMLButtonElement>(
                         `[data-region-action="pin"][data-region-id="${CSS.escape(regionId)}"]`,
                     )?.focus();
                     return;
                 default:
                     closeRegionMenu(true);
-                    showRegion(regionId);
+                    chooseRegion(regionId);
             }
         });
 
@@ -2615,11 +3079,16 @@
             elevationInput,
             latitudeInput,
             longitudeInput,
-            descriptionInput,
         ].forEach((control) => {
             control.addEventListener("input", updateSaveButtonState);
             control.addEventListener("change", updateSaveButtonState);
         });
+        descriptionInput.addEventListener("input", () => {
+            const family = currentFamily();
+            if (family) family.description = descriptionInput.value.trim();
+            updateSaveButtonState();
+        });
+        descriptionInput.addEventListener("change", updateSaveButtonState);
 
         contourShell.addEventListener("click", selectContourCentre);
 
@@ -2725,7 +3194,8 @@
         const saveMountain = async () => {
             if (!currentMountain || !managerData) return;
             updateSaveButtonState();
-            if (!pendingMountainDrafts.size) {
+            const familyDirty = JSON.stringify(managerData.families) !== savedFamiliesState;
+            if (!pendingMountainDrafts.size && !familyDirty) {
                 return setStatus("There are no unsaved mountain changes.");
             }
             let changes: Array<{
@@ -2735,7 +3205,16 @@
                 forceContour: boolean;
             }>;
             try {
-                changes = [...pendingMountainDrafts.values()].map((pending) => {
+                const drafts = [...pendingMountainDrafts.values()];
+                if (drafts.length === 0) {
+                    drafts.push({
+                        map: currentMountain.map,
+                        name: currentMountain.name,
+                        state: readMountainFormState(),
+                        forceContour: false,
+                    });
+                }
+                changes = drafts.map((pending) => {
                     const baseMountain = managerData!.mountains.find(
                         (entry) =>
                             entry.map === pending.map &&
@@ -2774,11 +3253,17 @@
                 const response = await fetch("/api/mountains", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ changes }),
+                    body: JSON.stringify({ changes, families: managerData.families }),
                 });
                 const data = await response.json();
-                if (!response.ok) throw new Error(data.error || "Save failed");
+                if (!response.ok) {
+                    if (data.dem) offerDemDownload(data.dem, () => void saveMountain());
+                    throw new Error(data.error || "Save failed");
+                }
+                hideDemDownload();
                 const savedMountains = data.mountains as MountainWithMap[];
+                managerData.families = data.families as MountainFamily[];
+                savedFamiliesState = JSON.stringify(managerData.families);
                 for (const savedMountain of savedMountains) {
                     const index = managerData.mountains.findIndex(
                         (entry) =>
@@ -2801,11 +3286,7 @@
             } finally {
                 saveButton.disabled = false;
                 refreshLocationButton.disabled = false;
-                if (saveSucceeded) {
-                    window.setTimeout(clearPreservedManagerState, 3_000);
-                } else {
-                    clearPreservedManagerState();
-                }
+                if (!saveSucceeded) clearPreservedManagerState();
             }
         };
 
@@ -2827,7 +3308,6 @@
         button.dataset.initialized = "true";
         try {
             if (sessionStorage.getItem(REOPEN_MANAGER_KEY) === "true") {
-                sessionStorage.removeItem(REOPEN_MANAGER_KEY);
                 button.click();
             }
         } catch {

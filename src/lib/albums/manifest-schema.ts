@@ -118,13 +118,25 @@ function isIsoDate(value: string): boolean {
 
 function parseTag(value: unknown, index: number): PhotoTag {
     const tag = requireRecord(value, `tag ${index}`);
-    rejectUnknownFields(tag, ["name", "map", "x", "y"], `tag ${index}`);
-    const name = requireString(tag.name, `tag ${index} name`);
-    if (!name.trim()) throw new Error(`tag ${index} name must not be empty`);
     const map = requireString(tag.map, `tag ${index} map`);
     if (!MOUNTAIN_MAPS.includes(map)) {
         throw new Error(`tag ${index} map must be one of ${MOUNTAIN_MAPS.join(", ")}`);
     }
+    if (tag.kind === "family") {
+        rejectUnknownFields(tag, ["kind", "familyId", "map", "x", "y"], `tag ${index}`);
+        const familyId = requireString(tag.familyId, `tag ${index} familyId`);
+        if (!familyId.trim()) throw new Error(`tag ${index} familyId must not be empty`);
+        return {
+            kind: "family",
+            familyId,
+            map,
+            x: requireCoordinate(tag.x, `tag ${index} x`),
+            y: requireCoordinate(tag.y, `tag ${index} y`),
+        };
+    }
+    rejectUnknownFields(tag, ["name", "map", "x", "y"], `tag ${index}`);
+    const name = requireString(tag.name, `tag ${index} name`);
+    if (!name.trim()) throw new Error(`tag ${index} name must not be empty`);
     return {
         name,
         map,

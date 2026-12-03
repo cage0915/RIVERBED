@@ -64,6 +64,11 @@ export function sanitizeMountainEntry(
         description,
     };
 
+    const familyId =
+        typeof candidate.familyId === "string" ? candidate.familyId.trim() : "";
+    if (familyId.length > 120) throw new Error("Family id is too long");
+    if (familyId) result.familyId = familyId;
+
     if (candidate.coverKey !== undefined && candidate.coverKey !== null) {
         const parsedCoverKey = parseMountainCoverKey(candidate.coverKey);
         if (!parsedCoverKey) {

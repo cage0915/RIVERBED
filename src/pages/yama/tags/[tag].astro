@@ -2,13 +2,25 @@
 // Tag pages moved to /yama/tags/<map>/<name>; this keeps old links working.
 import { getAlbumCatalog } from "../../../lib/albums/catalog";
 import { allMountains } from "../../../lib/mountains/catalog";
+import {
+    allMountainFamilies,
+    getMountainFamily,
+} from "../../../lib/mountains/catalog";
+import { isMountainFamilyRef } from "../../../lib/mountains/ref";
 import { legacyTagRedirectPaths } from "../../../lib/static-paths";
 
 export async function getStaticPaths() {
     const albums = (await getAlbumCatalog()).getAlbums();
     return legacyTagRedirectPaths([
         ...allMountains,
-        ...albums.flatMap((album) => album.photos.flatMap((photo) => photo.tags)),
+        ...allMountainFamilies.map((family) => ({ map: family.map, name: family.name })),
+        ...albums.flatMap((album) => album.photos.flatMap((photo) =>
+            photo.tags.flatMap((tag) => {
+                if (!isMountainFamilyRef(tag)) return [tag];
+                const family = getMountainFamily(tag.map, tag.familyId);
+                return family ? [{ map: family.map, name: family.name }] : [];
+            }),
+        )),
     ]);
 }
 

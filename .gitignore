@@ -29,6 +29,9 @@ pnpm-debug.log*
 # local development photos (source images)
 /r2/
 
+# elevation data for contour generation (see src/lib/mountains/dem.ts)
+/.dem/
+
 # generated ASCII aliases for Cloudflare static assets
 /public/contour-assets/
 

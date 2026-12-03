@@ -10,8 +10,7 @@ import {
     type MapRegionId,
     type MapSource,
 } from "../lib/mountains/map";
-import { allMountains } from "../lib/mountains/catalog";
-import { mountainTagHref } from "../lib/mountains/ref";
+import { allMountains, getMountainPageHref } from "../lib/mountains/catalog";
 
 interface Props {
     latitude: number;
@@ -19,16 +18,27 @@ interface Props {
     regionId: MapRegionId;
     mountainName: string;
     initialBounds?: MapBounds;
+    focusMountains?: Array<{
+        name: string;
+        latitude: number;
+        longitude: number;
+    }>;
 }
 
-const { latitude, longitude, regionId, mountainName, initialBounds } = Astro.props;
+const {
+    latitude,
+    longitude,
+    regionId,
+    mountainName,
+    initialBounds,
+    focusMountains = [{ name: mountainName, latitude, longitude }],
+} = Astro.props;
 const region = MAP_REGIONS[regionId];
 const source: MapSource = MAP_SOURCES[region.source];
 const relief = source.relief;
 const attribution = relief
     ? [...source.attribution, source.elevation]
     : source.attribution;
-const marker = projectCoordinates(latitude, longitude);
 const effectiveBounds = isValidMapBounds(initialBounds)
     ? initialBounds
     : region.bounds;
@@ -37,12 +47,17 @@ const initialViewBoxParts = initialViewBox.split(" ").map(Number);
 const initialMarkerRadius =
     Math.min(initialViewBoxParts[2], initialViewBoxParts[3]) * 0.015;
 const interactionHelpId = `${regionId}-map-help`;
+const focusNames = new Set(focusMountains.map((mountain) => mountain.name));
+const focusPeaks = focusMountains.map((mountain) => ({
+    name: mountain.name,
+    ...projectCoordinates(mountain.latitude, mountain.longitude),
+}));
 // Every other mapped mountain drawn on the same source map, as faint dots
 // that link to their own tag pages once the map is zoomed in.
 const peaks = allMountains.flatMap((mountain) => {
     const peakLocation = mountain.location;
     if (
-        mountain.name === mountainName ||
+        focusNames.has(mountain.name) ||
         !peakLocation ||
         MAP_REGIONS[peakLocation.region]?.source !== region.source
     ) {
@@ -50,7 +65,7 @@ const peaks = allMountains.flatMap((mountain) => {
     }
     return [{
         name: mountain.name,
-        href: mountainTagHref(mountain),
+        href: getMountainPageHref(mountain),
         ...projectCoordinates(peakLocation.latitude, peakLocation.longitude),
     }];
 });
@@ -128,17 +143,20 @@ const peaks = allMountains.flatMap((mountain) => {
                 <text class="mountain-map__peak-label" data-map-peak-label />
             </g>
 
-            <g
-                class="mountain-map__marker"
-                data-map-marker
-                transform={`translate(${marker.x} ${marker.y})`}
-            >
-                <path
-                    class="mountain-map__marker-summit"
-                    data-map-marker-summit
-                    d={summitTrianglePath({ x: 0, y: 0 }, initialMarkerRadius * 1.8)}
-                />
-            </g>
+            {focusPeaks.map((focusPeak) => (
+                <g
+                    class="mountain-map__marker"
+                    data-map-marker
+                    transform={`translate(${focusPeak.x} ${focusPeak.y})`}
+                >
+                    <title>{focusPeak.name}</title>
+                    <path
+                        class="mountain-map__marker-summit"
+                        data-map-marker-summit
+                        d={summitTrianglePath({ x: 0, y: 0 }, initialMarkerRadius * 1.8)}
+                    />
+                </g>
+            ))}
         </svg>
     </div>
 
@@ -344,7 +362,9 @@ const peaks = allMountains.flatMap((mountain) => {
             if (root.dataset.initialized === "true") return;
 
             const canvas = root.querySelector<SVGSVGElement>("[data-map-canvas]");
-            const markerSummit = root.querySelector<SVGPathElement>("[data-map-marker-summit]");
+            const markerSummits = Array.from(
+                root.querySelectorAll<SVGPathElement>("[data-map-marker-summit]"),
+            );
             const initialViewBox = parseViewBox(canvas?.dataset.initialViewBox);
             const sourceViewBox = parseViewBox(root.dataset.sourceViewBox);
             const peakTag = root.querySelector<SVGGElement>("[data-map-peak-tag]");
@@ -360,7 +380,7 @@ const peaks = allMountains.flatMap((mountain) => {
                 }),
             );
 
-            if (!canvas || !markerSummit || !initialViewBox || !sourceViewBox) {
+            if (!canvas || markerSummits.length === 0 || !initialViewBox || !sourceViewBox) {
                 root.dataset.initialized = "true";
                 return;
             }
@@ -486,9 +506,11 @@ const peaks = allMountains.flatMap((mountain) => {
                 canvas.style.setProperty("--mountain-map-feature-stroke-width", String(boundaryPx));
 
                 markerRadius = Math.min(currentViewBox[2], currentViewBox[3]) * 0.015;
-                markerSummit.setAttribute(
-                    "d",
-                    summitTrianglePath({ x: 0, y: 0 }, markerRadius * MARKER_SIDE),
+                markerSummits.forEach((markerSummit) =>
+                    markerSummit.setAttribute(
+                        "d",
+                        summitTrianglePath({ x: 0, y: 0 }, markerRadius * MARKER_SIDE),
+                    ),
                 );
                 for (const peak of peaks) {
                     sizePeak(peak);

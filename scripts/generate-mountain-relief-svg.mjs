@@ -1,5 +1,4 @@
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
@@ -140,7 +139,8 @@ function wgs84ToTwd97(latitude, longitude) {
 // Japan: GSI DEM PNG tiles, the source of the Japan contour assets, at zoom 8
 // where one tile pixel is about the size of Japan's grid cell. Tiles are Web
 // Mercator, so world units map straight to tile pixels. Missing tiles are sea.
-async function createJapanSampler(cacheDirectory = path.join(os.tmpdir(), "riverbed-gsi-dem-cache")) {
+// Shares .dem/japan with the contour generator (see src/lib/mountains/dem.ts).
+async function createJapanSampler(cacheDirectory = path.join(PROJECT_ROOT, ".dem/japan")) {
     const zoom = 8;
     const tileSize = 256;
     const pixelsPerWorldUnit = (tileSize * 2 ** zoom) / WORLD_SIZE;

@@ -14,6 +14,7 @@ const expectedNames = [
     'import-album-photos',
     'mountain-contour-preview',
     'mountain-cover',
+    'mountain-dem',
     'mountain-lookup',
     'mountain-maps',
     'mountain-regions',

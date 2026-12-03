@@ -9,6 +9,10 @@ export default defineConfig({
     output: 'static',
     integrations: [devApiRoutes()],
     vite: {
+        server: {
+            // Elevation data downloads (hundreds of MB) never affect the site.
+            watch: { ignored: ['**/.dem/**'] },
+        },
         plugins: [
             tailwindcss(),
             {

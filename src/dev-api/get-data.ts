@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import {
     allMountains as mountains,
+    allMountainFamilies as families,
     MOUNTAIN_MAP_DEFINITIONS as maps,
 } from '../lib/mountains/catalog';
 import { readAllAlbumManifestFiles } from '../lib/albums/manifest-files';
@@ -19,6 +20,6 @@ export const GET: APIRoute = async () => {
         ]),
     );
 
-    return json({ mountains, maps, allTags });
+    return json({ mountains, families, maps, allTags });
 };
 // Registered only by the local development server.

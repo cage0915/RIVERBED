@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 
 import { generateMountainContourPreview } from "../lib/mountains/contour-files";
+import { DemMissingError } from "../lib/mountains/dem";
 import {
     isMountainSourceMap,
     readMountainMap,
@@ -52,6 +53,9 @@ export const POST: APIRoute = async ({ request }) => {
             },
         });
     } catch (error) {
+        if (error instanceof DemMissingError) {
+            return json({ error: error.message, dem: error.missing }, 409);
+        }
         return json(
             { error: error instanceof Error ? error.message : "Unable to generate contour preview" },
             400,
