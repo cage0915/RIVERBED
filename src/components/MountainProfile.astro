@@ -83,13 +83,27 @@ const hasMap =
 </section>
 
 <style>
+    /* Noto Sans has no IPA letters, such as the ʉ in Patungkuonʉ, so they
+       would fall to a system font of another weight. Source Sans 3 has them
+       at the same light weight; size-adjust matches its x-height (0.480 em)
+       to Noto's (0.543 em). */
+    @font-face {
+        font-family: "Mountain Alternate IPA";
+        font-style: normal;
+        font-weight: 300;
+        font-display: swap;
+        src: url("@fontsource/source-sans-3/files/source-sans-3-latin-ext-300-normal.woff2") format("woff2");
+        size-adjust: 113%;
+        unicode-range: U+0250-02AF;
+    }
+
     .mountain-profile {
         display: grid;
         gap: 2rem;
         margin: 0 auto 4rem;
         padding: 1.5rem 0;
-        border-top: 1px solid var(--color-line-subtle);
-        border-bottom: 1px solid var(--color-line-subtle);
+        border-top: 1px solid var(--color-divider);
+        border-bottom: 1px solid var(--color-divider);
     }
 
     .mountain-profile--split {
@@ -154,7 +168,7 @@ const hasMap =
     .mountain-profile__alternate-name {
         margin: 0 0 1.5rem 0.35rem;
         color: var(--color-subtle);
-        font-family: "Noto Sans TC", "Noto Sans JP", sans-serif;
+        font-family: "Noto Sans TC", "Noto Sans JP", "Mountain Alternate IPA", sans-serif;
         font-size: 0.8125rem;
         font-weight: 300;
         letter-spacing: 0.08em;

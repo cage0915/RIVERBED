@@ -128,7 +128,7 @@ const simplifiedTopology = simplify(
 const paths = feature(simplifiedTopology, simplifiedTopology.objects.regions)
     .features.map(
         ({ properties: { id, name }, geometry }) =>
-            `  <path id="${escapeAttribute(id)}" data-name="${escapeAttribute(name)}" fill-rule="evenodd" d="${geometryToPath(geometry)}"/>`,
+            `  <path id="${escapeAttribute(id)}" data-name="${escapeAttribute(name)}" fill-rule="evenodd" vector-effect="non-scaling-stroke" d="${geometryToPath(geometry)}"/>`,
     )
     .join("\n");
 

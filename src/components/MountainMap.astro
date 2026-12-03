@@ -171,19 +171,8 @@ const peaks = allMountains.flatMap((mountain) => {
         --mountain-map-relief-5: #414141;
     }
 
-    /* The map itself always wears the light theme, so the grey relief reads
-       the same in both themes. Keep these in step with
-       :root[data-theme='light'] in global.css. */
+    /* The frame follows the page theme, like the contour panel beside it. */
     .mountain-map__frame {
-        color-scheme: light;
-        --color-surface: #d4d4d8;
-        --color-surface-2: #c4c4cc;
-        --color-fg-strong: #09090b;
-        --color-fg-soft: #3f3f46;
-        --color-subtle: #71717a;
-        --color-line-subtle: rgb(0 0 0 / 0.07);
-        --color-focus: rgb(0 0 0 / 0.5);
-        --color-fill-subtle: rgb(0 0 0 / 0.04);
         overflow: hidden;
         border: 1px solid var(--color-line-subtle);
         background:
@@ -191,7 +180,17 @@ const peaks = allMountains.flatMap((mountain) => {
             var(--color-surface);
     }
 
+    /* The map itself always wears the light theme, so the grey relief reads
+       the same in both themes. Keep these in step with
+       :root[data-theme='light'] in global.css. */
     .mountain-map__canvas {
+        color-scheme: light;
+        --color-surface: #d4d4d8;
+        --color-surface-2: #c4c4cc;
+        --color-fg-strong: #09090b;
+        --color-fg-soft: #3f3f46;
+        --color-subtle: #71717a;
+        --color-focus: rgb(0 0 0 / 0.5);
         display: block;
         width: 100%;
         aspect-ratio: 16 / 10;
@@ -217,11 +216,13 @@ const peaks = allMountains.flatMap((mountain) => {
         fill: var(--mountain-map-relief-0);
     }
 
-    /* Boundaries are drawn above the relief so it never hides a border. */
+    /* Boundaries are drawn above the relief so it never hides a border. The
+       outline paths carry vector-effect="non-scaling-stroke", so this width
+       is in screen pixels and holds before the script first sizes it. */
     .mountain-map__boundary {
         fill: none;
         stroke: var(--color-subtle);
-        stroke-width: var(--mountain-map-feature-stroke-width, 0.75);
+        stroke-width: var(--mountain-map-feature-stroke-width, 1);
         stroke-linecap: round;
         stroke-linejoin: round;
     }
@@ -482,10 +483,7 @@ const peaks = allMountains.flatMap((mountain) => {
                         BOUNDARY_MAX_PX * Math.sqrt(zoom / BOUNDARY_FULL_ZOOM),
                     ),
                 );
-                canvas.style.setProperty(
-                    "--mountain-map-feature-stroke-width",
-                    String(Math.min(0.75, boundaryPx * unitsPerPixel)),
-                );
+                canvas.style.setProperty("--mountain-map-feature-stroke-width", String(boundaryPx));
 
                 markerRadius = Math.min(currentViewBox[2], currentViewBox[3]) * 0.015;
                 markerSummit.setAttribute(

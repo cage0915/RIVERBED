@@ -960,7 +960,7 @@
     .dev-mountain-map-boundary {
         fill: none;
         stroke: #71717a;
-        stroke-width: var(--mountain-map-feature-stroke-width, 0.75);
+        stroke-width: var(--mountain-map-feature-stroke-width, 1);
         stroke-linecap: round;
         stroke-linejoin: round;
     }
@@ -1337,19 +1337,12 @@
                 sourceViewBox,
             );
             map.setAttribute("viewBox", currentViewBox.map((value) => value.toFixed(4)).join(" "));
-            const unitsPerPixel = Math.max(
-                currentViewBox[2] / map.clientWidth,
-                currentViewBox[3] / map.clientHeight,
-            );
             const zoom = initialConstraintViewBox[2] / currentViewBox[2];
             const boundaryPx = Math.min(
                 BOUNDARY_MAX_PX,
                 Math.max(BOUNDARY_MIN_PX, BOUNDARY_MAX_PX * Math.sqrt(zoom / BOUNDARY_FULL_ZOOM)),
             );
-            map.style.setProperty(
-                "--mountain-map-feature-stroke-width",
-                String(Math.min(0.75, boundaryPx * unitsPerPixel)),
-            );
+            map.style.setProperty("--mountain-map-feature-stroke-width", String(boundaryPx));
             const radius = Math.min(currentViewBox[2], currentViewBox[3]) * 0.015;
             markerSummit.setAttribute("d", summitTrianglePath({ x: 0, y: 0 }, radius * MARKER_SIDE));
             for (const peak of mapPeaks.querySelectorAll<SVGPathElement>("path")) {
