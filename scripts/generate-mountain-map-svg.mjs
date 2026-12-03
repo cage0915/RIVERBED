@@ -1,12 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
+import { feature } from "topojson-client";
+import { topology } from "topojson-server";
+import { presimplify, simplify } from "topojson-simplify";
 
 const WORLD_SIZE = 10_000;
 const MAX_LATITUDE = 85.05112878;
-// World-space tolerance: 0.12 units is roughly 480 m at the equator. The
-// profile map is intentionally minimal, so this keeps the cached master SVGs
-// compact while preserving prefecture/county silhouettes.
-const SIMPLIFICATION_TOLERANCE = 0.12;
+// Visvalingam threshold in squared world units: a vertex survives only if
+// removing it would erase a triangle at least this large. Simplification runs
+// on shared TopoJSON arcs, so neighbouring counties/prefectures keep identical
+// borders instead of each ring being simplified on its own.
+const MIN_TRIANGLE_AREA = 0.03;
 
 const [inputPath, outputPath, title = "Administrative boundaries"] = process.argv.slice(2);
 
@@ -47,81 +51,20 @@ function project([longitude, latitude]) {
     return point;
 }
 
-function squaredSegmentDistance(point, start, end) {
-    let x = start[0];
-    let y = start[1];
-    let dx = end[0] - x;
-    let dy = end[1] - y;
-
-    if (dx !== 0 || dy !== 0) {
-        const t =
-            ((point[0] - x) * dx + (point[1] - y) * dy) /
-            (dx * dx + dy * dy);
-        if (t > 1) {
-            x = end[0];
-            y = end[1];
-        } else if (t > 0) {
-            x += dx * t;
-            y += dy * t;
-        }
-    }
-
-    dx = point[0] - x;
-    dy = point[1] - y;
-    return dx * dx + dy * dy;
-}
-
-function simplifyLine(points, tolerance) {
-    if (points.length <= 3) return points;
-
-    const squareTolerance = tolerance * tolerance;
-    const markers = new Uint8Array(points.length);
-    const stack = [[0, points.length - 1]];
-    markers[0] = 1;
-    markers[points.length - 1] = 1;
-
-    while (stack.length > 0) {
-        const [first, last] = stack.pop();
-        let maxDistance = squareTolerance;
-        let splitIndex = 0;
-
-        for (let index = first + 1; index < last; index += 1) {
-            const distance = squaredSegmentDistance(
-                points[index],
-                points[first],
-                points[last],
-            );
-            if (distance > maxDistance) {
-                splitIndex = index;
-                maxDistance = distance;
-            }
-        }
-
-        if (splitIndex !== 0) {
-            markers[splitIndex] = 1;
-            stack.push([first, splitIndex], [splitIndex, last]);
-        }
-    }
-
-    return points.filter((_, index) => markers[index] === 1);
-}
-
 function formatNumber(value) {
     return Number(value.toFixed(2));
 }
 
 function ringToPath(ring) {
-    const projected = ring.map(project);
     const openRing =
-        projected.length > 1 &&
-        projected[0][0] === projected.at(-1)[0] &&
-        projected[0][1] === projected.at(-1)[1]
-            ? projected.slice(0, -1)
-            : projected;
-    const simplified = simplifyLine(openRing, SIMPLIFICATION_TOLERANCE);
-    if (simplified.length < 3) return "";
+        ring.length > 1 &&
+        ring[0][0] === ring.at(-1)[0] &&
+        ring[0][1] === ring.at(-1)[1]
+            ? ring.slice(0, -1)
+            : ring;
+    if (openRing.length < 3) return "";
 
-    const [first, ...rest] = simplified;
+    const [first, ...rest] = openRing;
     return `M${formatNumber(first[0])} ${formatNumber(first[1])}${rest
         .map((point) => `L${formatNumber(point[0])} ${formatNumber(point[1])}`)
         .join("")}Z`;
@@ -139,6 +82,21 @@ function geometryToPath(geometry) {
     throw new Error(`Unsupported geometry type: ${geometry.type}`);
 }
 
+function projectGeometry(geometry) {
+    if (geometry.type === "Polygon") {
+        return { ...geometry, coordinates: geometry.coordinates.map((ring) => ring.map(project)) };
+    }
+    if (geometry.type === "MultiPolygon") {
+        return {
+            ...geometry,
+            coordinates: geometry.coordinates.map((polygon) =>
+                polygon.map((ring) => ring.map(project)),
+            ),
+        };
+    }
+    throw new Error(`Unsupported geometry type: ${geometry.type}`);
+}
+
 function escapeAttribute(value) {
     return String(value)
         .replaceAll("&", "&amp;")
@@ -147,15 +105,31 @@ function escapeAttribute(value) {
         .replaceAll(">", "&gt;");
 }
 
-const paths = geoJson.features
-    .map((feature) => {
-        const id = feature.properties?.shapeISO;
-        const name = feature.properties?.shapeName ?? id;
-        if (!id || !feature.geometry) {
+const projected = {
+    type: "FeatureCollection",
+    features: geoJson.features.map((sourceFeature) => {
+        const id = sourceFeature.properties?.shapeISO;
+        if (!id || !sourceFeature.geometry) {
             throw new Error("Every feature must have shapeISO and geometry");
         }
-        return `  <path id="${escapeAttribute(id)}" data-name="${escapeAttribute(name)}" fill-rule="evenodd" d="${geometryToPath(feature.geometry)}"/>`;
-    })
+        return {
+            type: "Feature",
+            properties: { id, name: sourceFeature.properties.shapeName ?? id },
+            geometry: projectGeometry(sourceFeature.geometry),
+        };
+    }),
+};
+
+const simplifiedTopology = simplify(
+    presimplify(topology({ regions: projected })),
+    MIN_TRIANGLE_AREA,
+);
+
+const paths = feature(simplifiedTopology, simplifiedTopology.objects.regions)
+    .features.map(
+        ({ properties: { id, name }, geometry }) =>
+            `  <path id="${escapeAttribute(id)}" data-name="${escapeAttribute(name)}" fill-rule="evenodd" d="${geometryToPath(geometry)}"/>`,
+    )
     .join("\n");
 
 const extentWidth = projectedExtent.maxX - projectedExtent.minX;

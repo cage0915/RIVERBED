@@ -11,6 +11,9 @@ Source snapshots:
 - [Japan simplified GeoJSON](https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/JPN/ADM1/geoBoundaries-JPN-ADM1_simplified.geojson): boundary `JPN-ADM1-47310658`, geoBoundaries build dated 2023-12-12.
 - Both snapshots are pinned to geoBoundaries release commit `9469f09`.
 
+The generator simplifies shared TopoJSON arcs rather than each polygon on its
+own, so neighbouring regions keep identical borders.
+
 The source GeoJSON stays out of the production bundle. To regenerate the SVGs,
 download the pinned simplified files to a temporary directory and run:
 
