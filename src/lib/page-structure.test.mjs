@@ -1428,12 +1428,10 @@ test('catalog routes share lifecycle-scoped card interactions', () => {
     for (const page of [homePage, folderPage]) {
         assert.doesNotMatch(page, /show-info|data-mobile-direct/);
     }
-    // Folder cards reveal captions on hover; home captions stay visible.
-    assert.match(
-        folderPage,
-        /@media \(hover: hover\) \{\s*\.album-overlay \{\s*opacity: 0;/,
-    );
-    assert.doesNotMatch(homePage, /\.album-overlay[^{]*\{[^}]*opacity: 0/);
+    // Captions stay visible on every card, hover or not.
+    for (const page of [homePage, folderPage]) {
+        assert.doesNotMatch(page, /\.album-overlay[^{]*\{[^}]*opacity: 0/);
+    }
     assert.doesNotMatch(
         interactions,
         /document\.querySelectorAll[^;]*\.album-card/,
