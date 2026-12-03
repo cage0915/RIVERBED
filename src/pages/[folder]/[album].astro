@@ -193,7 +193,6 @@ const titleSections = extractTitleSections(albumRecord.blocks);
     <div
         class="album-page relative py-4"
         data-album-page
-        data-has-breadcrumb={titleSections.length > 0 ? "true" : undefined}
     >
         {titleSections.length > 0 && (
             <div
@@ -202,7 +201,7 @@ const titleSections = extractTitleSections(albumRecord.blocks);
             >
                 <nav
                     aria-label="Album sections"
-                    class="album-breadcrumb-nav pointer-events-auto flex flex-col items-start gap-2 text-left"
+                    class="album-breadcrumb-nav pointer-events-auto flex flex-col items-start text-left"
                 >
                     {titleSections.map((section) => (
                         <a
@@ -210,7 +209,8 @@ const titleSections = extractTitleSections(albumRecord.blocks);
                             data-album-breadcrumb={section.id}
                             class="album-breadcrumb-link text-xs uppercase tracking-[0.18em] text-subtle transition-colors hover:text-fg-soft"
                         >
-                            {section.label}
+                            <span class="album-breadcrumb-tick" aria-hidden="true"></span>
+                            <span class="album-breadcrumb-label">{section.label}</span>
                         </a>
                     ))}
                 </nav>
@@ -243,39 +243,6 @@ const titleSections = extractTitleSections(albumRecord.blocks);
 </Layout>
 
 <style>
-    /*
-     * Keep the fixed breadcrumb rail separate from album media. Near the xl
-     * breakpoint the centred layout reaches into that rail; browser zoom can
-     * put the page in exactly that range. Reserve only the space needed to
-     * keep album content to the right of the 10rem boundary.
-     */
-    @media (min-width: 1280px) {
-        .album-page[data-has-breadcrumb="true"] {
-            --album-breadcrumb-gap: 1rem;
-            --album-breadcrumb-content-offset: clamp(
-                0px,
-                calc(42.375rem - 50vw),
-                2.5rem
-            );
-            padding-left: var(--album-breadcrumb-content-offset);
-        }
-
-        /*
-         * The space between the viewport edge and the album media grows on
-         * wide screens. Let the rail use that space instead of keeping its
-         * labels confined to 7rem, while preserving a 1rem breathing room
-         * before the photo blocks.
-         */
-        .album-page[data-has-breadcrumb="true"] .album-breadcrumb-nav {
-            width: max(
-                7rem,
-                calc(
-                    50vw - 34.375rem - var(--album-breadcrumb-gap) + var(--album-breadcrumb-content-offset)
-                )
-            );
-        }
-    }
-
     .album-content {
         width: 100%;
         /*
@@ -335,24 +302,61 @@ const titleSections = extractTitleSections(albumRecord.blocks);
         line-height: 1.6;
     }
 
+    /*
+     * The rail rests as a column of ticks. Hovering it (or tabbing into it)
+     * opens a panel with every section title: at least 7rem wide, growing to
+     * fit a longer title instead of wrapping it.
+     */
+    .album-breadcrumb-nav {
+        gap: 0.25rem;
+        padding: 0.5rem 0.75rem;
+        margin: -0.5rem -0.75rem;
+        transition: background-color 150ms ease;
+    }
+
+    .album-breadcrumb-nav:hover,
+    .album-breadcrumb-nav:focus-within {
+        min-width: 7rem;
+        background: var(--color-page);
+    }
+
     .album-breadcrumb-link {
-        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        white-space: nowrap;
+    }
+
+    /* A fixed slot keeps every title aligned whatever its tick's length. */
+    .album-breadcrumb-tick {
+        flex: none;
+        width: 1.5rem;
+        height: 1lh;
+        background: linear-gradient(currentColor, currentColor) left center / 0.75rem 2px no-repeat;
+        transition: background-size 150ms ease;
+    }
+
+    /* Collapsed labels keep their text for assistive tech but take no width. */
+    .album-breadcrumb-label {
+        width: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: opacity 150ms ease;
+    }
+
+    .album-breadcrumb-nav:hover .album-breadcrumb-label,
+    .album-breadcrumb-nav:focus-within .album-breadcrumb-label {
+        width: auto;
+        opacity: 1;
     }
 
     .album-breadcrumb-link[data-active="true"] {
         color: var(--color-fg-strong);
     }
 
-    /* A short dash marks the section currently on screen. */
-    .album-breadcrumb-link[data-active="true"]::before {
-        content: "";
-        position: absolute;
-        /* Centre on the first line so wrapped labels keep the dash at their start. */
-        top: 0.5lh;
-        left: -0.9rem;
-        width: 0.5rem;
-        height: 1px;
-        background: currentColor;
+    /* The section on screen gets a longer tick. */
+    .album-breadcrumb-link[data-active="true"] .album-breadcrumb-tick {
+        background-size: 1.5rem 2px;
     }
 
     .album-grid-toggle[data-active="true"] > div {
