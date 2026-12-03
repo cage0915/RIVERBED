@@ -1635,13 +1635,37 @@
         let photosMountainKey = "";
         let photosRequest: AbortController | null = null;
 
+        /** Whose cover the photo list sets: a family member has none of its own, so its
+            saved family takes the cover. "pending" while family membership is unsaved. */
+        const coverTarget = ():
+            | { kind: "mountain" }
+            | { kind: "family"; family: MountainFamily }
+            | { kind: "pending" } => {
+            if (!currentMountain || !managerData) return { kind: "mountain" };
+            const savedFamilyId = managerData.mountains.find(
+                (entry) => isSameMountain(entry, currentMountain!),
+            )?.familyId ?? "";
+            if (currentFamilyId !== savedFamilyId) return { kind: "pending" };
+            if (!savedFamilyId) return { kind: "mountain" };
+            const family = managerData.families.find(
+                (candidate) => candidate.map === currentMountain!.map && candidate.id === savedFamilyId,
+            );
+            return family ? { kind: "family", family } : { kind: "pending" };
+        };
+
         const renderCoverChoices = () => {
-            const coverKey = currentMountain?.coverKey;
+            const target = coverTarget();
+            const coverKey = target.kind === "family"
+                ? target.family.coverKey
+                : target.kind === "mountain" ? currentMountain?.coverKey : undefined;
             photosList.querySelectorAll<HTMLButtonElement>("button[data-cover-key]").forEach((choice) => {
                 const isCover = choice.dataset.coverKey === coverKey;
                 choice.dataset.cover = String(isCover);
-                choice.disabled = isCover;
-                choice.textContent = isCover ? "Cover photo" : "Set as cover";
+                choice.disabled = isCover || target.kind === "pending";
+                choice.title = target.kind === "pending" ? "Save the family change first" : "";
+                choice.textContent = target.kind === "family"
+                    ? isCover ? "Family cover" : "Set as family cover"
+                    : isCover ? "Cover photo" : "Set as cover";
             });
         };
 
@@ -1693,16 +1717,36 @@
         const saveCover = async (coverKey: string) => {
             if (!currentMountain || !managerData) return;
             const mountain = toRef(currentMountain);
+            const target = coverTarget();
+            if (target.kind === "pending") {
+                return setStatus("Save the family change before choosing a cover.", true);
+            }
             preserveManagerState(currentRegionId, true);
             setStatus("Saving cover…");
             try {
                 const response = await fetch("/api/mountain-cover", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ map: mountain.map, mountainName: mountain.name, coverKey }),
+                    body: JSON.stringify(
+                        target.kind === "family"
+                            ? { map: target.family.map, familyId: target.family.id, coverKey }
+                            : { map: mountain.map, mountainName: mountain.name, coverKey },
+                    ),
                 });
                 const data = await response.json();
                 if (!response.ok) throw new Error(data.error || "Unable to save cover");
+                if (target.kind === "family") {
+                    // Saved alone, so other unsaved family edits stay unsaved.
+                    target.family.coverKey = data.coverKey;
+                    const savedFamilies = JSON.parse(savedFamiliesState) as MountainFamily[];
+                    const savedFamily = savedFamilies.find(
+                        (candidate) => candidate.map === target.family.map && candidate.id === target.family.id,
+                    );
+                    if (savedFamily) savedFamily.coverKey = data.coverKey;
+                    savedFamiliesState = JSON.stringify(savedFamilies);
+                    renderCoverChoices();
+                    return setStatus(`Saved the cover of “${target.family.name}”.`);
+                }
                 const saved = managerData.mountains.find((entry) => isSameMountain(entry, mountain));
                 if (saved) saved.coverKey = data.coverKey;
                 if (currentMountain && isSameMountain(currentMountain, mountain)) {
@@ -2479,6 +2523,7 @@
         );
 
         const renderFamilyBadge = () => {
+            renderCoverChoices();
             const family = currentFamily();
             familyRow.hidden = !family;
             familyAddButton.hidden = Boolean(family);

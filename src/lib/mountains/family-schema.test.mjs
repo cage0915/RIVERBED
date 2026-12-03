@@ -34,3 +34,19 @@ test("rejects duplicate family identities, names, and unknown regions", () => {
         { ...family, region: "missing" },
     ], regions), /Unknown family region/);
 });
+
+test("a family may carry its own canonical cover", () => {
+    const family = {
+        id: "tateyama",
+        map: "japan",
+        region: "jp-northern-alps",
+        name: "立山",
+        description: "",
+    };
+    const covered = { ...family, coverKey: "yama/2026-trip/KCS0001.jpg" };
+    assert.deepEqual(parseMountainFamilies([covered], regions), [covered]);
+    assert.throws(
+        () => parseMountainFamilies([{ ...family, coverKey: "not a key" }], regions),
+        /coverKey/,
+    );
+});

@@ -69,7 +69,8 @@ export function sanitizeMountainEntry(
     if (familyId.length > 120) throw new Error("Family id is too long");
     if (familyId) result.familyId = familyId;
 
-    if (candidate.coverKey !== undefined && candidate.coverKey !== null) {
+    // Joining a family drops the mountain's own cover: the family's cover stands for it.
+    if (!familyId && candidate.coverKey !== undefined && candidate.coverKey !== null) {
         const parsedCoverKey = parseMountainCoverKey(candidate.coverKey);
         if (!parsedCoverKey) {
             throw new Error("Invalid mountain cover key");

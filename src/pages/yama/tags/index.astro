@@ -29,8 +29,8 @@ const mountainGroups = MOUNTAIN_MAP_DEFINITIONS.map((map) => {
             Number.isFinite(mountain.location.longitude),
     );
     // A family stands in for its mountains: one card with the highest
-    // member's elevation and cover, at the family's centre, linking to the
-    // family page and showing the family contour.
+    // member's elevation and the family's own cover, at the family's centre,
+    // linking to the family page and showing the family contour.
     const families = allMountainFamilies.flatMap((family) => {
         if (family.map !== map.id) return [];
         const members = located
@@ -45,7 +45,7 @@ const mountainGroups = MOUNTAIN_MAP_DEFINITIONS.map((map) => {
             elevation: members[0].elevation as number,
             latitude: centre.latitude,
             longitude: centre.longitude,
-            ...coverFields(members.find((mountain) => mountain.coverKey)?.coverKey),
+            ...coverFields(family.coverKey),
         }];
     });
     return {

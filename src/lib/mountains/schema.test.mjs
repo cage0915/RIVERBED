@@ -41,8 +41,19 @@ test("parses canonical stored Mountains", () => {
 });
 
 test("accepts an optional canonical family id", () => {
-    assert.equal(parseMountain(valid({ familyId: "tateyama" }), regions).familyId, "tateyama");
-    assert.throws(() => parseMountain(valid({ familyId: " tateyama " }), regions), /familyId/);
+    const member = (familyId) => {
+        const { coverKey: _coverKey, ...mountain } = valid({ familyId });
+        return mountain;
+    };
+    assert.equal(parseMountain(member("tateyama"), regions).familyId, "tateyama");
+    assert.throws(() => parseMountain(member(" tateyama "), regions), /familyId/);
+});
+
+test("a family member has no cover of its own", () => {
+    assert.throws(
+        () => parseMountain(valid({ familyId: "tateyama" }), regions),
+        /set the cover on its family/,
+    );
 });
 
 test("rejects unknown root and nested fields", () => {

@@ -1,4 +1,5 @@
 import { MOUNTAIN_MAPS, type MountainMapId } from "./maps.ts";
+import { parseMountainCoverKey } from "./schema.ts";
 
 export type MountainFamily = {
     id: string;
@@ -7,6 +8,8 @@ export type MountainFamily = {
     name: string;
     alternateName?: string;
     description: string;
+    /** The family's own cover photo. Members have none; without it the family page shows no cover. */
+    coverKey?: string;
 };
 
 const FAMILY_FIELDS = [
@@ -16,6 +19,7 @@ const FAMILY_FIELDS = [
     "name",
     "alternateName",
     "description",
+    "coverKey",
 ] as const;
 
 function requireRecord(value: unknown): Record<string, unknown> {
@@ -74,7 +78,18 @@ export function parseMountainFamily(
             5000,
             true,
         ),
+        ...(candidate.coverKey === undefined
+            ? {}
+            : { coverKey: parseFamilyCoverKey(candidate.coverKey) }),
     };
+}
+
+function parseFamilyCoverKey(value: unknown) {
+    const parsed = parseMountainCoverKey(value);
+    if (!parsed || parsed.coverKey !== value) {
+        throw new Error("coverKey must be a canonical cover key");
+    }
+    return parsed.coverKey;
 }
 
 export function parseMountainFamilies(

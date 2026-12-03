@@ -148,3 +148,16 @@ test("mountain editor delegates the stored contract to the mountain schema", () 
     assert.match(source, /parseMountain/);
     assert.doesNotMatch(source, /export type EditableMountain/);
 });
+
+test("joining a family drops the mountain's own cover", () => {
+    const entry = {
+        name: "大霸尖山",
+        elevation: 3492,
+        description: "",
+        coverKey: "yama/2025-trip/photo.jpg",
+    };
+    assert.equal(sanitizeMountainEntry(entry, regions).coverKey, "yama/2025-trip/photo.jpg");
+    const member = sanitizeMountainEntry({ ...entry, familyId: "dabajian" }, regions);
+    assert.equal(member.familyId, "dabajian");
+    assert.equal(member.coverKey, undefined);
+});

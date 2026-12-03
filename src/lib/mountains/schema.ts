@@ -224,6 +224,9 @@ export function parseMountain(
         ) {
             throw new Error("coverKey must be a canonical Mountain cover key");
         }
+        if (result.familyId !== undefined) {
+            throw new Error("A family member has no cover of its own; set the cover on its family");
+        }
         result.coverKey = parsedCoverKey.coverKey;
     }
     if (candidate.location !== undefined) {

@@ -55,5 +55,17 @@ export function loadR2SourceIndex(projectRoot = process.cwd()): R2SourceIndex {
             throw new Error(`Failed to read R2 references from ${filename}`, { cause: error });
         }
     }
+    // Family covers, like mountain covers, name the family in the index.
+    const familiesFile = path.join(projectRoot, 'src/mountain-families.json');
+    if (fs.existsSync(familiesFile)) {
+        try {
+            references.push(...collectMountainReferences(
+                'src/mountain-families.json',
+                JSON.parse(fs.readFileSync(familiesFile, 'utf8')),
+            ));
+        } catch (error) {
+            throw new Error(`Failed to read R2 references from ${familiesFile}`, { cause: error });
+        }
+    }
     return buildR2SourceIndex(references);
 }

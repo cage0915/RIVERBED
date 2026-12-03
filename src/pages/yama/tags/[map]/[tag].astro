@@ -77,7 +77,9 @@ const matchingPhotos = family
           ...familyMembers.map(({ map, name }) => ({ map, name })),
       ])
     : await getTaggedPhotos(mountainRef);
-const representativePhotoKey = mountain?.coverKey ?? familyMembers.find((member) => member.coverKey)?.coverKey;
+// A family shows only its own cover; its members have none. Without one the
+// page shows no cover until one is chosen.
+const representativePhotoKey = family ? family.coverKey : mountain?.coverKey;
 const representativePhotoUrl = representativePhotoKey
     ? getThumbnailUrl(representativePhotoKey, 1100)
     : undefined;
@@ -203,6 +205,7 @@ function chunkArray<T>(array: T[], size: number): T[][] {
         class="tag-page container mx-auto px-4 py-4 max-w-5xl"
         data-tag-name={decodedTag}
         data-tag-map={map}
+        data-tag-family-id={family?.id}
     >
         {
             family ? (
@@ -241,7 +244,7 @@ function chunkArray<T>(array: T[], size: number): T[][] {
                 <PhotoTags tags={representativePhoto?.tags ?? []} />
             </figure>
         )}
-        {mountain && isDev && (
+        {(mountain || family) && isDev && (
             <p class="mountain-cover-status" aria-live="polite" />
         )}
 
@@ -276,7 +279,7 @@ function chunkArray<T>(array: T[], size: number): T[][] {
                                                 caption={photo.caption}
                                                 tags={photo.tags}
                                             />
-                                            {isDev && mountain && (
+                                            {isDev && (mountain || family) && (
                                                 <button
                                                     class="mountain-cover-choice"
                                                     type="button"
@@ -511,6 +514,8 @@ function chunkArray<T>(array: T[], size: number): T[][] {
                 const coverKey = entry?.dataset.coverKey;
                 const mountainName = page.dataset.tagName;
                 const map = page.dataset.tagMap;
+                // A family page saves the family's cover, not a mountain's.
+                const familyId = page.dataset.tagFamilyId;
                 if (!coverKey || !mountainName || !map) return;
 
                 choiceButtons.forEach((candidate) => (candidate.disabled = true));
@@ -521,7 +526,11 @@ function chunkArray<T>(array: T[], size: number): T[][] {
                     const response = await fetch("/api/mountain-cover", {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ map, mountainName, coverKey }),
+                        body: JSON.stringify(
+                            familyId
+                                ? { map, familyId, coverKey }
+                                : { map, mountainName, coverKey },
+                        ),
                         signal,
                     });
                     const result = await response.json();

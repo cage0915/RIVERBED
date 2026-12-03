@@ -211,9 +211,18 @@ export const POST: APIRoute = async ({ request }) => {
         )).flatMap(({ map, mountains }) =>
             mountains.map((mountain) => ({ ...mountain, map })),
         );
-        const proposedFamilies = body.families === undefined
+        // A family's cover is set from its page through /api/mountain-cover, so
+        // it always comes from the saved file: a manager opened before that
+        // save cannot wipe it.
+        const proposedFamilies = (body.families === undefined
             ? originalFamilies
-            : parseMountainFamilies(body.families, validRegions);
+            : parseMountainFamilies(body.families, validRegions)
+        ).map(({ coverKey: _coverKey, ...family }) => {
+            const savedCoverKey = originalFamilies.find(
+                (candidate) => candidate.map === family.map && candidate.id === family.id,
+            )?.coverKey;
+            return savedCoverKey ? { ...family, coverKey: savedCoverKey } : family;
+        });
         const families = proposedFamilies.filter((family) =>
             finalMountains.some(
                 (mountain) =>
