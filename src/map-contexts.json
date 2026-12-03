@@ -49,6 +49,42 @@
         "east": 145.335346,
         "north": 41.725699
       }
+    },
+    "jp-northern-alps": {
+      "id": "jp-northern-alps",
+      "label": "日本北阿爾卑斯",
+      "level": "region",
+      "source": "japan",
+      "bounds": {
+        "west": 136.936889,
+        "south": 35.977622,
+        "east": 138.544756,
+        "north": 37.085727
+      }
+    },
+    "tw-xueshan-range": {
+      "id": "tw-xueshan-range",
+      "label": "雪山山脈",
+      "level": "region",
+      "source": "taiwan",
+      "bounds": {
+        "west": 120.882506,
+        "south": 24.019355,
+        "east": 121.551433,
+        "north": 24.677199
+      }
+    },
+    "tw-yushan-range": {
+      "id": "tw-yushan-range",
+      "label": "玉山山脈",
+      "level": "region",
+      "source": "taiwan",
+      "bounds": {
+        "west": 120.616518,
+        "south": 23.187463,
+        "east": 121.285445,
+        "north": 23.84955
+      }
     }
   }
 }

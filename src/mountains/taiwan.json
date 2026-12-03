@@ -148,7 +148,7 @@
     "location": {
       "latitude": 24.330786,
       "longitude": 121.121224,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-xueshan-range"
     },
     "panorama": true
   },
@@ -189,7 +189,7 @@
     "location": {
       "latitude": 24.340966,
       "longitude": 121.200445,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-xueshan-range"
     },
     "panorama": true
   },
@@ -202,7 +202,7 @@
     "location": {
       "latitude": 24.457719,
       "longitude": 121.258072,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-xueshan-range"
     },
     "panorama": true
   },
@@ -234,7 +234,7 @@
     "location": {
       "latitude": 24.455544,
       "longitude": 121.252218,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-xueshan-range"
     },
     "panorama": true
   },
@@ -393,7 +393,7 @@
     "location": {
       "latitude": 24.3878,
       "longitude": 121.231,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-xueshan-range"
     },
     "panorama": true
   },
@@ -482,7 +482,7 @@
     "location": {
       "latitude": 23.470022,
       "longitude": 120.957247,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-yushan-range"
     },
     "panorama": true
   },
@@ -494,7 +494,7 @@
     "location": {
       "latitude": 23.491229,
       "longitude": 120.959072,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-yushan-range"
     },
     "panorama": true
   },
@@ -506,7 +506,7 @@
     "location": {
       "latitude": 23.487401,
       "longitude": 120.959416,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-yushan-range"
     },
     "panorama": true
   },
@@ -528,7 +528,7 @@
     "location": {
       "latitude": 23.446556,
       "longitude": 120.958824,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-yushan-range"
     },
     "panorama": true
   },
@@ -570,7 +570,7 @@
     "location": {
       "latitude": 24.2025,
       "longitude": 121.109,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-xueshan-range"
     },
     "panorama": true
   },
@@ -587,7 +587,7 @@
     "location": {
       "latitude": 24.1906,
       "longitude": 121.09399,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-xueshan-range"
     },
     "panorama": true
   },
@@ -746,7 +746,7 @@
     "location": {
       "latitude": 24.3067,
       "longitude": 121.188,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-xueshan-range"
     },
     "panorama": true
   },
@@ -829,7 +829,7 @@
     "location": {
       "latitude": 24.1858,
       "longitude": 120.958,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-xueshan-range"
     },
     "panorama": true
   },
@@ -851,7 +851,7 @@
     "location": {
       "latitude": 24.4578,
       "longitude": 121.272,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-xueshan-range"
     },
     "panorama": true
   },
@@ -890,7 +890,7 @@
     "location": {
       "latitude": 24.3222,
       "longitude": 121.205,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-xueshan-range"
     },
     "panorama": true
   },
@@ -902,7 +902,7 @@
     "location": {
       "latitude": 23.7447,
       "longitude": 120.981,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-yushan-range"
     },
     "panorama": true
   },
@@ -971,7 +971,7 @@
     "location": {
       "latitude": 24.430077,
       "longitude": 121.27037,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-xueshan-range"
     },
     "panorama": true
   },
@@ -1005,7 +1005,7 @@
     "location": {
       "latitude": 24.432585,
       "longitude": 121.304851,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-xueshan-range"
     },
     "panorama": true
   },
@@ -1182,7 +1182,7 @@
     "location": {
       "latitude": 24.383281,
       "longitude": 121.231926,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-xueshan-range"
     },
     "panorama": true
   },
@@ -1194,7 +1194,7 @@
     "location": {
       "latitude": 24.414715,
       "longitude": 121.240389,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-xueshan-range"
     },
     "panorama": true
   },
@@ -1379,7 +1379,7 @@
     "location": {
       "latitude": 24.47859,
       "longitude": 121.10898,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-xueshan-range"
     },
     "panorama": true
   },
@@ -1396,7 +1396,7 @@
     "location": {
       "latitude": 24.379273,
       "longitude": 121.21534,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-xueshan-range"
     },
     "panorama": true
   },
@@ -1420,7 +1420,7 @@
     "location": {
       "latitude": 24.241053,
       "longitude": 120.954981,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-xueshan-range"
     },
     "panorama": true
   },
@@ -1432,7 +1432,7 @@
     "location": {
       "latitude": 24.295523,
       "longitude": 121.170062,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-xueshan-range"
     },
     "panorama": true
   },
@@ -1459,7 +1459,7 @@
     "location": {
       "latitude": 24.425,
       "longitude": 121.249,
-      "mapContext": "tw-mainland"
+      "mapContext": "tw-xueshan-range"
     },
     "panorama": true
   },
