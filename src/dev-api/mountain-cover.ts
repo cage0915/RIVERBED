@@ -8,7 +8,28 @@ import {
     writeMountainMap,
 } from "../lib/mountains/files";
 import { isSameMountain } from "../lib/mountains/ref";
+import { getTaggedPhotos } from "../lib/albums/catalog";
 import { json } from "./_http";
+
+/** The photos a mountain's cover can be chosen from: every content photo
+    tagged with it, in the order its tag page shows them. */
+export const GET: APIRoute = async ({ url }) => {
+    const map = url.searchParams.get("map");
+    const name = url.searchParams.get("name")?.trim();
+    if (!name || !isMountainMap(map)) {
+        return json({ error: "Invalid mountain" }, 400);
+    }
+    const photos = await getTaggedPhotos({ map, name });
+    return json({
+        photos: photos.map((photo) => ({
+            assetKey: photo.assetKey,
+            albumTitle: photo.sourceAlbumTitle,
+            width: photo.width,
+            height: photo.height,
+            color: photo.color,
+        })),
+    });
+};
 
 export const POST: APIRoute = async ({ request }) => {
     let body: { map?: string; mountainName?: string; coverKey?: string };

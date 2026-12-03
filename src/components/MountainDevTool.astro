@@ -273,6 +273,14 @@
                         data-preview-visible="false"
                     ></p>
                 </section>
+                <section class="dev-mountain-preview-card dev-mountain-photos" aria-labelledby="dev-mountain-photos-heading">
+                    <div class="dev-mountain-preview-card__header">
+                        <h3 id="dev-mountain-photos-heading">Photos</h3>
+                        <span id="dev-mountain-photos-count" class="dev-mountain-photos__count"></span>
+                    </div>
+                    <ol id="dev-mountain-photos" class="dev-mountain-photos__list"></ol>
+                    <p id="dev-mountain-photos-empty" class="dev-mountain-photos__empty" hidden></p>
+                </section>
             </div>
         </div>
 
@@ -976,6 +984,46 @@
         visibility: hidden;
     }
 
+    /* The mountain's photos, one to a row in the tag page's order, each with
+       the tag page's cover button. Keep the button in step with
+       .mountain-cover-choice in pages/yama/tags/[map]/[tag].astro. */
+    .dev-mountain-photos h3 { margin: 0; color: #334155; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; }
+    .dev-mountain-photos__count { color: #64748b; font-size: 0.68rem; }
+    .dev-mountain-photos__list { display: grid; gap: 0.5rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }
+    .dev-mountain-photos__list li { position: relative; }
+    .dev-mountain-photos__list img { display: block; width: 100%; height: auto; }
+    .dev-mountain-photos__album { margin: 0.25rem 0 0; color: #64748b; font-size: 0.62rem; letter-spacing: 0.04em; }
+    .dev-mountain-photos__empty { margin: 0.75rem 0 0; color: #64748b; font-size: 0.72rem; }
+    .dev-mountain-photos__empty[hidden] { display: none; }
+
+    .dev-mountain-cover-choice {
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+        padding: 0.45rem 0.7rem;
+        border: 1px solid rgb(255 255 255 / 0.12);
+        border-radius: 999px;
+        background: rgb(18 18 18 / 0.8);
+        color: #d4d4d8;
+        font: inherit;
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+        transition: border-color 200ms, background 200ms;
+    }
+
+    .dev-mountain-cover-choice:hover {
+        border-color: rgb(255 255 255 / 0.3);
+        background: rgb(18 18 18 / 0.95);
+    }
+
+    .dev-mountain-cover-choice[data-cover="true"] {
+        border-color: rgb(212 175 55 / 0.95);
+        background: rgb(18 18 18 / 0.95);
+        color: rgb(254 240 138);
+        cursor: default;
+    }
+
     #dev-mountain-panorama-preview { display: block; width: 100%; height: 100%; border: 0; background: white; }
 
     @media (max-width: 820px) {
@@ -1018,6 +1066,7 @@
     import { parseDirectionalCoordinates } from "../lib/mountains/coordinates";
     import type { MountainLookupCandidate } from "../lib/mountains/wikidata";
     import { installPageLifecycle } from "../lib/client-page-lifecycle";
+    import { getThumbnailUrl, R2_DOMAIN } from "../lib/constants";
 
     type RegionConfig = {
         id: string;
@@ -1160,6 +1209,9 @@
         const saveButton = byId<HTMLButtonElement>("dev-mountain-save")!;
         const saveBadge = byId<HTMLElement>("dev-mountain-save-badge")!;
         const saveStatus = byId<HTMLElement>("dev-mountain-save-status")!;
+        const photosList = byId<HTMLOListElement>("dev-mountain-photos")!;
+        const photosCount = byId<HTMLElement>("dev-mountain-photos-count")!;
+        const photosEmpty = byId<HTMLElement>("dev-mountain-photos-empty")!;
 
         let managerData: ManagerData | null = null;
         let currentMountain: MountainWithMap | null = null;
@@ -1285,6 +1337,99 @@
                 sessionStorage.removeItem(RESTORE_MANAGER_KEY);
             } catch {
                 // Nothing else is required if session storage is unavailable.
+            }
+        };
+
+        type CoverPhoto = {
+            assetKey: string;
+            albumTitle: string;
+            width?: number;
+            height?: number;
+            color?: string;
+        };
+        /** Which mountain the photo list shows, so reloading the same mountain keeps it. */
+        let photosMountainKey = "";
+        let photosRequest: AbortController | null = null;
+
+        const renderCoverChoices = () => {
+            const coverKey = currentMountain?.coverKey;
+            photosList.querySelectorAll<HTMLButtonElement>("button[data-cover-key]").forEach((choice) => {
+                const isCover = choice.dataset.coverKey === coverKey;
+                choice.dataset.cover = String(isCover);
+                choice.disabled = isCover;
+                choice.textContent = isCover ? "Cover photo" : "Set as cover";
+            });
+        };
+
+        /** Lists every photo tagged with the mountain, in its tag page's order. */
+        const showMountainPhotos = async (mountain: MountainRef) => {
+            const key = mountainDraftKey(mountain.map, mountain.name);
+            if (key === photosMountainKey) return;
+            photosMountainKey = key;
+            photosRequest?.abort();
+            const request = new AbortController();
+            photosRequest = request;
+            photosList.innerHTML = "";
+            photosCount.textContent = "";
+            photosEmpty.hidden = false;
+            photosEmpty.textContent = "Loading photos…";
+            try {
+                const params = new URLSearchParams({ map: mountain.map, name: mountain.name });
+                const response = await fetch(`/api/mountain-cover?${params}`, {
+                    cache: "no-store",
+                    signal: request.signal,
+                });
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error || "Unable to load photos");
+                const photos = data.photos as CoverPhoto[];
+                photosList.innerHTML = photos.map((photo) => {
+                    const size = photo.width && photo.height
+                        ? ` width="${photo.width}" height="${photo.height}"`
+                        : "";
+                    const background = photo.color
+                        ? ` style="background-color: ${escapeHtml(photo.color)}"`
+                        : "";
+                    // As Photo.astro does: the local copy in development, else the published one.
+                    const encodedKey = photo.assetKey.split("/").map(encodeURIComponent).join("/");
+                    const fallback = `this.onerror=null; this.src='${R2_DOMAIN}/${encodedKey}';`;
+                    return `<li><img src="${escapeHtml(getThumbnailUrl(encodedKey, 1100))}" onerror="${escapeHtml(fallback)}" alt=""${size}${background} loading="lazy" decoding="async"><button class="dev-mountain-cover-choice" type="button" data-cover-key="${escapeHtml(photo.assetKey)}"></button><p class="dev-mountain-photos__album">${escapeHtml(photo.albumTitle)}</p></li>`;
+                }).join("");
+                photosCount.textContent = String(photos.length);
+                photosEmpty.hidden = photos.length > 0;
+                photosEmpty.textContent = "No photos are tagged with this mountain.";
+                renderCoverChoices();
+            } catch (error) {
+                if (request.signal.aborted) return;
+                photosMountainKey = "";
+                photosEmpty.textContent = error instanceof Error ? error.message : "Unable to load photos";
+            }
+        };
+
+        /** Saves a photo as the current mountain's cover, as its tag page's button does. */
+        const saveCover = async (coverKey: string) => {
+            if (!currentMountain || !managerData) return;
+            const mountain = toRef(currentMountain);
+            preserveManagerState(currentRegionId, true);
+            setStatus("Saving cover…");
+            try {
+                const response = await fetch("/api/mountain-cover", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ map: mountain.map, mountainName: mountain.name, coverKey }),
+                });
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error || "Unable to save cover");
+                const saved = managerData.mountains.find((entry) => isSameMountain(entry, mountain));
+                if (saved) saved.coverKey = data.coverKey;
+                if (currentMountain && isSameMountain(currentMountain, mountain)) {
+                    currentMountain.coverKey = data.coverKey;
+                    renderCoverChoices();
+                }
+                setStatus(`Saved the cover of “${mountain.name}”.`);
+                window.setTimeout(clearPreservedManagerState, 3_000);
+            } catch (error) {
+                clearPreservedManagerState();
+                setStatus(error instanceof Error ? error.message : "Unable to save cover", true);
             }
         };
 
@@ -1812,6 +1957,7 @@
             mapSelect.value = mountain.map;
             mountainTriggerLabel.textContent = mountain.name;
             currentMountain = structuredClone(mountain);
+            void showMountainPhotos(mountain);
             alternateNameInput.value = mountain.alternateName ?? "";
             elevationInput.value = mountain.elevation === null ? "" : String(mountain.elevation);
             descriptionInput.value = mountain.description;
@@ -2651,6 +2797,12 @@
                 }
             }
         };
+
+        photosList.addEventListener("click", (event) => {
+            const choice = (event.target as Element).closest<HTMLButtonElement>("button[data-cover-key]");
+            if (!choice?.dataset.coverKey || choice.disabled) return;
+            void saveCover(choice.dataset.coverKey);
+        });
 
         form.addEventListener("submit", (event) => {
             event.preventDefault();
