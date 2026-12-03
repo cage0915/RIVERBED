@@ -1586,6 +1586,18 @@
             renderRegionTrigger();
         };
 
+        /** Picking a region in the Region menu opens its first mountain, as picking a map does,
+            unless the current mountain is already listed there. */
+        const showRegion = (regionId: string) => {
+            filterRegion(regionId);
+            const mountains = listedMountains();
+            if (currentMountain && mountains.some((mountain) => isSameMountain(mountain, currentMountain!))) return;
+            const nextMountain = mountains[0];
+            if (!nextMountain) return;
+            loadMountain(nextMountain);
+            queueMountainNavigation(nextMountain);
+        };
+
         const pointInsideViewBox = (point: { x: number; y: number }, viewBox: SvgViewBox) =>
             point.x >= viewBox[0] &&
             point.x <= viewBox[0] + viewBox[2] &&
@@ -2432,7 +2444,7 @@
                     return;
                 default:
                     closeRegionMenu(true);
-                    filterRegion(regionId);
+                    showRegion(regionId);
             }
         });
 
