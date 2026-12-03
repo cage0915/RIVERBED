@@ -32,11 +32,19 @@ type CachedMountain = {
     description: string;
     map: MountainMapId;
     familyId?: string;
+    location?: { region: string };
 };
 type CachedFamily = {
     id: string;
     map: MountainMapId;
     name: string;
+    region: string;
+};
+type CachedRegion = {
+    id: string;
+    label: string;
+    map: MountainMapId;
+    protected: boolean;
 };
 type MediaBlockType = 'Row' | 'PhotoCarousel' | 'PhotoPanorama';
 const isCarouselLikeType = (type: unknown) => type === 'PhotoCarousel' || type === 'PhotoPanorama';
@@ -94,6 +102,7 @@ type PendingPageStructureChange = {
 let mountainCache: CachedMountain[] = [];
 let familyCache: CachedFamily[] = [];
 let mountainMaps: MountainMapDefinition[] = [];
+let regionCache: CachedRegion[] = [];
 let savedAlbumTagMap: TagMap = {};
 let currentAlbumTagMap: TagMap = {};
 const pendingCaptionChanges = new Map<string, PendingCaptionChange>();
@@ -137,6 +146,7 @@ async function fetchMountains() {
             mountainCache = data.mountains || [];
             familyCache = data.families || [];
             mountainMaps = data.maps || [];
+            regionCache = data.regions || [];
         }
     } catch {}
     return mountainCache;
@@ -650,6 +660,10 @@ function createTagDialog() {
                     <option value="">Choose a map</option>
                 </select>
             </label>
+            <label id="dev-tag-region-field" style="display:block;margin-top:0.65rem;font-size:0.75rem;color:#555;font-family:sans-serif">
+                Region
+                <select id="dev-tag-region" style="display:block;width:100%;margin-top:0.3rem;padding:0.4rem 0.5rem;border:1px solid #ccc;border-radius:4px;background:#fff;font-size:0.85rem;box-sizing:border-box"></select>
+            </label>
             <input
                 id="dev-tag-input"
                 list="dev-tag-datalist"
@@ -706,6 +720,7 @@ function showTagDialog(options: {
         const input = dialog.querySelector("#dev-tag-input") as HTMLInputElement;
         const datalist = dialog.querySelector("#dev-tag-datalist") as HTMLDataListElement;
         const mapSelect = dialog.querySelector("#dev-tag-map") as HTMLSelectElement;
+        const regionSelect = dialog.querySelector("#dev-tag-region") as HTMLSelectElement;
         const coordsEl = dialog.querySelector("#dev-tag-coords") as HTMLParagraphElement;
         const cancelBtn = dialog.querySelector("#dev-tag-cancel") as HTMLButtonElement;
         const deleteBtn = dialog.querySelector("#dev-tag-delete") as HTMLButtonElement;
@@ -733,12 +748,77 @@ function showTagDialog(options: {
                 ? savedMap
                 : '';
 
+        // Like the Mountain Manager: a family member is listed under its family's region,
+        // and "" lists the mountains with no region on this map.
+        const regionOnMap = (map: string, regionId: string | undefined) =>
+            regionId && regionCache.some((region) => region.map === map && region.id === regionId)
+                ? regionId
+                : '';
+        const mountainRegion = (mountain: CachedMountain) => {
+            const family = mountain.familyId
+                ? familyCache.find(
+                      (candidate) => candidate.map === mountain.map && candidate.id === mountain.familyId,
+                  )
+                : undefined;
+            return regionOnMap(mountain.map, family?.region ?? mountain.location?.region);
+        };
+        const tagRegion = (tag: MountainTagRef) => {
+            if (isMountainFamilyRef(tag)) return regionOnMap(tag.map, familyForTag(tag)?.region);
+            const mountain = mountains.find((candidate) => isSameMountain(candidate, tag));
+            return mountain ? mountainRegion(mountain) : null;
+        };
+        const readStoredRegions = (): Record<string, string> => {
+            try {
+                const stored = JSON.parse(localStorage.getItem('devTagRegion') || '{}');
+                return stored && typeof stored === 'object' && !Array.isArray(stored) ? stored : {};
+            } catch {
+                return {};
+            }
+        };
+        const storeRegion = () => {
+            if (!mapSelect.value) return;
+            try {
+                localStorage.setItem(
+                    'devTagRegion',
+                    JSON.stringify({ ...readStoredRegions(), [mapSelect.value]: regionSelect.value }),
+                );
+            } catch {}
+        };
+        const renderRegions = (preferred?: string | null) => {
+            const map = mapSelect.value;
+            const regions = regionCache
+                .filter((region) => region.map === map)
+                .sort(
+                    (left, right) =>
+                        Number(right.protected) - Number(left.protected)
+                        || left.label.localeCompare(right.label),
+                );
+            regionSelect.innerHTML = [
+                ...regions.map(
+                    (region) =>
+                        `<option value="${escapeHtml(region.id)}">${escapeHtml(region.label)}</option>`,
+                ),
+                '<option value="">Unassigned</option>',
+            ].join('');
+            const stored = readStoredRegions()[map];
+            const candidates = [preferred, stored, regions[0]?.id ?? ''];
+            regionSelect.value = candidates.find(
+                (candidate): candidate is string =>
+                    typeof candidate === 'string'
+                    && (candidate === '' || regions.some((region) => region.id === candidate)),
+            ) ?? '';
+            regionSelect.disabled = !map;
+        };
+
         const renderMapMountains = () => {
             const map = mapSelect.value;
+            const region = regionSelect.value;
             const mapMountains = mountains.filter(
-                (mountain) => mountain.map === map,
+                (mountain) => mountain.map === map && mountainRegion(mountain) === region,
             );
-            const mapFamilies = familyCache.filter((family) => family.map === map);
+            const mapFamilies = familyCache.filter(
+                (family) => family.map === map && regionOnMap(map, family.region) === region,
+            );
             datalist.innerHTML = [
                 ...mapFamilies.map(
                     (family) => `<option value="${escapeHtml(family.name)}" label="Family"></option>`,
@@ -753,6 +833,7 @@ function showTagDialog(options: {
                 ? 'Mountain name (choose or enter a new name)'
                 : 'Choose a map first';
         };
+        renderRegions(options.initial && options.initial.map === mapSelect.value ? tagRegion(options.initial) : null);
         renderMapMountains();
 
         if (options.showDelete) {
@@ -778,6 +859,7 @@ function showTagDialog(options: {
             copyBtn.removeEventListener("click", copyHandler);
             pasteBtn.removeEventListener("click", pasteHandler);
             mapSelect.removeEventListener("change", mapChangeHandler);
+            regionSelect.removeEventListener("change", regionChangeHandler);
             resolve(result);
         };
 
@@ -835,6 +917,7 @@ function showTagDialog(options: {
                 if (mountainMaps.some((map) => map.id === stored.map)) {
                     mapSelect.value = stored.map;
                     localStorage.setItem('devTagMap', stored.map);
+                    renderRegions(tagRegion(stored));
                     renderMapMountains();
                 }
                 input.value = tagLabel(stored);
@@ -855,12 +938,20 @@ function showTagDialog(options: {
             if (mapSelect.value) {
                 localStorage.setItem('devTagMap', mapSelect.value);
             }
+            renderRegions();
+            renderMapMountains();
+            input.focus();
+        };
+
+        const regionChangeHandler = () => {
+            storeRegion();
             renderMapMountains();
             input.focus();
         };
 
         form.addEventListener("submit", submitHandler);
         mapSelect.addEventListener("change", mapChangeHandler);
+        regionSelect.addEventListener("change", regionChangeHandler);
         cancelBtn.addEventListener("click", cancelHandler);
         deleteBtn.addEventListener("click", deleteHandler);
         copyBtn.addEventListener("click", copyHandler);
