@@ -258,6 +258,7 @@
                                 <g id="dev-mountain-map-marker" aria-hidden="true">
                                     <path class="dev-mountain-map-marker-summit"></path>
                                 </g>
+                                <text id="dev-mountain-map-peak-label" class="dev-mountain-map-peak-label" aria-hidden="true"></text>
                             </svg>
                         </div>
                         <div id="dev-mountain-no-map" class="dev-mountain-no-map" hidden>
@@ -1015,6 +1016,7 @@
     }
 
     #dev-mountain-map[data-dragging="true"] { cursor: grabbing; }
+    #dev-mountain-map[data-peak-hover="true"]:not([data-dragging="true"]) { cursor: pointer; }
     /* Drawn like the tag page's MountainMap: light land, grey relief bands,
        boundaries on top, other summits as dark triangles, this one in ochre.
        Keep these colours in step with MountainMap.astro. */
@@ -1046,6 +1048,14 @@
         stroke-linejoin: round;
         paint-order: stroke;
         vector-effect: non-scaling-stroke;
+    }
+    .dev-mountain-map-peak[data-active="true"] { fill: #18181b; }
+    .dev-mountain-map-peak-label {
+        fill: #18181b;
+        stroke: #f4f4f5;
+        stroke-linejoin: round;
+        paint-order: stroke;
+        pointer-events: none;
     }
     .dev-mountain-map-marker-summit {
         fill: var(--color-summit, #b4532a);
@@ -1206,7 +1216,14 @@
     const BOUNDARY_MAX_PX = 2;
     const BOUNDARY_FULL_ZOOM = 4;
     const PEAK_SIDE = 1.2;
+    const ACTIVE_PEAK_SIDE = 1.9;
     const MARKER_SIDE = PEAK_SIDE * 1.5;
+    /** Peaks show their name under the pointer from this zoom on. */
+    const PEAK_LABEL_MIN_ZOOM = 2;
+    /** How close, in screen pixels, the pointer must be to pick a peak. */
+    const PEAK_HIT_PX = 12;
+    /** A press that moves further than this is a drag, not a click. */
+    const CLICK_SLOP_PX = 4;
     const REOPEN_MANAGER_KEY = "riverbed:mountain-manager:reopen";
     const RESTORE_MANAGER_KEY = "riverbed:mountain-manager:restore";
 
@@ -1316,6 +1333,7 @@
         const mapMarker = byId<SVGGElement>("dev-mountain-map-marker")!;
         const markerSummit = mapMarker.querySelector<SVGPathElement>(".dev-mountain-map-marker-summit")!;
         const mapPeaks = byId<SVGGElement>("dev-mountain-map-peaks")!;
+        const mapPeakLabel = byId<SVGTextElement>("dev-mountain-map-peak-label")!;
         const mapLabel = byId<HTMLElement>("dev-mountain-map-label")!;
         const boundsOutput = byId<HTMLElement>("dev-mountain-bounds-output")!;
         const saveButton = byId<HTMLButtonElement>("dev-mountain-save")!;
@@ -1329,6 +1347,12 @@
         let managerData: ManagerData | null = null;
         let currentMountain: MountainWithMap | null = null;
         let currentViewBox: SvgViewBox = [0, 0, 100, 100];
+        let mapUnitsPerPixel = 1;
+        let mapMarkerRadius = 0;
+        /** The peak whose name shows under the pointer: another peak's path, or the current mountain's marker. */
+        let activeMapPeak: { element: SVGPathElement | null; x: number; y: number; name: string; map: string } | null = null;
+        let mapPressStart: { x: number; y: number } | null = null;
+        let mapPressMoved = false;
         let initialConstraintViewBox: SvgViewBox = [0, 0, 100, 100];
         let sourceViewBox: SvgViewBox = [0, 0, 100, 100];
         /** The current mountain's region; "" when it has none. */
@@ -1700,6 +1724,8 @@
         };
 
         const updateMapMarker = () => {
+            // The current mountain's name follows its marker, so drop it when the marker moves.
+            if (activeMapPeak && !activeMapPeak.element) setActiveMapPeak(null);
             const latitude = numberOrUndefined(latitudeInput);
             const longitude = numberOrUndefined(longitudeInput);
             if (latitude === undefined || longitude === undefined) {
@@ -1724,17 +1750,17 @@
                 Math.max(BOUNDARY_MIN_PX, BOUNDARY_MAX_PX * Math.sqrt(zoom / BOUNDARY_FULL_ZOOM)),
             );
             map.style.setProperty("--mountain-map-feature-stroke-width", String(boundaryPx));
-            const radius = Math.min(currentViewBox[2], currentViewBox[3]) * 0.015;
-            markerSummit.setAttribute("d", summitTrianglePath({ x: 0, y: 0 }, radius * MARKER_SIDE));
-            for (const peak of mapPeaks.querySelectorAll<SVGPathElement>("path")) {
-                peak.setAttribute(
-                    "d",
-                    summitTrianglePath(
-                        { x: Number(peak.dataset.x), y: Number(peak.dataset.y) },
-                        radius * PEAK_SIDE,
-                    ),
+            if (map.clientWidth > 0 && map.clientHeight > 0) {
+                mapUnitsPerPixel = Math.max(
+                    currentViewBox[2] / map.clientWidth,
+                    currentViewBox[3] / map.clientHeight,
                 );
             }
+            mapMarkerRadius = Math.min(currentViewBox[2], currentViewBox[3]) * 0.015;
+            markerSummit.setAttribute("d", summitTrianglePath({ x: 0, y: 0 }, mapMarkerRadius * MARKER_SIDE));
+            for (const peak of mapPeaks.querySelectorAll<SVGPathElement>("path")) sizeMapPeak(peak);
+            if (!mapPeaksLabelled()) setActiveMapPeak(null);
+            placeMapPeakLabel();
             const bounds = viewBoxToBounds(currentViewBox);
             boundsOutput.textContent = [
                 `N ${bounds.north.toFixed(6)}`,
@@ -1744,15 +1770,96 @@
             ].join("  ·  ");
         };
 
+        const sizeMapPeak = (peak: SVGPathElement) => {
+            const side = mapMarkerRadius * (peak === activeMapPeak?.element ? ACTIVE_PEAK_SIDE : PEAK_SIDE);
+            peak.setAttribute(
+                "d",
+                summitTrianglePath({ x: Number(peak.dataset.x), y: Number(peak.dataset.y) }, side),
+            );
+        };
+
+        const mapPeaksLabelled = () =>
+            initialConstraintViewBox[2] / currentViewBox[2] >= PEAK_LABEL_MIN_ZOOM;
+
+        /** As on the tag page: from PEAK_LABEL_MIN_ZOOM, the peak nearest the pointer, the current mountain included. */
+        const mapPeakAt = (clientX: number, clientY: number) => {
+            if (!mapPeaksLabelled()) return null;
+            const matrix = map.getScreenCTM();
+            if (!matrix) return null;
+            const point = new DOMPoint(clientX, clientY).matrixTransform(matrix.inverse());
+            const candidates: NonNullable<typeof activeMapPeak>[] = [];
+            const latitude = numberOrUndefined(latitudeInput);
+            const longitude = numberOrUndefined(longitudeInput);
+            if (currentMountain && latitude !== undefined && longitude !== undefined && mapMarker.style.display !== "none") {
+                candidates.push({
+                    element: null,
+                    name: currentMountain.name,
+                    map: currentMountain.map,
+                    ...projectCoordinates(latitude, longitude),
+                });
+            }
+            for (const element of mapPeaks.querySelectorAll<SVGPathElement>("path")) {
+                candidates.push({
+                    element,
+                    name: element.dataset.name ?? "",
+                    map: element.dataset.map ?? "",
+                    x: Number(element.dataset.x),
+                    y: Number(element.dataset.y),
+                });
+            }
+            let nearest: (typeof candidates)[number] | null = null;
+            let nearestDistance = PEAK_HIT_PX * mapUnitsPerPixel;
+            for (const candidate of candidates) {
+                const distance = Math.hypot(candidate.x - point.x, candidate.y - point.y);
+                if (distance <= nearestDistance) {
+                    nearest = candidate;
+                    nearestDistance = distance;
+                }
+            }
+            return nearest;
+        };
+
+        const placeMapPeakLabel = () => {
+            if (!activeMapPeak) return;
+            mapPeakLabel.setAttribute("x", String(activeMapPeak.x + 8 * mapUnitsPerPixel));
+            mapPeakLabel.setAttribute("y", String(activeMapPeak.y - 6 * mapUnitsPerPixel));
+            mapPeakLabel.style.fontSize = `${12 * mapUnitsPerPixel}px`;
+            mapPeakLabel.style.strokeWidth = `${3 * mapUnitsPerPixel}px`;
+        };
+
+        const setActiveMapPeak = (peak: typeof activeMapPeak) => {
+            if (
+                peak?.element === activeMapPeak?.element &&
+                peak?.name === activeMapPeak?.name &&
+                peak?.x === activeMapPeak?.x &&
+                peak?.y === activeMapPeak?.y
+            ) return;
+            const previous = activeMapPeak?.element;
+            activeMapPeak = peak;
+            if (previous?.isConnected) {
+                previous.removeAttribute("data-active");
+                sizeMapPeak(previous);
+            }
+            if (peak?.element) {
+                peak.element.dataset.active = "true";
+                sizeMapPeak(peak.element);
+            }
+            // Only other peaks are links to a mountain; the current one is already open.
+            map.dataset.peakHover = String(Boolean(peak?.element));
+            mapPeakLabel.textContent = peak?.name ?? "";
+            placeMapPeakLabel();
+        };
+
         /** Every other mapped mountain drawn on the same source, as on the tag page. */
         const renderMapPeaks = (sourceId: string) => {
+            setActiveMapPeak(null);
             const peaks = (managerData?.mountains ?? []).filter((mountain) =>
                 mountain.location &&
                 !(currentMountain && isSameMountain(mountain, currentMountain)) &&
                 managerData!.regions[mountain.location.region]?.source === sourceId);
             mapPeaks.innerHTML = peaks.map((mountain) => {
                 const point = projectCoordinates(mountain.location!.latitude, mountain.location!.longitude);
-                return `<path class="dev-mountain-map-peak" data-x="${point.x}" data-y="${point.y}"><title>${escapeHtml(mountain.name)}</title></path>`;
+                return `<path class="dev-mountain-map-peak" data-name="${escapeHtml(mountain.name)}" data-map="${escapeHtml(mountain.map)}" data-x="${point.x}" data-y="${point.y}"></path>`;
             }).join("");
         };
 
@@ -2929,9 +3036,9 @@
             updateSaveButtonState();
         });
 
-        mountainSelect.addEventListener("change", async () => {
-            const mountainName = mountainSelect.value;
-            const selected = { map: mapSelect.value, name: mountainName };
+        /** Open a mountain in the manager, as choosing it from the Mountain dropdown does. */
+        const selectMountain = async (selected: MountainRef) => {
+            const mountainName = selected.name;
             loadMountain(selected);
             queueMountainNavigation(selected);
             const copyMountainName = navigator.clipboard?.writeText
@@ -2950,6 +3057,10 @@
                     : `Selected “${mountainName}”. ${navigationHint}`,
                 false,
             );
+        };
+
+        mountainSelect.addEventListener("change", () => {
+            void selectMountain({ map: mapSelect.value, name: mountainSelect.value });
         });
 
         mapSelect.addEventListener("change", () => {
@@ -3339,6 +3450,12 @@
         map.addEventListener("pointerdown", (event) => {
             if (event.button !== 0) return;
             mapPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+            if (mapPointers.size === 1) {
+                mapPressStart = { x: event.clientX, y: event.clientY };
+                mapPressMoved = false;
+            } else {
+                mapPressMoved = true;
+            }
             map.setPointerCapture(event.pointerId);
             map.dataset.dragging = "true";
             if (mapPointers.size === 2) {
@@ -3352,7 +3469,16 @@
         });
         map.addEventListener("pointermove", (event) => {
             const previousPosition = mapPointers.get(event.pointerId);
-            if (!previousPosition) return;
+            if (!previousPosition) {
+                if (event.pointerType === "mouse") setActiveMapPeak(mapPeakAt(event.clientX, event.clientY));
+                return;
+            }
+            if (
+                mapPressStart &&
+                Math.hypot(event.clientX - mapPressStart.x, event.clientY - mapPressStart.y) > CLICK_SLOP_PX
+            ) {
+                mapPressMoved = true;
+            }
             mapPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
             const matrix = map.getScreenCTM();
             if (!matrix || matrix.a === 0 || matrix.d === 0) return;
@@ -3405,8 +3531,25 @@
             map.dataset.dragging = String(mapPointers.size > 0);
             if (map.hasPointerCapture(event.pointerId)) map.releasePointerCapture(event.pointerId);
         };
-        map.addEventListener("pointerup", finishDragging);
+        map.addEventListener("pointerup", (event) => {
+            const wasPress = mapPointers.has(event.pointerId) && mapPointers.size === 1 && !mapPressMoved;
+            finishDragging(event);
+            mapPressStart = null;
+            if (!wasPress) return;
+            const peak = mapPeakAt(event.clientX, event.clientY);
+            // A touch has no hover: the first tap shows the name, a second tap on it opens the mountain.
+            const opens = event.pointerType === "mouse" || (peak?.element && peak.element === activeMapPeak?.element);
+            if (!opens) {
+                setActiveMapPeak(peak);
+                return;
+            }
+            if (!peak?.element || !peak.map) return;
+            void selectMountain({ map: peak.map, name: peak.name });
+        });
         map.addEventListener("pointercancel", finishDragging);
+        map.addEventListener("pointerleave", (event) => {
+            if (event.pointerType === "mouse" && mapPointers.size === 0) setActiveMapPeak(null);
+        });
 
         const saveMountain = async () => {
             if (!currentMountain || !managerData) return;
