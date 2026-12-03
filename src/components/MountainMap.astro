@@ -122,7 +122,10 @@ const peaks = allMountains.flatMap((mountain) => {
                 }
             </g>
 
-            <text class="mountain-map__peak-label" data-map-peak-label aria-hidden="true" />
+            <g class="mountain-map__peak-tag" data-map-peak-tag data-mode="hover" aria-hidden="true">
+                <rect class="mountain-map__peak-tag-bg" data-map-peak-tag-bg />
+                <text class="mountain-map__peak-label" data-map-peak-label />
+            </g>
 
             <g
                 class="mountain-map__marker"
@@ -245,12 +248,32 @@ const peaks = allMountains.flatMap((mountain) => {
         cursor: pointer;
     }
 
+    .mountain-map__peak-tag {
+        pointer-events: none;
+    }
+
     .mountain-map__peak-label {
         fill: var(--color-fg-strong);
         paint-order: stroke;
         stroke: var(--color-surface);
         stroke-linejoin: round;
-        pointer-events: none;
+    }
+
+    /* A touch shows the name as a tag to tap, since there is no hover. */
+    .mountain-map__peak-tag-bg {
+        display: none;
+        fill: rgba(255, 255, 255, 0.92);
+        stroke: rgba(0, 0, 0, 0.15);
+        vector-effect: non-scaling-stroke;
+    }
+
+    .mountain-map__peak-tag[data-mode="tag"] .mountain-map__peak-tag-bg {
+        display: inline;
+    }
+
+    .mountain-map__peak-tag[data-mode="tag"] .mountain-map__peak-label {
+        fill: var(--color-ink);
+        stroke: none;
     }
 
     .mountain-map__marker-halo {
@@ -325,6 +348,8 @@ const peaks = allMountains.flatMap((mountain) => {
             const markerCore = root.querySelector<SVGCircleElement>("[data-map-marker-core]");
             const initialViewBox = parseViewBox(canvas?.dataset.initialViewBox);
             const sourceViewBox = parseViewBox(root.dataset.sourceViewBox);
+            const peakTag = root.querySelector<SVGGElement>("[data-map-peak-tag]");
+            const peakTagBg = root.querySelector<SVGRectElement>("[data-map-peak-tag-bg]");
             const peakLabel = root.querySelector<SVGTextElement>("[data-map-peak-label]");
             const peaks = [...root.querySelectorAll<SVGCircleElement>("[data-map-peak]")].map(
                 (element) => ({
@@ -345,6 +370,8 @@ const peaks = allMountains.flatMap((mountain) => {
             let unitsPerPixel = 1;
             let markerRadius = 0;
             let activePeak: (typeof peaks)[number] | null = null;
+            /** "hover" follows a mouse; "tag" is a tapped name that opens the page when tapped. */
+            let peakLabelMode: "hover" | "tag" = "hover";
             let pressStart: { x: number; y: number } | null = null;
             let pressMoved = false;
 
@@ -374,10 +401,15 @@ const peaks = allMountains.flatMap((mountain) => {
                 peak.element.setAttribute("r", String(markerRadius * scale));
             };
 
-            const setActivePeak = (peak: (typeof peaks)[number] | null) => {
-                if (peak === activePeak) return;
+            const setActivePeak = (
+                peak: (typeof peaks)[number] | null,
+                mode: "hover" | "tag" = "hover",
+            ) => {
+                if (peak === activePeak && mode === peakLabelMode) return;
                 const previous = activePeak;
                 activePeak = peak;
+                peakLabelMode = mode;
+                if (peakTag) peakTag.dataset.mode = mode;
                 if (previous) {
                     previous.element.removeAttribute("data-active");
                     sizePeak(previous);
@@ -400,6 +432,32 @@ const peaks = allMountains.flatMap((mountain) => {
                 peakLabel.setAttribute("y", String(activePeak.y - 6 * unitsPerPixel));
                 peakLabel.style.fontSize = `${12 * unitsPerPixel}px`;
                 peakLabel.style.strokeWidth = `${3 * unitsPerPixel}px`;
+                if (peakLabelMode !== "tag" || !peakTagBg) return;
+                const text = peakLabel.getBBox();
+                const padX = 6 * unitsPerPixel;
+                const padY = 4 * unitsPerPixel;
+                const height = text.height + padY * 2;
+                peakTagBg.setAttribute("x", String(text.x - padX));
+                peakTagBg.setAttribute("y", String(text.y - padY));
+                peakTagBg.setAttribute("width", String(text.width + padX * 2));
+                peakTagBg.setAttribute("height", String(height));
+                peakTagBg.setAttribute("rx", String(height / 2));
+            };
+
+            /** Whether a tap lands on the shown name tag, with some slack for fingers. */
+            const isOnPeakTag = (clientX: number, clientY: number) => {
+                if (peakLabelMode !== "tag" || !activePeak || !peakTagBg) return false;
+                const matrix = canvas.getScreenCTM();
+                if (!matrix) return false;
+                const point = new DOMPoint(clientX, clientY).matrixTransform(matrix.inverse());
+                const box = peakTagBg.getBBox();
+                const slack = 6 * unitsPerPixel;
+                return (
+                    point.x >= box.x - slack &&
+                    point.x <= box.x + box.width + slack &&
+                    point.y >= box.y - slack &&
+                    point.y <= box.y + box.height + slack
+                );
             };
             const pointers = new Map<number, { x: number; y: number }>();
             let lastPinchDistance: number | null = null;
@@ -569,8 +627,17 @@ const peaks = allMountains.flatMap((mountain) => {
                 finishDragging(event);
                 pressStart = null;
                 if (!wasPress) return;
+                if (event.pointerType === "mouse") {
+                    const peak = peakAt(event.clientX, event.clientY);
+                    if (peak) navigate(peak.href);
+                    return;
+                }
+                if (activePeak && isOnPeakTag(event.clientX, event.clientY)) {
+                    navigate(activePeak.href);
+                    return;
+                }
                 const peak = peakAt(event.clientX, event.clientY);
-                if (peak) navigate(peak.href);
+                setActivePeak(peak, peak ? "tag" : "hover");
             });
             canvas.addEventListener("pointerleave", (event) => {
                 if (event.pointerType === "mouse" && pointers.size === 0) setActivePeak(null);
