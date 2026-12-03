@@ -27,7 +27,7 @@ function validManifest(overrides = {}) {
             {
                 filename: "cover.jpg",
                 caption: "First light",
-                tags: [{ name: "ridge", region: "taiwan", x: 10, y: 90 }],
+                tags: [{ name: "ridge", map: "taiwan", x: 10, y: 90 }],
             },
             { filename: "second.webp" },
         ],
@@ -213,15 +213,15 @@ test("rejects non-string optional info, gap, and photo captions", () => {
     }
 });
 
-test("rejects empty tag names, unknown regions and out-of-range tag coordinates", () => {
+test("rejects empty tag names, unknown maps and out-of-range tag coordinates", () => {
     for (const tag of [
-        { name: "", region: "taiwan", x: 50, y: 50 },
-        { name: "   ", region: "taiwan", x: 50, y: 50 },
+        { name: "", map: "taiwan", x: 50, y: 50 },
+        { name: "   ", map: "taiwan", x: 50, y: 50 },
         { name: "ridge", x: 50, y: 50 },
-        { name: "ridge", region: "mars", x: 50, y: 50 },
-        { name: "ridge", region: "taiwan", x: -1, y: 50 },
-        { name: "ridge", region: "taiwan", x: 50, y: 101 },
-        { name: "ridge", region: "taiwan", x: Number.NaN, y: 50 },
+        { name: "ridge", map: "mars", x: 50, y: 50 },
+        { name: "ridge", map: "taiwan", x: -1, y: 50 },
+        { name: "ridge", map: "taiwan", x: 50, y: 101 },
+        { name: "ridge", map: "taiwan", x: Number.NaN, y: 50 },
     ]) {
         const manifest = validManifest({
             photos: [{ filename: "cover.jpg", tags: [tag] }],

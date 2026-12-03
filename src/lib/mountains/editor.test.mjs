@@ -5,7 +5,7 @@ import test from "node:test";
 import { sanitizeMountainEntry } from "./editor.ts";
 import { parseMountain } from "./schema.ts";
 
-const contexts = new Set(["tw-dabajian"]);
+const regions = new Set(["tw-dabajian"]);
 
 test("mountain editor stores panorama as a boolean and omits lookup metadata", () => {
     assert.deepEqual(
@@ -18,7 +18,7 @@ test("mountain editor stores panorama as a boolean and omits lookup metadata", (
                 location: {
                     latitude: "24.458196",
                     longitude: "121.258157",
-                    mapContext: "tw-dabajian",
+                    region: "tw-dabajian",
                     initialBounds: {
                         west: 120.9,
                         south: 24.15,
@@ -32,7 +32,7 @@ test("mountain editor stores panorama as a boolean and omits lookup metadata", (
                     retrievedAt: "2026-07-14T00:00:00.000Z",
                 },
             },
-            contexts,
+            regions,
         ),
         {
             name: "大霸尖山",
@@ -42,7 +42,7 @@ test("mountain editor stores panorama as a boolean and omits lookup metadata", (
             location: {
                 latitude: 24.458196,
                 longitude: 121.258157,
-                mapContext: "tw-dabajian",
+                region: "tw-dabajian",
                 initialBounds: {
                     west: 120.9,
                     south: 24.15,
@@ -64,7 +64,7 @@ test("mountain editor preserves an explicitly disabled panorama", () => {
                 description: "",
                 panorama: false,
             },
-            contexts,
+            regions,
         ),
         {
             name: "山",
@@ -84,16 +84,16 @@ test("mountain editor rounds elevations and coordinates to storage precision", (
             location: {
                 latitude: 24.1234567,
                 longitude: 121.7654326,
-                mapContext: "tw-dabajian",
+                region: "tw-dabajian",
             },
         },
-        contexts,
+        regions,
     );
     assert.equal(mountain.elevation, 1235);
     assert.deepEqual(mountain.location, {
         latitude: 24.123457,
         longitude: 121.765433,
-        mapContext: "tw-dabajian",
+        region: "tw-dabajian",
     });
 });
 
@@ -106,7 +106,7 @@ test("mountain editor allows panorama to default on before location is added", (
                 description: "",
                 panorama: true,
             },
-            contexts,
+            regions,
         ),
         {
             name: "山",
@@ -117,16 +117,16 @@ test("mountain editor allows panorama to default on before location is added", (
     );
 });
 
-test("mountain editor rejects unknown contexts and incomplete coordinates", () => {
+test("mountain editor rejects unknown regions and incomplete coordinates", () => {
     assert.throws(() =>
         sanitizeMountainEntry(
             {
                 name: "山",
                 elevation: null,
                 description: "",
-                location: { latitude: 24, longitude: 121, mapContext: "missing" },
+                location: { latitude: 24, longitude: 121, region: "missing" },
             },
-            contexts,
+            regions,
         ),
     );
     assert.throws(() =>
@@ -135,9 +135,9 @@ test("mountain editor rejects unknown contexts and incomplete coordinates", () =
                 name: "山",
                 elevation: null,
                 description: "",
-                location: { latitude: 24, mapContext: "tw-dabajian" },
+                location: { latitude: 24, region: "tw-dabajian" },
             },
-            contexts,
+            regions,
         ),
     );
 });
@@ -151,7 +151,7 @@ test("mountain editor accepts cover photos from any album folder", () => {
                 description: "",
                 coverKey: "y/2026-keelungyu/KCS00128.jpg",
             },
-            contexts,
+            regions,
         ),
         {
             name: "山",
@@ -171,15 +171,15 @@ test("mountain editor output satisfies the canonical stored schema", () => {
             location: {
                 latitude: "24.1234567",
                 longitude: "121.7654326",
-                mapContext: "tw-dabajian",
+                region: "tw-dabajian",
             },
             panorama: false,
             dataSource: { wikidataId: "Q1" },
         },
-        contexts,
+        regions,
     );
 
-    assert.deepEqual(parseMountain(result, contexts), result);
+    assert.deepEqual(parseMountain(result, regions), result);
 });
 
 test("mountain editor delegates the stored contract to the mountain schema", () => {

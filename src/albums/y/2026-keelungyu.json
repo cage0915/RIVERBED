@@ -209,7 +209,7 @@
       "tags": [
         {
           "name": "小基隆嶼",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 54.01,
           "y": 23.53
         }
@@ -224,7 +224,7 @@
       "tags": [
         {
           "name": "小基隆嶼",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 51.03,
           "y": 25.11
         }
@@ -239,31 +239,31 @@
       "tags": [
         {
           "name": "基隆山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 31.66,
           "y": 35.01
         },
         {
           "name": "基隆山東峰",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 13.04,
           "y": 41.53
         },
         {
           "name": "燦光寮山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 42.19,
           "y": 34.44
         },
         {
           "name": "牡丹山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 68.63,
           "y": 34.87
         },
         {
           "name": "半屏山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 21.53,
           "y": 33.57
         }
@@ -334,7 +334,7 @@
       "tags": [
         {
           "name": "基隆嶼",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 46.63,
           "y": 24.1
         }
@@ -349,7 +349,7 @@
       "tags": [
         {
           "name": "基隆嶼",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 46.82,
           "y": 25.65
         }
@@ -364,13 +364,13 @@
       "tags": [
         {
           "name": "基隆嶼",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 65.26,
           "y": 21.96
         },
         {
           "name": "小基隆嶼",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 9.75,
           "y": 52.22
         }
@@ -385,7 +385,7 @@
       "tags": [
         {
           "name": "基隆嶼",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 52.61,
           "y": 21.68
         }
@@ -408,13 +408,13 @@
       "tags": [
         {
           "name": "基隆山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 52.52,
           "y": 36.27
         },
         {
           "name": "基隆山東峰",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 36.55,
           "y": 43.42
         }

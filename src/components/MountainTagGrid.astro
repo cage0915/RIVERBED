@@ -74,8 +74,8 @@ const sortedGroups = groups.map((group) => ({
     <div class="mountain-tag-groups">
     {
         sortedGroups.filter((group) => group.mountains.length > 0).map((group) => (
-            <section class="mountain-tag-group" aria-labelledby={`mountain-region-${group.id}`}>
-                <h2 id={`mountain-region-${group.id}`} class="mountain-tag-group__title">
+            <section class="mountain-tag-group" aria-labelledby={`mountain-map-${group.id}`}>
+                <h2 id={`mountain-map-${group.id}`} class="mountain-tag-group__title">
                     {group.label}
                 </h2>
                 <div class="mountain-tag-grid">
@@ -103,7 +103,7 @@ const sortedGroups = groups.map((group) => ({
                                 data-mountain-longitude={mountain.longitude}
                             >
                                 <a
-                                    href={mountainTagHref({ region: group.id, name: mountain.name })}
+                                    href={mountainTagHref({ map: group.id, name: mountain.name })}
                                     class:list={[
                                         "mountain-tag-card__link",
                                         coverUrl && "photo-frame",

@@ -36,10 +36,10 @@ export async function getStaticPaths() {
     );
 }
 
-const { region, tag } = Astro.params as { region: string; tag: string };
+const { map, tag } = Astro.params as { map: string; tag: string };
 
 const decodedTag = decodeURIComponent(tag);
-const mountainRef = { region, name: decodedTag };
+const mountainRef = { map, name: decodedTag };
 const mountain = mountainsData.find((entry) => isSameMountain(entry, mountainRef));
 const matchingPhotos = await getTaggedPhotos(mountainRef);
 const representativePhotoKey = mountain?.coverKey;
@@ -167,7 +167,7 @@ function chunkArray<T>(array: T[], size: number): T[][] {
     <main
         class="tag-page container mx-auto px-4 py-4 max-w-5xl"
         data-tag-name={decodedTag}
-        data-tag-region={region}
+        data-tag-map={map}
     >
         {
             mountain ? (
@@ -471,8 +471,8 @@ function chunkArray<T>(array: T[], size: number): T[][] {
                 const entry = button.closest<HTMLElement>("[data-cover-key]");
                 const coverKey = entry?.dataset.coverKey;
                 const mountainName = page.dataset.tagName;
-                const region = page.dataset.tagRegion;
-                if (!coverKey || !mountainName || !region) return;
+                const map = page.dataset.tagMap;
+                if (!coverKey || !mountainName || !map) return;
 
                 choiceButtons.forEach((candidate) => (candidate.disabled = true));
                 if (status) status.textContent = "Saving cover…";
@@ -482,7 +482,7 @@ function chunkArray<T>(array: T[], size: number): T[][] {
                     const response = await fetch("/api/mountain-cover", {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ region, mountainName, coverKey }),
+                        body: JSON.stringify({ map, mountainName, coverKey }),
                         signal,
                     });
                     const result = await response.json();

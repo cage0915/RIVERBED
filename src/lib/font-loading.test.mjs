@@ -19,7 +19,7 @@ test("global and route font weights stay scoped to actual use", () => {
     const folder = readProjectFile("src/pages/[folder]/index.astro");
     const album = readProjectFile("src/pages/[folder]/[album].astro");
     const tagIndex = readProjectFile("src/pages/yama/tags/index.astro");
-    const tagDetail = readProjectFile("src/pages/yama/tags/[region]/[tag].astro");
+    const tagDetail = readProjectFile("src/pages/yama/tags/[map]/[tag].astro");
 
     assert.deepEqual(fontImports(layout), [
         "@fontsource/noto-sans-jp/400.css",

@@ -25,35 +25,35 @@ test('album path params reject malformed slugs', () => {
     assert.throws(() => albumPathParams(['missing-album']), /Invalid album slug/);
 });
 
-test('tag path params merge mountain and photo tags once per region', () => {
+test('tag path params merge mountain and photo tags once per map', () => {
     assert.deepEqual(
         tagPathParams(
             [
-                { region: 'taiwan', name: '玉山' },
-                { region: 'japan', name: '富士山' },
-                { region: 'taiwan', name: '大雪山' },
+                { map: 'taiwan', name: '玉山' },
+                { map: 'japan', name: '富士山' },
+                { map: 'taiwan', name: '大雪山' },
             ],
             [
-                { region: 'taiwan', name: '玉山' },
-                { region: 'japan', name: '大雪山' },
+                { map: 'taiwan', name: '玉山' },
+                { map: 'japan', name: '大雪山' },
             ],
         ),
         [
-            { params: { region: 'japan', tag: '大雪山' } },
-            { params: { region: 'japan', tag: '富士山' } },
-            { params: { region: 'taiwan', tag: '大雪山' } },
-            { params: { region: 'taiwan', tag: '玉山' } },
+            { params: { map: 'japan', tag: '大雪山' } },
+            { params: { map: 'japan', tag: '富士山' } },
+            { params: { map: 'taiwan', tag: '大雪山' } },
+            { params: { map: 'taiwan', tag: '玉山' } },
         ],
     );
 });
 
-test('legacy tag URLs redirect only names that belong to one region', () => {
+test('legacy tag URLs redirect only names that belong to one map', () => {
     assert.deepEqual(
         legacyTagRedirectPaths([
-            { region: 'taiwan', name: '玉山' },
-            { region: 'taiwan', name: '玉山' },
-            { region: 'taiwan', name: '大雪山' },
-            { region: 'japan', name: '大雪山' },
+            { map: 'taiwan', name: '玉山' },
+            { map: 'taiwan', name: '玉山' },
+            { map: 'taiwan', name: '大雪山' },
+            { map: 'japan', name: '大雪山' },
         ]),
         [{ params: { tag: '玉山' }, props: { href: '/yama/tags/taiwan/%E7%8E%89%E5%B1%B1' } }],
     );

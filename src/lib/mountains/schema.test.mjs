@@ -7,7 +7,7 @@ import {
     parseMountainCoverKey,
 } from "./schema.ts";
 
-const contexts = new Set(["tw-mainland"]);
+const regions = new Set(["tw-mainland"]);
 
 const valid = (overrides = {}) => ({
     name: "大霸尖山",
@@ -18,7 +18,7 @@ const valid = (overrides = {}) => ({
     location: {
         latitude: 24.458196,
         longitude: 121.258157,
-        mapContext: "tw-mainland",
+        region: "tw-mainland",
         initialBounds: {
             west: 120.9,
             south: 24.15,
@@ -31,11 +31,11 @@ const valid = (overrides = {}) => ({
 });
 
 test("parses canonical stored Mountains", () => {
-    assert.deepEqual(parseMountain(valid(), contexts), valid());
+    assert.deepEqual(parseMountain(valid(), regions), valid());
     assert.deepEqual(
         parseMountain(
             { name: "山", elevation: null, description: "" },
-            contexts,
+            regions,
         ),
         { name: "山", elevation: null, description: "" },
     );
@@ -43,7 +43,7 @@ test("parses canonical stored Mountains", () => {
 
 test("rejects unknown root and nested fields", () => {
     assert.throws(
-        () => parseMountain(valid({ dataSource: {} }), contexts),
+        () => parseMountain(valid({ dataSource: {} }), regions),
         /unknown field.*dataSource/i,
     );
     assert.throws(
@@ -53,11 +53,11 @@ test("rejects unknown root and nested fields", () => {
                     location: {
                         latitude: 24,
                         longitude: 121,
-                        mapContext: "tw-mainland",
+                        region: "tw-mainland",
                         typo: true,
                     },
                 }),
-                contexts,
+                regions,
             ),
         /location.*unknown field.*typo/i,
     );
@@ -68,7 +68,7 @@ test("rejects unknown root and nested fields", () => {
                     location: {
                         latitude: 24,
                         longitude: 121,
-                        mapContext: "tw-mainland",
+                        region: "tw-mainland",
                         initialBounds: {
                             west: 120,
                             south: 23,
@@ -78,7 +78,7 @@ test("rejects unknown root and nested fields", () => {
                         },
                     },
                 }),
-                contexts,
+                regions,
             ),
         /initialBounds.*unknown field.*typo/i,
     );
@@ -86,39 +86,39 @@ test("rejects unknown root and nested fields", () => {
 
 test("stored parsing never coerces form values", () => {
     assert.throws(
-        () => parseMountain(valid({ elevation: "3492" }), contexts),
+        () => parseMountain(valid({ elevation: "3492" }), regions),
         /elevation/i,
     );
     assert.throws(
-        () => parseMountain(valid({ name: " 山 " }), contexts),
+        () => parseMountain(valid({ name: " 山 " }), regions),
         /name/i,
     );
     assert.throws(
-        () => parseMountain(valid({ panorama: "true" }), contexts),
+        () => parseMountain(valid({ panorama: "true" }), regions),
         /panorama/i,
     );
 });
 
 test("validates constrained fields", () => {
     assert.throws(
-        () => parseMountain(valid({ alternateName: "" }), contexts),
+        () => parseMountain(valid({ alternateName: "" }), regions),
         /alternateName/i,
     );
     assert.throws(
         () =>
-            parseMountain(valid({ description: "x".repeat(5001) }), contexts),
+            parseMountain(valid({ description: "x".repeat(5001) }), regions),
         /description/i,
     );
     assert.throws(
-        () => parseMountain(valid({ elevation: 123.5 }), contexts),
+        () => parseMountain(valid({ elevation: 123.5 }), regions),
         /elevation/i,
     );
     assert.throws(
-        () => parseMountain(valid({ elevation: 9001 }), contexts),
+        () => parseMountain(valid({ elevation: 9001 }), regions),
         /elevation/i,
     );
     assert.throws(
-        () => parseMountain(valid({ coverKey: "broken" }), contexts),
+        () => parseMountain(valid({ coverKey: "broken" }), regions),
         /coverKey/i,
     );
     assert.throws(
@@ -128,10 +128,10 @@ test("validates constrained fields", () => {
                     location: {
                         latitude: 91,
                         longitude: 121,
-                        mapContext: "tw-mainland",
+                        region: "tw-mainland",
                     },
                 }),
-                contexts,
+                regions,
             ),
         /latitude/i,
     );
@@ -142,12 +142,12 @@ test("validates constrained fields", () => {
                     location: {
                         latitude: 24,
                         longitude: 121,
-                        mapContext: "missing",
+                        region: "missing",
                     },
                 }),
-                contexts,
+                regions,
             ),
-        /mapContext/i,
+        /region/i,
     );
 });
 
@@ -159,7 +159,7 @@ test("array errors identify the failing entry", () => {
                     { name: "山一", elevation: null, description: "" },
                     { name: "山二", elevation: "bad", description: "" },
                 ],
-                contexts,
+                regions,
             ),
         /Mountain entry 1.*elevation/i,
     );

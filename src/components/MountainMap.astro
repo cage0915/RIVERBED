@@ -1,13 +1,13 @@
 ---
 import {
-    MAP_CONTEXTS,
+    MAP_REGIONS,
     MAP_SOURCES,
     formatViewBox,
     isValidMapBounds,
     projectCoordinates,
     summitTrianglePath,
     type MapBounds,
-    type MapContextId,
+    type MapRegionId,
     type MapSource,
 } from "../lib/mountains/map";
 import { allMountains } from "../lib/mountains/catalog";
@@ -16,14 +16,14 @@ import { mountainTagHref } from "../lib/mountains/ref";
 interface Props {
     latitude: number;
     longitude: number;
-    contextId: MapContextId;
+    regionId: MapRegionId;
     mountainName: string;
     initialBounds?: MapBounds;
 }
 
-const { latitude, longitude, contextId, mountainName, initialBounds } = Astro.props;
-const context = MAP_CONTEXTS[contextId];
-const source: MapSource = MAP_SOURCES[context.source];
+const { latitude, longitude, regionId, mountainName, initialBounds } = Astro.props;
+const region = MAP_REGIONS[regionId];
+const source: MapSource = MAP_SOURCES[region.source];
 const relief = source.relief;
 const attribution = relief
     ? [...source.attribution, source.elevation]
@@ -31,12 +31,12 @@ const attribution = relief
 const marker = projectCoordinates(latitude, longitude);
 const effectiveBounds = isValidMapBounds(initialBounds)
     ? initialBounds
-    : context.bounds;
+    : region.bounds;
 const initialViewBox = formatViewBox(effectiveBounds);
 const initialViewBoxParts = initialViewBox.split(" ").map(Number);
 const initialMarkerRadius =
     Math.min(initialViewBoxParts[2], initialViewBoxParts[3]) * 0.015;
-const interactionHelpId = `${contextId}-map-help`;
+const interactionHelpId = `${regionId}-map-help`;
 // Every other mapped mountain drawn on the same source map, as faint dots
 // that link to their own tag pages once the map is zoomed in.
 const peaks = allMountains.flatMap((mountain) => {
@@ -44,7 +44,7 @@ const peaks = allMountains.flatMap((mountain) => {
     if (
         mountain.name === mountainName ||
         !peakLocation ||
-        MAP_CONTEXTS[peakLocation.mapContext]?.source !== context.source
+        MAP_REGIONS[peakLocation.region]?.source !== region.source
     ) {
         return [];
     }

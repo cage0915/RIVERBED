@@ -12,19 +12,19 @@ import { ICONS, showToast, escapeHtml, sortableInstances, loadSortable } from ".
 import { isLocalhost, getAlbumSlug, isFolderPage, isRootPage } from "./routes";
 import { openAlbumSyncDialog } from "./album-sync";
 import { openPhotoRenameDryRun } from "./photo-rename";
-import { openRegionManager } from "./region-manager";
+import { openMapManager } from "./map-manager";
 import { initFolderCoverEditors } from "./folder-cover";
 import { openFolderManager } from "./folder-manager";
 import { openR2Manager } from "./r2-manager";
 import "./photo-fallback";
 
-type MountainRegion = string;
-type MountainRegionDefinition = { id: string; label: string };
+type MountainMapId = string;
+type MountainMapDefinition = { id: string; label: string };
 type CachedMountain = {
     name: string;
     elevation: number | null;
     description: string;
-    region: MountainRegion;
+    map: MountainMapId;
 };
 type MediaBlockType = 'Row' | 'PhotoCarousel' | 'PhotoPanorama';
 const isCarouselLikeType = (type: unknown) => type === 'PhotoCarousel' || type === 'PhotoPanorama';
@@ -80,7 +80,7 @@ type PendingPageStructureChange = {
     imports: File[];
 };
 let mountainCache: CachedMountain[] = [];
-let mountainRegions: MountainRegionDefinition[] = [];
+let mountainMaps: MountainMapDefinition[] = [];
 let savedAlbumTagMap: TagMap = {};
 let currentAlbumTagMap: TagMap = {};
 const pendingCaptionChanges = new Map<string, PendingCaptionChange>();
@@ -122,7 +122,7 @@ async function fetchMountains() {
         if (res.ok) {
             const data = await res.json();
             mountainCache = data.mountains || [];
-            mountainRegions = data.regions || [];
+            mountainMaps = data.maps || [];
         }
     } catch {}
     return mountainCache;
@@ -142,15 +142,15 @@ const COPIED_TAG_KEY = 'devCopiedTag';
 const setCopiedTag = (tag: MountainRef | null) => {
     copiedTag = tag;
     document.documentElement.classList.toggle('dev-tag-copy-active', Boolean(tag));
-    if (tag) localStorage.setItem(COPIED_TAG_KEY, JSON.stringify({ region: tag.region, name: tag.name }));
+    if (tag) localStorage.setItem(COPIED_TAG_KEY, JSON.stringify({ map: tag.map, name: tag.name }));
     else localStorage.removeItem(COPIED_TAG_KEY);
 };
 
 const readStoredCopiedTag = (): MountainRef | null => {
     try {
         const stored = JSON.parse(localStorage.getItem(COPIED_TAG_KEY) || 'null');
-        return typeof stored?.region === 'string' && typeof stored?.name === 'string'
-            ? { region: stored.region, name: stored.name }
+        return typeof stored?.map === 'string' && typeof stored?.name === 'string'
+            ? { map: stored.map, name: stored.name }
             : null;
     } catch {
         return null;
@@ -254,11 +254,11 @@ const readAlbumTagStateFromDom = () => {
             const el = tagName as HTMLElement;
             return {
                 name: el.dataset.name || '',
-                region: el.dataset.region || '',
+                map: el.dataset.map || '',
                 x: parseFloat(el.dataset.x || '0'),
                 y: parseFloat(el.dataset.y || '0'),
             };
-        }).filter((tag) => tag.name && tag.region);
+        }).filter((tag) => tag.name && tag.map);
 
         if (tags.length > 0) {
             nextTagMap[getTagKeyFromPhotoId(photoId)] = tags;
@@ -311,7 +311,7 @@ const renderTagOverlay = (wrapper: HTMLElement) => {
             <div class="tag-content">
                 <div class="tag-line"></div>
                 <a href="${escapeHtml(mountainTagHref(tag))}" class="tag-link" data-mountain-tag-link>
-                    <span class="tag-name" data-name="${escapeHtml(tag.name)}" data-region="${escapeHtml(tag.region)}" data-x="${tag.x}" data-y="${tag.y}">${escapeHtml(tag.name)}</span>
+                    <span class="tag-name" data-name="${escapeHtml(tag.name)}" data-map="${escapeHtml(tag.map)}" data-x="${tag.x}" data-y="${tag.y}">${escapeHtml(tag.name)}</span>
                 </a>
             </div>
         </div>
@@ -590,16 +590,16 @@ function createTagDialog() {
                 Add Tag Point
             </h3>
             <p id="dev-tag-coords" style="font-size:0.75rem;color:#555;margin:0 0 0.5rem;font-family:monospace"></p>
-            <label id="dev-tag-region-field" style="display:block;margin-top:0.65rem;font-size:0.75rem;color:#555;font-family:sans-serif">
-                Region
-                <select id="dev-tag-region" style="display:block;width:100%;margin-top:0.3rem;padding:0.4rem 0.5rem;border:1px solid #ccc;border-radius:4px;background:#fff;font-size:0.85rem;box-sizing:border-box">
-                    <option value="">Choose a region</option>
+            <label id="dev-tag-map-field" style="display:block;margin-top:0.65rem;font-size:0.75rem;color:#555;font-family:sans-serif">
+                Map
+                <select id="dev-tag-map" style="display:block;width:100%;margin-top:0.3rem;padding:0.4rem 0.5rem;border:1px solid #ccc;border-radius:4px;background:#fff;font-size:0.85rem;box-sizing:border-box">
+                    <option value="">Choose a map</option>
                 </select>
             </label>
             <input
                 id="dev-tag-input"
                 list="dev-tag-datalist"
-                placeholder="Choose a region first"
+                placeholder="Choose a map first"
                 autocomplete="off"
                 style="width:100%;margin-top:0.65rem;padding:0.4rem 0.5rem;border:1px solid #ccc;border-radius:4px;font-size:0.9rem;box-sizing:border-box"
             />
@@ -651,7 +651,7 @@ function showTagDialog(options: {
         const titleEl = dialog.querySelector("#dev-tag-dialog-title") as HTMLElement;
         const input = dialog.querySelector("#dev-tag-input") as HTMLInputElement;
         const datalist = dialog.querySelector("#dev-tag-datalist") as HTMLDataListElement;
-        const regionSelect = dialog.querySelector("#dev-tag-region") as HTMLSelectElement;
+        const mapSelect = dialog.querySelector("#dev-tag-map") as HTMLSelectElement;
         const coordsEl = dialog.querySelector("#dev-tag-coords") as HTMLParagraphElement;
         const cancelBtn = dialog.querySelector("#dev-tag-cancel") as HTMLButtonElement;
         const deleteBtn = dialog.querySelector("#dev-tag-delete") as HTMLButtonElement;
@@ -661,38 +661,38 @@ function showTagDialog(options: {
         titleEl.textContent = options.title;
         coordsEl.textContent = `${options.photoId.split('/').pop()}  x:${options.x.toFixed(1)}%  y:${options.y.toFixed(1)}%`;
         input.value = options.initial?.name || "";
-        regionSelect.innerHTML = [
-            '<option value="">Choose a region</option>',
-            ...mountainRegions.map(
-                (region) =>
-                    `<option value="${escapeHtml(region.id)}">${escapeHtml(region.label)}</option>`,
+        mapSelect.innerHTML = [
+            '<option value="">Choose a map</option>',
+            ...mountainMaps.map(
+                (map) =>
+                    `<option value="${escapeHtml(map.id)}">${escapeHtml(map.label)}</option>`,
             ),
         ].join('');
 
-        const initialRegion = options.initial?.region;
-        const savedRegion = localStorage.getItem('devTagRegion');
-        regionSelect.value = initialRegion && mountainRegions.some(
-            (region) => region.id === initialRegion,
+        const initialMap = options.initial?.map;
+        const savedMap = localStorage.getItem('devTagMap');
+        mapSelect.value = initialMap && mountainMaps.some(
+            (map) => map.id === initialMap,
         )
-            ? initialRegion
-            : savedRegion && mountainRegions.some((region) => region.id === savedRegion)
-                ? savedRegion
+            ? initialMap
+            : savedMap && mountainMaps.some((map) => map.id === savedMap)
+                ? savedMap
                 : '';
 
-        const renderRegionMountains = () => {
-            const region = regionSelect.value;
-            const regionMountains = mountains.filter(
-                (mountain) => mountain.region === region,
+        const renderMapMountains = () => {
+            const map = mapSelect.value;
+            const mapMountains = mountains.filter(
+                (mountain) => mountain.map === map,
             );
-            datalist.innerHTML = regionMountains
+            datalist.innerHTML = mapMountains
                 .map((mountain) => `<option value="${escapeHtml(mountain.name)}"></option>`)
                 .join("");
-            input.disabled = !region;
-            input.placeholder = region
+            input.disabled = !map;
+            input.placeholder = map
                 ? 'Mountain name (choose or enter a new name)'
-                : 'Choose a region first';
+                : 'Choose a map first';
         };
-        renderRegionMountains();
+        renderMapMountains();
 
         if (options.showDelete) {
             deleteBtn.style.display = 'flex';
@@ -716,16 +716,16 @@ function showTagDialog(options: {
             deleteBtn.removeEventListener("click", deleteHandler);
             copyBtn.removeEventListener("click", copyHandler);
             pasteBtn.removeEventListener("click", pasteHandler);
-            regionSelect.removeEventListener("change", regionChangeHandler);
+            mapSelect.removeEventListener("change", mapChangeHandler);
             resolve(result);
         };
 
         const submitHandler = (e: Event) => {
             e.preventDefault();
             const name = input.value.trim();
-            const region = regionSelect.value as MountainRegion | '';
-            if (!region) {
-                regionSelect.focus();
+            const map = mapSelect.value as MountainMapId | '';
+            if (!map) {
+                mapSelect.focus();
                 return;
             }
             if (!name) {
@@ -733,7 +733,7 @@ function showTagDialog(options: {
                 return;
             }
             dialog.close();
-            cleanup({ action: 'save', mountain: { region, name } });
+            cleanup({ action: 'save', mountain: { map, name } });
         };
 
         const cancelHandler = () => {
@@ -748,9 +748,9 @@ function showTagDialog(options: {
 
         const copyHandler = () => {
             const tagName = input.value.trim();
-            const region = regionSelect.value;
-            if (tagName && region) {
-                setCopiedTag({ region, name: tagName });
+            const map = mapSelect.value;
+            if (tagName && map) {
+                setCopiedTag({ map, name: tagName });
                 showToast(`📄 Copied tag: ${tagName}`);
             }
             dialog.close();
@@ -760,10 +760,10 @@ function showTagDialog(options: {
         const pasteHandler = () => {
             const stored = readStoredCopiedTag();
             if (stored) {
-                if (mountainRegions.some((region) => region.id === stored.region)) {
-                    regionSelect.value = stored.region;
-                    localStorage.setItem('devTagRegion', stored.region);
-                    renderRegionMountains();
+                if (mountainMaps.some((map) => map.id === stored.map)) {
+                    mapSelect.value = stored.map;
+                    localStorage.setItem('devTagMap', stored.map);
+                    renderMapMountains();
                 }
                 input.value = stored.name;
                 showToast(`📋 Pasted "${stored.name}"`);
@@ -771,24 +771,24 @@ function showTagDialog(options: {
             }
         };
 
-        const regionChangeHandler = () => {
+        const mapChangeHandler = () => {
             const currentName = input.value.trim();
             const knownElsewhere = mountains.some((mountain) => mountain.name === currentName);
             const knownHere = mountains.some(
-                (mountain) => mountain.name === currentName && mountain.region === regionSelect.value,
+                (mountain) => mountain.name === currentName && mountain.map === mapSelect.value,
             );
             if (knownElsewhere && !knownHere) {
                 input.value = '';
             }
-            if (regionSelect.value) {
-                localStorage.setItem('devTagRegion', regionSelect.value);
+            if (mapSelect.value) {
+                localStorage.setItem('devTagMap', mapSelect.value);
             }
-            renderRegionMountains();
+            renderMapMountains();
             input.focus();
         };
 
         form.addEventListener("submit", submitHandler);
-        regionSelect.addEventListener("change", regionChangeHandler);
+        mapSelect.addEventListener("change", mapChangeHandler);
         cancelBtn.addEventListener("click", cancelHandler);
         deleteBtn.addEventListener("click", deleteHandler);
         copyBtn.addEventListener("click", copyHandler);
@@ -3137,7 +3137,7 @@ const initTagEditButtons = () => {
             const wrapper = link.closest('.photo-wrapper') as HTMLElement;
             const photoId = wrapper ? getPhotoIdFromWrapper(wrapper) : '';
             const oldName = nameSpan.dataset.name || "";
-            const oldRegion = nameSpan.dataset.region || "";
+            const oldMap = nameSpan.dataset.map || "";
             const oldX = parseFloat(nameSpan.dataset.x || "0");
             const oldY = parseFloat(nameSpan.dataset.y || "0");
 
@@ -3145,13 +3145,13 @@ const initTagEditButtons = () => {
 
             const res = await showTagDialog({
                 title: "Edit Tag",
-                photoId, x: oldX, y: oldY, initial: { region: oldRegion, name: oldName }, showDelete: true
+                photoId, x: oldX, y: oldY, initial: { map: oldMap, name: oldName }, showDelete: true
             });
 
             if (res.action === 'cancel') return;
 
             const photoKey = getTagKeyFromPhotoId(photoId);
-            const previousTag = { name: oldName, region: oldRegion, x: oldX, y: oldY };
+            const previousTag = { name: oldName, map: oldMap, x: oldX, y: oldY };
 
             if (res.action === 'delete') {
                 currentAlbumTagMap = removeTagFromMap(currentAlbumTagMap, photoKey, previousTag);
@@ -4358,8 +4358,8 @@ const init = () => {
             gearBtn.title = 'R2 Manager';
             gearBtn.addEventListener('click', openR2Manager);
         } else if (isMountainTagIndex(window.location.pathname)) {
-            gearBtn.title = 'Region Manager';
-            gearBtn.addEventListener('click', openRegionManager);
+            gearBtn.title = 'Map Manager';
+            gearBtn.addEventListener('click', openMapManager);
         } else if (isFolderPage()) {
             gearBtn.title = 'Folder Manager';
             gearBtn.addEventListener('click', openFolderManager);

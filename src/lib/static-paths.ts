@@ -38,11 +38,11 @@ export function albumPathParams(
 export function tagPathParams(
     mountains: MountainRef[],
     photoTags: MountainRef[],
-): StaticPath<{ region: string; tag: string }>[] {
+): StaticPath<{ map: string; tag: string }>[] {
     const unique = new Map(
-        [...mountains, ...photoTags].map(({ region, name }) => [
-            mountainKey({ region, name }),
-            { region, tag: name },
+        [...mountains, ...photoTags].map(({ map, name }) => [
+            mountainKey({ map, name }),
+            { map, tag: name },
         ]),
     );
     return [...unique.keys()].sort().map((key) => ({ params: unique.get(key)! }));
@@ -50,21 +50,21 @@ export function tagPathParams(
 
 /**
  * Tag pages used to live at /yama/tags/<name>. Keep those links working for
- * every name that belongs to exactly one region; a name shared across regions
+ * every name that belongs to exactly one map; a name shared across maps
  * has no single destination.
  */
 export function legacyTagRedirectPaths(
     mountains: MountainRef[],
 ): { params: { tag: string }; props: { href: string } }[] {
-    const regionsByName = new Map<string, Set<string>>();
-    for (const { region, name } of mountains) {
-        regionsByName.set(name, (regionsByName.get(name) ?? new Set()).add(region));
+    const mapsByName = new Map<string, Set<string>>();
+    for (const { map, name } of mountains) {
+        mapsByName.set(name, (mapsByName.get(name) ?? new Set()).add(map));
     }
-    return [...regionsByName]
-        .filter(([, regions]) => regions.size === 1)
+    return [...mapsByName]
+        .filter(([, maps]) => maps.size === 1)
         .sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0))
-        .map(([name, regions]) => ({
+        .map(([name, maps]) => ({
             params: { tag: name },
-            props: { href: mountainTagHref({ region: [...regions][0], name }) },
+            props: { href: mountainTagHref({ map: [...maps][0], name }) },
         }));
 }

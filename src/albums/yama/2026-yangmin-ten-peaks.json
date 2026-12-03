@@ -186,13 +186,13 @@
       "tags": [
         {
           "name": "紗帽山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 58.49,
           "y": 45.28
         },
         {
           "name": "觀音山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 83.57,
           "y": 37.11
         }
@@ -207,7 +207,7 @@
       "tags": [
         {
           "name": "觀音山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 69.79,
           "y": 43.36
         }
@@ -222,7 +222,7 @@
       "tags": [
         {
           "name": "紗帽山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 63.54,
           "y": 61.03
         }
@@ -245,7 +245,7 @@
       "tags": [
         {
           "name": "七星山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 44.63,
           "y": 17.23
         }
@@ -260,7 +260,7 @@
       "tags": [
         {
           "name": "七星山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 37.02,
           "y": 12.07
         }
@@ -275,7 +275,7 @@
       "tags": [
         {
           "name": "大屯山南峰",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 60.18,
           "y": 48.72
         }
@@ -290,31 +290,31 @@
       "tags": [
         {
           "name": "大屯山西峰",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 55.37,
           "y": 35.38
         },
         {
           "name": "大屯山南峰",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 20.35,
           "y": 44.58
         },
         {
           "name": "面天山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 91.03,
           "y": 32.44
         },
         {
           "name": "向天山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 81.33,
           "y": 33.34
         },
         {
           "name": "觀音山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 55.05,
           "y": 29.13
         }
@@ -329,7 +329,7 @@
       "tags": [
         {
           "name": "大屯山西峰",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 48.64,
           "y": 26.79
         }
@@ -352,7 +352,7 @@
       "tags": [
         {
           "name": "七星山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 57.05,
           "y": 31.31
         }
@@ -367,7 +367,7 @@
       "tags": [
         {
           "name": "大屯山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 49.84,
           "y": 25.06
         }
@@ -382,7 +382,7 @@
       "tags": [
         {
           "name": "大屯山西峰",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 64.74,
           "y": 25.01
         }
@@ -397,19 +397,19 @@
       "tags": [
         {
           "name": "大屯山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 34.46,
           "y": 40.06
         },
         {
           "name": "大屯山南峰",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 91.43,
           "y": 53.1
         },
         {
           "name": "七星山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 69.63,
           "y": 46.01
         }
@@ -424,7 +424,7 @@
       "tags": [
         {
           "name": "大屯山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 55.45,
           "y": 34.67
         }
@@ -439,7 +439,7 @@
       "tags": [
         {
           "name": "大屯山南峰",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 63.62,
           "y": 13.9
         }
@@ -454,13 +454,13 @@
       "tags": [
         {
           "name": "面天山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 55.29,
           "y": 36.57
         },
         {
           "name": "向天山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 35.5,
           "y": 40.78
         }
@@ -475,7 +475,7 @@
       "tags": [
         {
           "name": "竹子山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 54.09,
           "y": 25.28
         }
@@ -506,13 +506,13 @@
       "tags": [
         {
           "name": "觀音山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 50.37,
           "y": 40.86
         },
         {
           "name": "向天山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 47.31,
           "y": 53.62
         }
@@ -527,7 +527,7 @@
       "tags": [
         {
           "name": "觀音山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 55.61,
           "y": 36.16
         }
@@ -606,7 +606,7 @@
       "tags": [
         {
           "name": "觀音山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 60.26,
           "y": 35.74
         }

@@ -9,17 +9,17 @@ export function getMountainContourAssetName(name: string): string {
 }
 
 export function getMountainContourAssetUrl(
-  region: string,
+  map: string,
   name: string,
 ): string {
   const assetName = getMountainContourAssetName(name);
   if (import.meta.env?.DEV) {
-    return `${MOUNTAIN_CONTOUR_ASSET_ROOT}/${encodeURIComponent(region)}/${encodeURIComponent(assetName)}.svg`;
+    return `${MOUNTAIN_CONTOUR_ASSET_ROOT}/${encodeURIComponent(map)}/${encodeURIComponent(assetName)}.svg`;
   }
 
   const bytes = new TextEncoder().encode(assetName);
   const encodedName = Array.from(bytes, (byte) =>
     byte.toString(16).padStart(2, "0"),
   ).join("");
-  return `${MOUNTAIN_CONTOUR_PUBLIC_ASSET_ROOT}/${encodeURIComponent(region)}/${encodedName}.svg`;
+  return `${MOUNTAIN_CONTOUR_PUBLIC_ASSET_ROOT}/${encodeURIComponent(map)}/${encodedName}.svg`;
 }

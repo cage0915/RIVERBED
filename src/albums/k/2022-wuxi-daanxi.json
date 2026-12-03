@@ -109,7 +109,7 @@
       "tags": [
         {
           "name": "火炎山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 52.51,
           "y": 30.03
         }
@@ -124,7 +124,7 @@
       "tags": [
         {
           "name": "火炎山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 46.74,
           "y": 28.02
         }
@@ -139,7 +139,7 @@
       "tags": [
         {
           "name": "火炎山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 47.37,
           "y": 17.6
         }
@@ -154,7 +154,7 @@
       "tags": [
         {
           "name": "火炎山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 50.33,
           "y": 14.45
         }
@@ -169,7 +169,7 @@
       "tags": [
         {
           "name": "火炎山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 51.8,
           "y": 30.63
         }
@@ -184,7 +184,7 @@
       "tags": [
         {
           "name": "火炎山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 49.46,
           "y": 31.35
         }

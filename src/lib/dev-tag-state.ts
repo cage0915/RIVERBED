@@ -14,7 +14,7 @@ function roundCoord(value: number) {
 function normalizeTag(tag: Tag): Tag {
     return {
         name: tag.name,
-        region: tag.region,
+        map: tag.map,
         x: roundCoord(tag.x),
         y: roundCoord(tag.y),
     };
@@ -94,8 +94,8 @@ export function parseTagMapInput(input: unknown): TagMap {
                 || Array.isArray(tag)
                 || typeof tag.name !== 'string'
                 || !tag.name.trim()
-                || typeof tag.region !== 'string'
-                || !tag.region
+                || typeof tag.map !== 'string'
+                || !tag.map
                 || typeof tag.x !== 'number'
                 || !Number.isFinite(tag.x)
                 || tag.x < 0
@@ -116,8 +116,8 @@ export function parseTagMapInput(input: unknown): TagMap {
 /** The distinct Mountains tagged anywhere in the map. */
 export function collectTaggedMountains(tagMap: TagMap): MountainRef[] {
     const mountains = new Map<string, MountainRef>();
-    for (const { region, name } of Object.values(tagMap).flat()) {
-        mountains.set(mountainKey({ region, name }), { region, name });
+    for (const { map, name } of Object.values(tagMap).flat()) {
+        mountains.set(mountainKey({ map, name }), { map, name });
     }
     return [...mountains.values()];
 }

@@ -1,11 +1,11 @@
 import { getMountainContourAssetName } from "./contours";
-import type { MountainSourceRegion } from "./catalog";
+import type { MountainMapId } from "./catalog";
 
 const DEFAULT_TAIWAN_DEM_PATH =
     "/private/tmp/riverbed-taiwan-dem/不分幅_全台及澎湖DEM/dem_20m.tif";
 
 export const mountainContourFileExists = async (
-    region: MountainSourceRegion,
+    map: MountainMapId,
     name: string,
 ) => {
     const fs = await import("node:fs/promises");
@@ -15,7 +15,7 @@ export const mountainContourFileExists = async (
             path.resolve(
                 process.cwd(),
                 "public/contours",
-                region,
+                map,
                 `${getMountainContourAssetName(name)}.svg`,
             ),
         );
@@ -26,7 +26,7 @@ export const mountainContourFileExists = async (
 };
 
 const runMountainContourGenerator = async (
-    region: MountainSourceRegion,
+    map: MountainMapId,
     name: string,
     options: {
         outputRoot?: string;
@@ -40,7 +40,7 @@ const runMountainContourGenerator = async (
         process.cwd(),
         "scripts/generate-mountain-contours.mjs",
     );
-    const args = [script, "--region", region, "--mountain", name];
+    const args = [script, "--map", map, "--mountain", name];
     if (options.outputRoot) args.push("--output", options.outputRoot);
     if (options.location) {
         args.push(
@@ -51,7 +51,7 @@ const runMountainContourGenerator = async (
         );
     }
 
-    if (region === "taiwan") {
+    if (map === "taiwan") {
         const candidates = [
             import.meta.env.TAIWAN_DEM_PATH,
             process.env.TAIWAN_DEM_PATH,
@@ -98,12 +98,12 @@ const runMountainContourGenerator = async (
 };
 
 export const regenerateMountainContour = async (
-    region: MountainSourceRegion,
+    map: MountainMapId,
     name: string,
-) => runMountainContourGenerator(region, name);
+) => runMountainContourGenerator(map, name);
 
 export const generateMountainContourPreview = async (
-    region: MountainSourceRegion,
+    map: MountainMapId,
     name: string,
     location: { latitude: number; longitude: number },
 ) => {
@@ -114,14 +114,14 @@ export const generateMountainContourPreview = async (
         path.join(os.tmpdir(), "riverbed-contour-preview-"),
     );
     try {
-        await runMountainContourGenerator(region, name, {
+        await runMountainContourGenerator(map, name, {
             outputRoot: temporaryRoot,
             location,
         });
         return await fs.readFile(
             path.join(
                 temporaryRoot,
-                region,
+                map,
                 `${getMountainContourAssetName(name)}.svg`,
             ),
             "utf8",

@@ -2,14 +2,14 @@ import type { APIRoute } from "astro";
 
 import { sanitizeMountainEntry } from "../lib/mountains/editor";
 import {
-    isMountainSourceRegion,
-    readAllMountainRegions,
-    readMountainRegion,
-    writeMountainRegion,
+    isMountainSourceMap,
+    readAllMountainMaps,
+    readMountainMap,
+    writeMountainMap,
 } from "../lib/mountains/files";
 import {
-    MOUNTAIN_REGION_DEFINITIONS,
-    type MountainSourceRegion,
+    MOUNTAIN_MAP_DEFINITIONS,
+    type MountainMapId,
 } from "../lib/mountains/catalog";
 import { MAP_SOURCES } from "../lib/mountains/map";
 import {
@@ -25,25 +25,25 @@ const readJson = async <T>(file: string): Promise<T> => {
 
 export const GET: APIRoute = async () => {
     const path = await import("node:path");
-    const contextsFile = path.resolve(process.cwd(), "src/map-contexts.json");
+    const regionsFile = path.resolve(process.cwd(), "src/map-regions.json");
     const [mountains, mapConfig] = await Promise.all([
-        readAllMountainRegions(),
+        readAllMountainMaps(),
         readJson<{
-            contexts: Record<string, unknown>;
-        }>(contextsFile),
+            regions: Record<string, unknown>;
+        }>(regionsFile),
     ]);
 
     return json({
         mountains,
-        regions: MOUNTAIN_REGION_DEFINITIONS,
-        contexts: mapConfig.contexts,
+        maps: MOUNTAIN_MAP_DEFINITIONS,
+        regions: mapConfig.regions,
         sources: MAP_SOURCES,
     });
 };
 
 type MountainChangeRequest = {
     originalName?: string;
-    region?: MountainSourceRegion;
+    map?: MountainMapId;
     mountain?: unknown;
     forceContour?: boolean;
 };
@@ -62,17 +62,17 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     const path = await import("node:path");
-    const contextsFile = path.resolve(process.cwd(), "src/map-contexts.json");
+    const regionsFile = path.resolve(process.cwd(), "src/map-regions.json");
 
     try {
-        const mapConfig = await readJson<{ contexts: Record<string, unknown> }>(
-            contextsFile,
+        const mapConfig = await readJson<{ regions: Record<string, unknown> }>(
+            regionsFile,
         );
-        const validContexts = new Set(Object.keys(mapConfig.contexts));
-        const regionMountains = new Map<MountainSourceRegion, Awaited<ReturnType<typeof readMountainRegion>>>();
-        const originalRegions = new Map<MountainSourceRegion, Awaited<ReturnType<typeof readMountainRegion>>>();
-        const changedRegions = new Set<MountainSourceRegion>();
-        const contourJobs: Array<{ region: MountainSourceRegion; name: string }> = [];
+        const validRegions = new Set(Object.keys(mapConfig.regions));
+        const mapMountains = new Map<MountainMapId, Awaited<ReturnType<typeof readMountainMap>>>();
+        const originalMaps = new Map<MountainMapId, Awaited<ReturnType<typeof readMountainMap>>>();
+        const changedMaps = new Set<MountainMapId>();
+        const contourJobs: Array<{ map: MountainMapId; name: string }> = [];
         const savedMountains = [];
         const seen = new Set<string>();
 
@@ -81,21 +81,21 @@ export const POST: APIRoute = async ({ request }) => {
             if (
                 !originalName ||
                 !change.mountain ||
-                !isMountainSourceRegion(change.region)
+                !isMountainSourceMap(change.map)
             ) {
                 return json({ error: "Missing mountain data" }, 400);
             }
-            const key = `${change.region}\u0000${originalName}`;
+            const key = `${change.map}\u0000${originalName}`;
             if (seen.has(key)) return json({ error: "Duplicate mountain change" }, 400);
             seen.add(key);
 
-            let mountains = regionMountains.get(change.region);
+            let mountains = mapMountains.get(change.map);
             if (!mountains) {
-                mountains = await readMountainRegion(change.region);
-                regionMountains.set(change.region, mountains);
-                originalRegions.set(change.region, structuredClone(mountains));
+                mountains = await readMountainMap(change.map);
+                mapMountains.set(change.map, mountains);
+                originalMaps.set(change.map, structuredClone(mountains));
             }
-            const mountain = sanitizeMountainEntry(change.mountain, validContexts);
+            const mountain = sanitizeMountainEntry(change.mountain, validRegions);
             if (mountain.name !== originalName) {
                 return json({ error: "Renaming mountains is not supported yet" }, 400);
             }
@@ -111,33 +111,33 @@ export const POST: APIRoute = async ({ request }) => {
                 Number.isFinite(mountain.location?.latitude) &&
                 Number.isFinite(mountain.location?.longitude);
             const contourMissing = hasCoordinates
-                ? !(await mountainContourFileExists(change.region, mountain.name))
+                ? !(await mountainContourFileExists(change.map, mountain.name))
                 : false;
 
             mountains[index] = mountain;
-            if (mountainChanged) changedRegions.add(change.region);
+            if (mountainChanged) changedMaps.add(change.map);
             if (
                 hasCoordinates &&
                 (change.forceContour === true || coordinatesChanged || contourMissing)
             ) {
-                contourJobs.push({ region: change.region, name: mountain.name });
+                contourJobs.push({ map: change.map, name: mountain.name });
             }
-            savedMountains.push({ ...mountain, region: change.region });
+            savedMountains.push({ ...mountain, map: change.map });
         }
 
         try {
             await Promise.all(
-                [...changedRegions].map((region) =>
-                    writeMountainRegion(region, regionMountains.get(region)!),
+                [...changedMaps].map((map) =>
+                    writeMountainMap(map, mapMountains.get(map)!),
                 ),
             );
             for (const job of contourJobs) {
-                await regenerateMountainContour(job.region, job.name);
+                await regenerateMountainContour(job.map, job.name);
             }
         } catch (error) {
             await Promise.all(
-                [...changedRegions].map((region) =>
-                    writeMountainRegion(region, originalRegions.get(region)!),
+                [...changedMaps].map((map) =>
+                    writeMountainMap(map, originalMaps.get(map)!),
                 ),
             );
             throw error;

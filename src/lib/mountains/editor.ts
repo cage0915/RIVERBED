@@ -29,7 +29,7 @@ const roundTo = (value: number, decimalPlaces: number) => {
 
 export function sanitizeMountainEntry(
     input: unknown,
-    contextIds: ReadonlySet<string>,
+    regionIds: ReadonlySet<string>,
 ): Mountain {
     if (!input || typeof input !== "object") {
         throw new Error("Invalid mountain entry");
@@ -79,18 +79,18 @@ export function sanitizeMountainEntry(
         const location = candidate.location as Record<string, unknown>;
         const latitude = optionalNumber(location.latitude, -90, 90);
         const longitude = optionalNumber(location.longitude, -180, 180);
-        const mapContext =
-            typeof location.mapContext === "string" ? location.mapContext.trim() : "";
+        const region =
+            typeof location.region === "string" ? location.region.trim() : "";
 
         if (latitude === undefined || longitude === undefined) {
             throw new Error("Latitude and longitude are required together");
         }
-        if (!contextIds.has(mapContext)) throw new Error("Unknown map context");
+        if (!regionIds.has(region)) throw new Error("Unknown map region");
 
         result.location = {
             latitude: roundTo(latitude, 6),
             longitude: roundTo(longitude, 6),
-            mapContext,
+            region,
         };
         if (location.initialBounds !== undefined) {
             if (!isValidMapBounds(location.initialBounds)) {
@@ -112,5 +112,5 @@ export function sanitizeMountainEntry(
         result.panorama = candidate.panorama;
     }
 
-    return parseMountain(result, contextIds);
+    return parseMountain(result, regionIds);
 }

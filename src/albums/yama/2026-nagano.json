@@ -467,19 +467,19 @@
       "tags": [
         {
           "name": "鹿島槍ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 50.14,
           "y": 43.26
         },
         {
           "name": "五竜岳",
-          "region": "japan",
+          "map": "japan",
           "x": 76.01,
           "y": 43.91
         },
         {
           "name": "爺ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 23.12,
           "y": 45.43
         }
@@ -510,7 +510,7 @@
       "tags": [
         {
           "name": "鹿島槍ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 52.27,
           "y": 31.94
         }
@@ -525,7 +525,7 @@
       "tags": [
         {
           "name": "鹿島槍ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 49.86,
           "y": 28.18
         }
@@ -540,19 +540,19 @@
       "tags": [
         {
           "name": "鹿島槍ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 51.11,
           "y": 42.13
         },
         {
           "name": "五竜岳",
-          "region": "japan",
+          "map": "japan",
           "x": 89.43,
           "y": 41.55
         },
         {
           "name": "爺ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 9.51,
           "y": 43.72
         }
@@ -567,7 +567,7 @@
       "tags": [
         {
           "name": "鹿島槍ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 50.24,
           "y": 38.85
         }

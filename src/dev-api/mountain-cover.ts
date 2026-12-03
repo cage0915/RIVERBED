@@ -3,15 +3,15 @@ import type { APIRoute } from "astro";
 import { parseMountainCoverKey } from "../lib/mountains/schema";
 import { readAlbumManifestFile } from "../lib/albums/manifest-files";
 import {
-    isMountainRegion,
-    readMountainRegion,
-    writeMountainRegion,
+    isMountainMap,
+    readMountainMap,
+    writeMountainMap,
 } from "../lib/mountains/files";
 import { isSameMountain } from "../lib/mountains/ref";
 import { json } from "./_http";
 
 export const POST: APIRoute = async ({ request }) => {
-    let body: { region?: string; mountainName?: string; coverKey?: string };
+    let body: { map?: string; mountainName?: string; coverKey?: string };
     try {
         body = await request.json();
     } catch {
@@ -20,26 +20,26 @@ export const POST: APIRoute = async ({ request }) => {
 
     const mountainName = body.mountainName?.trim();
     const parsedCoverKey = parseMountainCoverKey(body.coverKey);
-    const region = body.region;
-    if (!mountainName || !isMountainRegion(region) || !parsedCoverKey) {
+    const map = body.map;
+    if (!mountainName || !isMountainMap(map) || !parsedCoverKey) {
         return json({ error: "Invalid mountain or cover photo" }, 400);
     }
 
     const { coverKey, folder, albumId, photoKey } = parsedCoverKey;
     try {
         const [mountains, manifest] = await Promise.all([
-            readMountainRegion(region),
+            readMountainMap(map),
             readAlbumManifestFile(process.cwd(), `${folder}/${albumId}`),
         ]);
         const mountain = mountains.find((entry) => entry.name === mountainName);
         if (!mountain) return json({ error: "Mountain not found" }, 404);
         const sourcePhoto = manifest.photos.find((photo) => photo.filename === photoKey);
-        if (!sourcePhoto?.tags.some((tag) => isSameMountain(tag, { region, name: mountainName }))) {
+        if (!sourcePhoto?.tags.some((tag) => isSameMountain(tag, { map, name: mountainName }))) {
             return json({ error: "Photo does not contain this mountain tag" }, 400);
         }
 
         mountain.coverKey = coverKey;
-        await writeMountainRegion(region, mountains);
+        await writeMountainMap(map, mountains);
         return json({ success: true, coverKey });
     } catch (error) {
         return json(

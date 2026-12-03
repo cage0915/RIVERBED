@@ -33,7 +33,7 @@ node scripts/generate-mountain-map-svg.mjs \
 
 `taiwan-relief.svg` and `japan-relief.svg` hold stacked elevation layers drawn
 under the outlines: layer `relief-<level>` covers the land at or above
-`<level>` metres, clipped to the outline's coastline. Each region uses the same
+`<level>` metres, clipped to the outline's coastline. Each map uses the same
 elevation source as its contour assets:
 
 - Taiwan: Ministry of the Interior 20m DTM
@@ -57,13 +57,13 @@ settings are in [docs/elevation-data.md](../../docs/elevation-data.md).
 
 Required public attribution is rendered by `MountainMap.astro`.
 
-Map sources remain code-owned in `src/lib/mountain-map.ts`. Editable context
-metadata lives in `src/map-contexts.json`; each context directly stores its source,
+Map sources remain code-owned in `src/lib/mountain-map.ts`. Editable region
+metadata lives in `src/map-regions.json`; each region directly stores its source,
 geographic bounds, level, and optional feature filter. The development-only mountain
-manager can update an existing context's ID, label and geographic bounds, or save
-the current viewport as a new shared context without rewriting TypeScript. Context
-ID changes migrate mountain references. The `tw-full` and `jp-full` contexts are
+manager can update an existing region's ID, label and geographic bounds, or save
+the current viewport as a new shared region without rewriting TypeScript. Region
+ID changes migrate mountain references. The `tw-full` and `jp-full` regions are
 code-owned creation bases and cannot be deleted through DevTool. Deleting another
-context preserves mountain coordinates and references; pages suppress the location
-map until a valid context is assigned. SVG `viewBox` values are runtime rendering
+region preserves mountain coordinates and references; pages suppress the location
+map until a valid region is assigned. SVG `viewBox` values are runtime rendering
 details and are not persisted as mountain data.

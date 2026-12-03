@@ -3,13 +3,13 @@ import {
     type Mountain,
 } from "./schema.ts";
 
-export function parseMountainRegionSource(
+export function parseMountainMapSource(
     input: unknown,
     sourcePath: string,
-    contextIds: ReadonlySet<string>,
+    regionIds: ReadonlySet<string>,
 ): Mountain[] {
     try {
-        return parseMountainArray(input, contextIds);
+        return parseMountainArray(input, regionIds);
     } catch (cause) {
         const message = cause instanceof Error ? cause.message : String(cause);
         throw new Error(`Invalid Mountain source ${sourcePath}: ${message}`, {

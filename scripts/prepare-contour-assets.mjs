@@ -14,20 +14,20 @@ const encodeAssetName = (name) =>
 async function prepare() {
   await rm(publicAssetRoot, { recursive: true, force: true });
 
-  const regions = await readdir(sourceRoot, { withFileTypes: true });
-  for (const region of regions) {
-    if (!region.isDirectory()) continue;
-    const sourceRegion = path.join(sourceRoot, region.name);
-    const assetRegion = path.join(publicAssetRoot, region.name);
-    await mkdir(assetRegion, { recursive: true });
+  const maps = await readdir(sourceRoot, { withFileTypes: true });
+  for (const map of maps) {
+    if (!map.isDirectory()) continue;
+    const sourceMap = path.join(sourceRoot, map.name);
+    const assetMap = path.join(publicAssetRoot, map.name);
+    await mkdir(assetMap, { recursive: true });
 
-    const files = await readdir(sourceRegion, { withFileTypes: true });
+    const files = await readdir(sourceMap, { withFileTypes: true });
     for (const file of files) {
       if (!file.isFile() || path.extname(file.name) !== ".svg") continue;
       const mountainName = path.basename(file.name, ".svg");
       await cp(
-        path.join(sourceRegion, file.name),
-        path.join(assetRegion, `${encodeAssetName(mountainName)}.svg`),
+        path.join(sourceMap, file.name),
+        path.join(assetMap, `${encodeAssetName(mountainName)}.svg`),
       );
     }
   }

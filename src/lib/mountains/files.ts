@@ -1,28 +1,27 @@
 import type { Mountain } from "./schema.ts";
-import { parseMountainRegionSource } from "./source.ts";
+import { parseMountainMapSource } from "./source.ts";
 import {
     commitTextFiles,
     type TextFileProposal,
 } from "../source-transaction.ts";
 import {
-    MOUNTAIN_REGIONS,
-    type MountainRegion,
-    type MountainSourceRegion,
-} from "./regions.ts";
-import type { MountainWithRegion } from "./catalog.ts";
+    MOUNTAIN_MAPS,
+    type MountainMapId,
+} from "./maps.ts";
+import type { MountainWithMap } from "./catalog.ts";
 
-export const isMountainRegion = (value: unknown): value is MountainRegion =>
+export const isMountainMap = (value: unknown): value is MountainMapId =>
     typeof value === "string" &&
-    MOUNTAIN_REGIONS.includes(value as MountainRegion);
+    MOUNTAIN_MAPS.includes(value as MountainMapId);
 
-export const isMountainSourceRegion = (
+export const isMountainSourceMap = (
     value: unknown,
-): value is MountainSourceRegion =>
-    isMountainRegion(value);
+): value is MountainMapId =>
+    isMountainMap(value);
 
-const regionFile = async (region: MountainSourceRegion) => {
+const mapFile = async (map: MountainMapId) => {
     const path = await import("node:path");
-    return path.resolve(process.cwd(), "src/mountains", `${region}.json`);
+    return path.resolve(process.cwd(), "src/mountains", `${map}.json`);
 };
 
 const readJsonSource = async (file: string): Promise<unknown> => {
@@ -35,64 +34,64 @@ const readJsonSource = async (file: string): Promise<unknown> => {
     }
 };
 
-const readConfiguredContextIds = async (): Promise<ReadonlySet<string>> => {
+const readConfiguredRegionIds = async (): Promise<ReadonlySet<string>> => {
     const fs = await import("node:fs/promises");
     const path = await import("node:path");
-    const configFile = path.resolve(process.cwd(), "src/map-contexts.json");
+    const configFile = path.resolve(process.cwd(), "src/map-regions.json");
     const input = JSON.parse(await fs.readFile(configFile, "utf8")) as {
-        contexts?: unknown;
+        regions?: unknown;
     };
     if (
         typeof input !== "object" ||
         input === null ||
-        typeof input.contexts !== "object" ||
-        input.contexts === null ||
-        Array.isArray(input.contexts)
+        typeof input.regions !== "object" ||
+        input.regions === null ||
+        Array.isArray(input.regions)
     ) {
-        throw new Error(`Invalid map context source ${configFile}`);
+        throw new Error(`Invalid map region source ${configFile}`);
     }
-    return new Set(Object.keys(input.contexts));
+    return new Set(Object.keys(input.regions));
 };
 
-export const readMountainRegion = async (
-    region: MountainSourceRegion,
-    contextIds?: ReadonlySet<string>,
+export const readMountainMap = async (
+    map: MountainMapId,
+    regionIds?: ReadonlySet<string>,
 ): Promise<Mountain[]> => {
-    const file = await regionFile(region);
+    const file = await mapFile(map);
     const input = await readJsonSource(file);
-    return parseMountainRegionSource(
+    return parseMountainMapSource(
         input,
         file,
-        contextIds ?? (await readConfiguredContextIds()),
+        regionIds ?? (await readConfiguredRegionIds()),
     );
 };
 
-export const readAllMountainRegions = async (
-    contextIds?: ReadonlySet<string>,
-): Promise<MountainWithRegion[]> => {
-    const regions: MountainSourceRegion[] = [...MOUNTAIN_REGIONS];
-    const resolvedContextIds = contextIds ?? (await readConfiguredContextIds());
+export const readAllMountainMaps = async (
+    regionIds?: ReadonlySet<string>,
+): Promise<MountainWithMap[]> => {
+    const maps: MountainMapId[] = [...MOUNTAIN_MAPS];
+    const resolvedRegionIds = regionIds ?? (await readConfiguredRegionIds());
     const groups = await Promise.all(
-        regions.map(async (region) => ({
-            region,
-            mountains: await readMountainRegion(region, resolvedContextIds),
+        maps.map(async (map) => ({
+            map,
+            mountains: await readMountainMap(map, resolvedRegionIds),
         })),
     );
-    return groups.flatMap(({ region, mountains }) =>
-        mountains.map((mountain) => ({ ...mountain, region })),
+    return groups.flatMap(({ map, mountains }) =>
+        mountains.map((mountain) => ({ ...mountain, map })),
     );
 };
 
-export const createMountainRegionProposal = async (
-    region: MountainSourceRegion,
+export const createMountainMapProposal = async (
+    map: MountainMapId,
     mountains: Mountain[],
-    contextIds?: ReadonlySet<string>,
+    regionIds?: ReadonlySet<string>,
 ): Promise<TextFileProposal> => {
-    const file = await regionFile(region);
-    const validated = parseMountainRegionSource(
+    const file = await mapFile(map);
+    const validated = parseMountainMapSource(
         mountains,
         file,
-        contextIds ?? (await readConfiguredContextIds()),
+        regionIds ?? (await readConfiguredRegionIds()),
     );
     const sorted = validated.sort((left, right) =>
         left.name.localeCompare(right.name, "zh-Hant"),
@@ -103,40 +102,40 @@ export const createMountainRegionProposal = async (
     };
 };
 
-export const writeMountainRegion = async (
-    region: MountainSourceRegion,
+export const writeMountainMap = async (
+    map: MountainMapId,
     mountains: Mountain[],
-    contextIds?: ReadonlySet<string>,
+    regionIds?: ReadonlySet<string>,
 ) => {
     await commitTextFiles([
-        await createMountainRegionProposal(region, mountains, contextIds),
+        await createMountainMapProposal(map, mountains, regionIds),
     ]);
 };
 
-export const createAllMountainRegionProposals = async (
-    mountains: MountainWithRegion[],
-    contextIds?: ReadonlySet<string>,
+export const createAllMountainMapProposals = async (
+    mountains: MountainWithMap[],
+    regionIds?: ReadonlySet<string>,
 ): Promise<TextFileProposal[]> => {
-    const regions: MountainSourceRegion[] = [...MOUNTAIN_REGIONS];
-    const resolvedContextIds = contextIds ?? (await readConfiguredContextIds());
+    const maps: MountainMapId[] = [...MOUNTAIN_MAPS];
+    const resolvedRegionIds = regionIds ?? (await readConfiguredRegionIds());
     return Promise.all(
-        regions.map((region) =>
-            createMountainRegionProposal(
-                region,
+        maps.map((map) =>
+            createMountainMapProposal(
+                map,
                 mountains
-                    .filter((mountain) => mountain.region === region)
-                    .map(({ region: _region, ...mountain }) => mountain),
-                resolvedContextIds,
+                    .filter((mountain) => mountain.map === map)
+                    .map(({ map: _map, ...mountain }) => mountain),
+                resolvedRegionIds,
             ),
         ),
     );
 };
 
-export const writeAllMountainRegions = async (
-    mountains: MountainWithRegion[],
-    contextIds?: ReadonlySet<string>,
+export const writeAllMountainMaps = async (
+    mountains: MountainWithMap[],
+    regionIds?: ReadonlySet<string>,
 ) => {
     await commitTextFiles(
-        await createAllMountainRegionProposals(mountains, contextIds),
+        await createAllMountainMapProposals(mountains, regionIds),
     );
 };

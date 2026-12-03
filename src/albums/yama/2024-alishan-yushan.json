@@ -94,25 +94,25 @@
       "tags": [
         {
           "name": "玉山北北峰",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 14.11,
           "y": 33.44
         },
         {
           "name": "玉山北峰",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 20.56,
           "y": 33.59
         },
         {
           "name": "玉山南峰",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 77.62,
           "y": 35.11
         },
         {
           "name": "玉山主峰",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 46.98,
           "y": 32.16
         }
@@ -127,7 +127,7 @@
       "tags": [
         {
           "name": "玉山主峰",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 48.19,
           "y": 15.27
         }
@@ -142,13 +142,13 @@
       "tags": [
         {
           "name": "玉山北北峰",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 17.54,
           "y": 34.38
         },
         {
           "name": "玉山北峰",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 50.71,
           "y": 31.5
         }
@@ -163,7 +163,7 @@
       "tags": [
         {
           "name": "玉山南峰",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 50.4,
           "y": 28.43
         }
@@ -178,7 +178,7 @@
       "tags": [
         {
           "name": "塔山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 33.37,
           "y": 36.92
         }

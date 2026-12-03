@@ -2,14 +2,14 @@ import type { APIRoute } from "astro";
 
 import { generateMountainContourPreview } from "../lib/mountains/contour-files";
 import {
-    isMountainSourceRegion,
-    readMountainRegion,
+    isMountainSourceMap,
+    readMountainMap,
 } from "../lib/mountains/files";
 import { json } from "./_http";
 
 export const POST: APIRoute = async ({ request }) => {
     let body: {
-        region?: unknown;
+        map?: unknown;
         name?: unknown;
         latitude?: unknown;
         longitude?: unknown;
@@ -25,7 +25,7 @@ export const POST: APIRoute = async ({ request }) => {
     const longitude = Number(body.longitude);
     if (
         !name ||
-        !isMountainSourceRegion(body.region) ||
+        !isMountainSourceMap(body.map) ||
         !Number.isFinite(latitude) ||
         !Number.isFinite(longitude) ||
         latitude < -90 ||
@@ -37,11 +37,11 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     try {
-        const mountains = await readMountainRegion(body.region);
+        const mountains = await readMountainMap(body.map);
         if (!mountains.some((mountain) => mountain.name === name)) {
             return json({ error: "Mountain not found" }, 404);
         }
-        const svg = await generateMountainContourPreview(body.region, name, {
+        const svg = await generateMountainContourPreview(body.map, name, {
             latitude,
             longitude,
         });

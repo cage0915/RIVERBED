@@ -4,19 +4,19 @@ import MountainTagGrid from "../../../components/MountainTagGrid.astro";
 import { getAlbumCatalog } from "../../../lib/albums/catalog";
 import {
     allMountains,
-    MOUNTAIN_REGION_DEFINITIONS,
+    MOUNTAIN_MAP_DEFINITIONS,
 } from "../../../lib/mountains/catalog";
 import { sanitizeMountainViewSettings } from "../../../lib/mountains/view-settings";
 import mountainViewSettingsData from "../../../mountain-view-settings.json";
 
 const catalog = await getAlbumCatalog();
 const mountainViewSettings = sanitizeMountainViewSettings(mountainViewSettingsData);
-const mountainGroups = MOUNTAIN_REGION_DEFINITIONS.map((region) => ({
-    ...region,
+const mountainGroups = MOUNTAIN_MAP_DEFINITIONS.map((map) => ({
+    ...map,
     mountains: allMountains
         .filter(
             (mountain) =>
-                mountain.region === region.id &&
+                mountain.map === map.id &&
                 mountain.elevation !== null &&
                 mountain.location !== undefined &&
                 Number.isFinite(mountain.location.latitude) &&

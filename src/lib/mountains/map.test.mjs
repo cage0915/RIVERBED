@@ -3,7 +3,7 @@ import fs from "node:fs";
 import test from "node:test";
 
 import {
-    MAP_CONTEXTS,
+    MAP_REGIONS,
     MAP_SOURCES,
     boundsToViewBox,
     constrainMapViewBox,
@@ -24,31 +24,31 @@ test("Web Mercator projects the origin to the centre of the world", () => {
 test("view boxes use positive dimensions and contain their mountain point", () => {
     const testLocations = [
         {
-            context: "tw-mainland",
+            region: "tw-mainland",
             latitude: 24.458196,
             longitude: 121.258157,
         },
         {
-            context: "jp-honshu",
+            region: "jp-honshu",
             latitude: 36.758611,
             longitude: 137.758611,
         },
     ];
 
     for (const location of testLocations) {
-        const context = MAP_CONTEXTS[location.context];
-        const [, , width, height] = boundsToViewBox(context.bounds);
+        const region = MAP_REGIONS[location.region];
+        const [, , width, height] = boundsToViewBox(region.bounds);
         assert.ok(width > 0);
         assert.ok(height > 0);
         assert.ok(
             isPointInsideBounds(
                 location.latitude,
                 location.longitude,
-                context.bounds,
+                region.bounds,
             ),
-            `${location.context} should contain its mountain`,
+            `${location.region} should contain its mountain`,
         );
-        assert.equal(formatViewBox(context.bounds).split(" ").length, 4);
+        assert.equal(formatViewBox(region.bounds).split(" ").length, 4);
     }
 });
 
@@ -59,7 +59,7 @@ test("invalid bounds are rejected", () => {
 });
 
 test("geographic bounds survive a viewBox round trip", () => {
-    const bounds = MAP_CONTEXTS["tw-mainland"].bounds;
+    const bounds = MAP_REGIONS["tw-mainland"].bounds;
     const roundTrip = viewBoxToBounds(boundsToViewBox(bounds));
 
     for (const key of ["west", "south", "east", "north"]) {
@@ -68,8 +68,8 @@ test("geographic bounds survive a viewBox round trip", () => {
 });
 
 test("map sources only reference features present in their SVG", () => {
-    for (const context of Object.values(MAP_CONTEXTS)) {
-        const source = MAP_SOURCES[context.source];
+    for (const region of Object.values(MAP_REGIONS)) {
+        const source = MAP_SOURCES[region.source];
         const svgPath = new URL(`../../../public${source.asset}`, import.meta.url);
         const svg = fs.readFileSync(svgPath, "utf8");
 
@@ -79,26 +79,26 @@ test("map sources only reference features present in their SVG", () => {
     }
 });
 
-test("every context references one existing master source", () => {
-    for (const context of Object.values(MAP_CONTEXTS)) {
-        assert.ok(MAP_SOURCES[context.source]);
-        assert.equal("visibleFeatures" in context, false);
+test("every region references one existing master source", () => {
+    for (const region of Object.values(MAP_REGIONS)) {
+        assert.ok(MAP_SOURCES[region.source]);
+        assert.equal("visibleFeatures" in region, false);
     }
 });
 
-test("code-owned full-map contexts cover every source feature", () => {
-    const protectedContexts = Object.values(MAP_CONTEXTS).filter(
-        (context) => context.protected,
+test("code-owned full-map regions cover every source feature", () => {
+    const protectedRegions = Object.values(MAP_REGIONS).filter(
+        (region) => region.protected,
     );
     assert.deepEqual(
-        protectedContexts.map((context) => context.id).sort(),
+        protectedRegions.map((region) => region.id).sort(),
         ["jp-full", "tw-full"],
     );
 
-    for (const context of protectedContexts) {
-        const source = MAP_SOURCES[context.source];
-        assert.equal(context.level, "country");
-        const viewBox = boundsToViewBox(context.bounds);
+    for (const region of protectedRegions) {
+        const source = MAP_SOURCES[region.source];
+        assert.equal(region.level, "country");
+        const viewBox = boundsToViewBox(region.bounds);
         source.extent.forEach((value, index) => {
             assert.ok(Math.abs(viewBox[index] - value) < 0.01);
         });
@@ -106,7 +106,7 @@ test("code-owned full-map contexts cover every source feature", () => {
 });
 
 test("interactive zoom keeps the requested focal point stable", () => {
-    const initial = boundsToViewBox(MAP_CONTEXTS["jp-honshu"].bounds);
+    const initial = boundsToViewBox(MAP_REGIONS["jp-honshu"].bounds);
     const source = [...MAP_SOURCES.japan.extent];
     const focus = projectCoordinates(36.758611, 137.758611);
     const beforeXRatio = (focus.x - initial[0]) / initial[2];
@@ -120,7 +120,7 @@ test("interactive zoom keeps the requested focal point stable", () => {
 });
 
 test("interactive pan and zoom remain constrained to the map source", () => {
-    const initial = boundsToViewBox(MAP_CONTEXTS["tw-mainland"].bounds);
+    const initial = boundsToViewBox(MAP_REGIONS["tw-mainland"].bounds);
     const source = [...MAP_SOURCES.taiwan.extent];
     const constrained = constrainMapViewBox(
         [-100_000, -100_000, initial[2] / 1000, initial[3] / 1000],

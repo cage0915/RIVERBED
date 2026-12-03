@@ -116,7 +116,7 @@
       "tags": [
         {
           "name": "乗鞍岳",
-          "region": "japan",
+          "map": "japan",
           "x": 42.95,
           "y": 16.41
         }
@@ -131,19 +131,19 @@
       "tags": [
         {
           "name": "常念岳",
-          "region": "japan",
+          "map": "japan",
           "x": 66.43,
           "y": 29.87
         },
         {
           "name": "横通岳",
-          "region": "japan",
+          "map": "japan",
           "x": 83.49,
           "y": 32.99
         },
         {
           "name": "大天井岳",
-          "region": "japan",
+          "map": "japan",
           "x": 93.83,
           "y": 35.1
         }
@@ -158,7 +158,7 @@
       "tags": [
         {
           "name": "常念岳",
-          "region": "japan",
+          "map": "japan",
           "x": 54.17,
           "y": 28.31
         }
@@ -181,13 +181,13 @@
       "tags": [
         {
           "name": "赤岳",
-          "region": "japan",
+          "map": "japan",
           "x": 45.27,
           "y": 22.72
         },
         {
           "name": "権現岳",
-          "region": "japan",
+          "map": "japan",
           "x": 88.14,
           "y": 26.32
         }
@@ -250,37 +250,37 @@
       "tags": [
         {
           "name": "常念岳",
-          "region": "japan",
+          "map": "japan",
           "x": 30.13,
           "y": 39.64
         },
         {
           "name": "前常念岳",
-          "region": "japan",
+          "map": "japan",
           "x": 24.28,
           "y": 40.36
         },
         {
           "name": "横通岳",
-          "region": "japan",
+          "map": "japan",
           "x": 46.07,
           "y": 39.76
         },
         {
           "name": "東天井岳",
-          "region": "japan",
+          "map": "japan",
           "x": 58.73,
           "y": 40.72
         },
         {
           "name": "大天井岳",
-          "region": "japan",
+          "map": "japan",
           "x": 71.96,
           "y": 40.48
         },
         {
           "name": "有明山",
-          "region": "japan",
+          "map": "japan",
           "x": 96.15,
           "y": 34.95
         }
@@ -295,13 +295,13 @@
       "tags": [
         {
           "name": "常念岳",
-          "region": "japan",
+          "map": "japan",
           "x": 52.88,
           "y": 16.38
         },
         {
           "name": "前常念岳",
-          "region": "japan",
+          "map": "japan",
           "x": 21.55,
           "y": 22.45
         }
@@ -316,19 +316,19 @@
       "tags": [
         {
           "name": "横通岳",
-          "region": "japan",
+          "map": "japan",
           "x": 14.18,
           "y": 21.61
         },
         {
           "name": "東天井岳",
-          "region": "japan",
+          "map": "japan",
           "x": 49.44,
           "y": 24.56
         },
         {
           "name": "大天井岳",
-          "region": "japan",
+          "map": "japan",
           "x": 84.94,
           "y": 24.8
         }
@@ -343,7 +343,7 @@
       "tags": [
         {
           "name": "有明山",
-          "region": "japan",
+          "map": "japan",
           "x": 51.04,
           "y": 10.07
         }
@@ -358,43 +358,43 @@
       "tags": [
         {
           "name": "常念岳",
-          "region": "japan",
+          "map": "japan",
           "x": 55.95,
           "y": 32.48
         },
         {
           "name": "前常念岳",
-          "region": "japan",
+          "map": "japan",
           "x": 52.59,
           "y": 33.67
         },
         {
           "name": "蝶槍",
-          "region": "japan",
+          "map": "japan",
           "x": 31.91,
           "y": 36.78
         },
         {
           "name": "蝶ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 19.05,
           "y": 36.63
         },
         {
           "name": "横通岳",
-          "region": "japan",
+          "map": "japan",
           "x": 73.26,
           "y": 33.15
         },
         {
           "name": "東天井岳",
-          "region": "japan",
+          "map": "japan",
           "x": 83.95,
           "y": 34.19
         },
         {
           "name": "大天井岳",
-          "region": "japan",
+          "map": "japan",
           "x": 93.05,
           "y": 34.04
         }
@@ -409,19 +409,19 @@
       "tags": [
         {
           "name": "蝶槍",
-          "region": "japan",
+          "map": "japan",
           "x": 11.61,
           "y": 15.64
         },
         {
           "name": "前常念岳",
-          "region": "japan",
+          "map": "japan",
           "x": 54.84,
           "y": 7.92
         },
         {
           "name": "常念岳",
-          "region": "japan",
+          "map": "japan",
           "x": 61.96,
           "y": 6.88
         }
@@ -436,13 +436,13 @@
       "tags": [
         {
           "name": "常念岳",
-          "region": "japan",
+          "map": "japan",
           "x": 52.32,
           "y": 14.3
         },
         {
           "name": "前常念岳",
-          "region": "japan",
+          "map": "japan",
           "x": 34.29,
           "y": 19.23
         }

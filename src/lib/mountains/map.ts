@@ -1,4 +1,4 @@
-import mapConfig from "../../map-contexts.json" with { type: "json" };
+import mapConfig from "../../map-regions.json" with { type: "json" };
 
 export const MAP_WORLD_SIZE = 10_000;
 export const MAX_MERCATOR_LATITUDE = 85.05112878;
@@ -39,7 +39,7 @@ export type MapSource = {
     }>;
 };
 
-export type MapContext = {
+export type MapRegion = {
     id: string;
     label: string;
     level: "country" | "admin1" | "region";
@@ -129,12 +129,12 @@ export const MAP_SOURCES = {
     },
 } as const satisfies Record<string, MapSource>;
 
-export const MAP_CONTEXTS = mapConfig.contexts as Record<string, MapContext>;
+export const MAP_REGIONS = mapConfig.regions as Record<string, MapRegion>;
 
-export type MapContextId = string;
+export type MapRegionId = string;
 
-export function isMapContextId(value: string): value is MapContextId {
-    return Object.prototype.hasOwnProperty.call(MAP_CONTEXTS, value);
+export function isMapRegionId(value: string): value is MapRegionId {
+    return Object.prototype.hasOwnProperty.call(MAP_REGIONS, value);
 }
 
 export function projectCoordinates(

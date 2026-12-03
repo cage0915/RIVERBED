@@ -17,12 +17,12 @@ const WORLD_SIZE = 10_000;
 // paints elevation bands without gaps between neighbouring bands.
 const LEVELS = [100, 500, 1000, 2000, 3000];
 // Visvalingam threshold as a multiple of the squared grid cell, so every
-// region is simplified to the same relative detail (0.03 at Taiwan's cell).
+// map is simplified to the same relative detail (0.03 at Taiwan's cell).
 const SIMPLIFICATION_PER_SQUARED_CELL = 12;
 
-// Each region's grid cell is in world units, sized so its grid stays a few
+// Each map's grid cell is in world units, sized so its grid stays a few
 // thousand cells across: about 190 m in Taiwan and 490 m in Japan.
-const REGIONS = {
+const MAPS = {
     taiwan: {
         cellSize: 0.05,
         createSampler: ({ dtm }) => createTaiwanSampler(dtm),
@@ -38,18 +38,18 @@ const option = (name) => {
     const index = args.indexOf(name);
     return index === -1 ? undefined : args[index + 1];
 };
-const regionName = args[0];
-const region = REGIONS[regionName];
+const mapName = args[0];
+const map = MAPS[mapName];
 
-if (!region) {
+if (!map) {
     console.error(
         "Usage: node scripts/generate-mountain-relief-svg.mjs <taiwan|japan> [--dtm <moi-dtm-dir>] [--cache <gsi-tile-cache-dir>]",
     );
     process.exit(1);
 }
 
-const outlinePath = path.join(PROJECT_ROOT, "public/maps", `${regionName}-outline.svg`);
-const outputPath = path.join(PROJECT_ROOT, "public/maps", `${regionName}-relief.svg`);
+const outlinePath = path.join(PROJECT_ROOT, "public/maps", `${mapName}-outline.svg`);
+const outputPath = path.join(PROJECT_ROOT, "public/maps", `${mapName}-relief.svg`);
 
 // Taiwan: MOI 20m DTM (data.gov.tw dataset 35430) in TWD97 TM2, central
 // meridian 121°. The main island and Penghu come as separate rasters; Kinmen
@@ -244,9 +244,9 @@ const land = [...outline.matchAll(/ d="([^"]+)"/g)].flatMap(([, d]) =>
 );
 const landArea = polygonClipping.union(...land.map((polygon) => [polygon]));
 
-const elevation = await region.createSampler({ dtm: option("--dtm"), cache: option("--cache") });
+const elevation = await map.createSampler({ dtm: option("--dtm"), cache: option("--cache") });
 
-const cellSize = region.cellSize;
+const cellSize = map.cellSize;
 const columns = Math.ceil(width / cellSize);
 const rows = Math.ceil(height / cellSize);
 const grid = new Float32Array(columns * rows);

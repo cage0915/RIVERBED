@@ -41,15 +41,15 @@
                 <section class="dev-mountain-section">
                     <div class="dev-mountain-grid dev-mountain-grid--lookup">
                         <label class="dev-mountain-field">
-                            <span>Region</span>
-                            <select id="dev-mountain-region"></select>
+                            <span>Map</span>
+                            <select id="dev-mountain-map-select"></select>
                         </label>
                         <div class="dev-mountain-field">
                             <span>Mountain</span>
-                            <div id="dev-mountain-picker" class="dev-mountain-context-picker">
+                            <div id="dev-mountain-picker" class="dev-mountain-region-picker">
                                 <button
                                     id="dev-mountain-trigger"
-                                    class="dev-mountain-context-trigger"
+                                    class="dev-mountain-region-trigger"
                                     type="button"
                                     aria-haspopup="listbox"
                                     aria-expanded="false"
@@ -58,7 +58,7 @@
                                     <span id="dev-mountain-trigger-label">Choose a mountain</span>
                                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5 5 5-5"></path></svg>
                                 </button>
-                                <div id="dev-mountain-menu" class="dev-mountain-context-menu" role="listbox" hidden></div>
+                                <div id="dev-mountain-menu" class="dev-mountain-region-menu" role="listbox" hidden></div>
                                 <select id="dev-mountain-select" tabindex="-1" aria-hidden="true"></select>
                             </div>
                         </div>
@@ -133,35 +133,35 @@
                         </button>
                     </div>
                     <div class="dev-mountain-field">
-                        <span>Context</span>
-                        <div id="dev-mountain-context-picker" class="dev-mountain-context-picker">
+                        <span>Region</span>
+                        <div id="dev-mountain-region-picker" class="dev-mountain-region-picker">
                             <button
-                                id="dev-mountain-context-trigger"
-                                class="dev-mountain-context-trigger"
+                                id="dev-mountain-region-trigger"
+                                class="dev-mountain-region-trigger"
                                 type="button"
                                 aria-haspopup="listbox"
                                 aria-expanded="false"
-                                aria-controls="dev-mountain-context-menu"
+                                aria-controls="dev-mountain-region-menu"
                             >
-                                <span id="dev-mountain-context-trigger-label">Choose a context</span>
+                                <span id="dev-mountain-region-trigger-label">Choose a region</span>
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5 5 5-5"></path></svg>
                             </button>
-                            <div id="dev-mountain-context-menu" class="dev-mountain-context-menu" role="listbox" hidden></div>
-                            <select id="dev-mountain-context" tabindex="-1" aria-hidden="true"></select>
+                            <div id="dev-mountain-region-menu" class="dev-mountain-region-menu" role="listbox" hidden></div>
+                            <select id="dev-mountain-region" tabindex="-1" aria-hidden="true"></select>
                         </div>
                     </div>
-                    <div class="dev-mountain-context-editor">
-                        <div class="dev-mountain-grid dev-mountain-grid--context">
+                    <div class="dev-mountain-region-editor">
+                        <div class="dev-mountain-grid dev-mountain-grid--region">
                             <label class="dev-mountain-field">
-                                <span>Context ID</span>
-                                <input id="dev-mountain-new-context-id" type="text" placeholder="jp-hakuba-area" pattern="[a-z0-9][a-z0-9-]+" />
+                                <span>Region ID</span>
+                                <input id="dev-mountain-new-region-id" type="text" placeholder="jp-hakuba-area" pattern="[a-z0-9][a-z0-9-]+" />
                             </label>
                             <label class="dev-mountain-field">
                                 <span>Display Name</span>
-                                <input id="dev-mountain-new-context-label" type="text" placeholder="Hakuba Area" />
+                                <input id="dev-mountain-new-region-label" type="text" placeholder="Hakuba Area" />
                             </label>
                             <button
-                                id="dev-mountain-save-context"
+                                id="dev-mountain-save-region"
                                 class="dev-mountain-secondary-button dev-mountain-grid-action"
                                 type="button"
                                 title="Update Range"
@@ -172,8 +172,8 @@
                                 </svg>
                             </button>
                         </div>
-                        <p id="dev-mountain-context-help" class="dev-mountain-help">
-                            Edit the fields and map viewport, then update this context.
+                        <p id="dev-mountain-region-help" class="dev-mountain-help">
+                            Edit the fields and map viewport, then update this region.
                         </p>
                     </div>
                     <label class="dev-mountain-field">
@@ -259,8 +259,8 @@
                             </svg>
                         </div>
                         <div id="dev-mountain-no-map" class="dev-mountain-no-map" hidden>
-                            <strong>No Map Context</strong>
-                            <span>Choose a valid context to restore the location map.</span>
+                            <strong>No Map Region</strong>
+                            <span>Choose a valid region to restore the location map.</span>
                         </div>
                     </div>
 
@@ -532,7 +532,7 @@
 
     .dev-mountain-grid--lookup { grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr) repeat(2, 2.25rem); }
     .dev-mountain-grid--location { grid-template-columns: minmax(0, 0.72fr) repeat(2, minmax(0, 1fr)) repeat(2, 2.25rem); }
-    .dev-mountain-grid--context { grid-template-columns: repeat(2, minmax(0, 1fr)) 2.25rem; }
+    .dev-mountain-grid--region { grid-template-columns: repeat(2, minmax(0, 1fr)) 2.25rem; }
 
     .dev-mountain-field {
         display: flex;
@@ -604,13 +604,13 @@
 
     .dev-mountain-google-button { font-weight: 700; }
 
-    .dev-mountain-context-picker {
+    .dev-mountain-region-picker {
         position: relative;
     }
 
-    .dev-mountain-context-picker > select { display: none; }
+    .dev-mountain-region-picker > select { display: none; }
 
-    .dev-mountain-context-trigger {
+    .dev-mountain-region-trigger {
         display: flex;
         width: 100%;
         min-height: 2.25rem;
@@ -629,17 +629,17 @@
         cursor: pointer;
     }
 
-    .dev-mountain-context-trigger:hover,
-    .dev-mountain-context-trigger[aria-expanded="true"] { border-color: #64748b; }
+    .dev-mountain-region-trigger:hover,
+    .dev-mountain-region-trigger[aria-expanded="true"] { border-color: #64748b; }
 
-    .dev-mountain-context-trigger > span {
+    .dev-mountain-region-trigger > span {
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
     }
 
-    .dev-mountain-context-trigger > svg,
-    .dev-mountain-context-action svg {
+    .dev-mountain-region-trigger > svg,
+    .dev-mountain-region-action svg {
         width: 1rem;
         height: 1rem;
         flex: 0 0 auto;
@@ -650,7 +650,7 @@
         stroke-width: 1.7;
     }
 
-    .dev-mountain-context-menu {
+    .dev-mountain-region-menu {
         position: absolute;
         z-index: 5;
         top: calc(100% + 0.3rem);
@@ -665,19 +665,19 @@
         box-shadow: 0 10px 28px rgb(15 23 42 / 0.16);
     }
 
-    .dev-mountain-context-menu[hidden] { display: none; }
+    .dev-mountain-region-menu[hidden] { display: none; }
 
-    .dev-mountain-context-option {
+    .dev-mountain-region-option {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 2rem;
         align-items: center;
         border-radius: 4px;
     }
 
-    .dev-mountain-context-option:hover,
-    .dev-mountain-context-option:focus-within { background: #f1f5f9; }
+    .dev-mountain-region-option:hover,
+    .dev-mountain-region-option:focus-within { background: #f1f5f9; }
 
-    .dev-mountain-context-choice {
+    .dev-mountain-region-choice {
         min-width: 0;
         padding: 0.48rem 0.55rem;
         overflow: hidden;
@@ -692,7 +692,7 @@
         cursor: pointer;
     }
 
-    .dev-mountain-context-choice[aria-selected="true"] {
+    .dev-mountain-region-choice[aria-selected="true"] {
         color: #0f172a;
         font-weight: 600;
     }
@@ -715,7 +715,7 @@
         stroke-width: 2.2;
     }
 
-    .dev-mountain-context-action {
+    .dev-mountain-region-action {
         display: grid;
         width: 2rem;
         height: 2rem;
@@ -728,10 +728,10 @@
         cursor: pointer;
     }
 
-    .dev-mountain-context-action:hover { background: #e2e8f0; color: #0f172a; }
-    .dev-mountain-context-action:disabled { opacity: 0.5; cursor: wait; }
+    .dev-mountain-region-action:hover { background: #e2e8f0; color: #0f172a; }
+    .dev-mountain-region-action:disabled { opacity: 0.5; cursor: wait; }
 
-    .dev-mountain-context-action--danger:hover {
+    .dev-mountain-region-action--danger:hover {
         background: #fee2e2;
         color: #dc2626;
     }
@@ -753,7 +753,7 @@
         line-height: 1.5;
     }
 
-    .dev-mountain-context-editor { margin-top: 0.75rem; padding: 0.75rem; border-radius: 6px; background: #f8fafc; }
+    .dev-mountain-region-editor { margin-top: 0.75rem; padding: 0.75rem; border-radius: 6px; background: #f8fafc; }
 
     .dev-mountain-check { gap: 0.55rem; margin-top: 0.75rem; color: #334155; font-size: 0.78rem; cursor: pointer; }
     .dev-mountain-check input { width: 1rem; height: 1rem; }
@@ -965,7 +965,7 @@
         .dev-mountain-manager__form-column { border-right: 0; }
         .dev-mountain-grid--lookup,
         .dev-mountain-grid--location,
-        .dev-mountain-grid--context { grid-template-columns: minmax(0, 1fr); }
+        .dev-mountain-grid--region { grid-template-columns: minmax(0, 1fr); }
         .dev-mountain-grid-action { width: 100%; }
     }
     /* Match the page's floating buttons, which sit 1rem from the edge on phones. */
@@ -976,7 +976,7 @@
 
 <script>
     import type { Mountain } from "../lib/mountains/schema";
-    import type { MountainWithRegion } from "../lib/mountains/catalog";
+    import type { MountainWithMap } from "../lib/mountains/catalog";
     import {
         isSameMountain,
         mountainTagHref,
@@ -999,7 +999,7 @@
     import type { MountainLookupCandidate } from "../lib/mountains/wikidata";
     import { installPageLifecycle } from "../lib/client-page-lifecycle";
 
-    type ContextConfig = {
+    type RegionConfig = {
         id: string;
         label: string;
         level: "country" | "admin1" | "region";
@@ -1015,14 +1015,14 @@
         relief?: { asset: string; levels: number[] };
     };
     type ManagerData = {
-        mountains: MountainWithRegion[];
-        regions: { id: string; label: string }[];
-        contexts: Record<string, ContextConfig>;
+        mountains: MountainWithMap[];
+        maps: { id: string; label: string }[];
+        regions: Record<string, RegionConfig>;
         sources: Record<string, SourceConfig>;
     };
     type PreviewMode = "location" | "contour" | "panorama";
 
-    const NEW_CONTEXT_VALUE = "__new_context__";
+    const NEW_REGION_VALUE = "__new_region__";
     /** Map styling shared with MountainMap.astro: boundary width in screen pixels,
         and summit triangle sides as multiples of 1.5% of the view. */
     const BOUNDARY_MIN_PX = 1;
@@ -1094,7 +1094,7 @@
 
         const form = byId<HTMLFormElement>("dev-mountain-form")!;
         const closeButton = byId<HTMLButtonElement>("dev-mountain-close")!;
-        const regionSelect = byId<HTMLSelectElement>("dev-mountain-region")!;
+        const mapSelect = byId<HTMLSelectElement>("dev-mountain-map-select")!;
         const mountainSelect = byId<HTMLSelectElement>("dev-mountain-select")!;
         const mountainPicker = byId<HTMLElement>("dev-mountain-picker")!;
         const mountainTrigger = byId<HTMLButtonElement>("dev-mountain-trigger")!;
@@ -1111,15 +1111,15 @@
         const pasteCoordinatesButton = byId<HTMLButtonElement>("dev-mountain-paste-coordinates")!;
         const refreshLocationButton = byId<HTMLButtonElement>("dev-mountain-refresh-location")!;
         const descriptionInput = byId<HTMLTextAreaElement>("dev-mountain-description")!;
-        const contextSelect = byId<HTMLSelectElement>("dev-mountain-context")!;
-        const contextPicker = byId<HTMLElement>("dev-mountain-context-picker")!;
-        const contextTrigger = byId<HTMLButtonElement>("dev-mountain-context-trigger")!;
-        const contextTriggerLabel = byId<HTMLElement>("dev-mountain-context-trigger-label")!;
-        const contextMenu = byId<HTMLElement>("dev-mountain-context-menu")!;
-        const newContextIdInput = byId<HTMLInputElement>("dev-mountain-new-context-id")!;
-        const newContextLabelInput = byId<HTMLInputElement>("dev-mountain-new-context-label")!;
-        const saveContextButton = byId<HTMLButtonElement>("dev-mountain-save-context")!;
-        const contextHelp = byId<HTMLElement>("dev-mountain-context-help")!;
+        const regionSelect = byId<HTMLSelectElement>("dev-mountain-region")!;
+        const regionPicker = byId<HTMLElement>("dev-mountain-region-picker")!;
+        const regionTrigger = byId<HTMLButtonElement>("dev-mountain-region-trigger")!;
+        const regionTriggerLabel = byId<HTMLElement>("dev-mountain-region-trigger-label")!;
+        const regionMenu = byId<HTMLElement>("dev-mountain-region-menu")!;
+        const newRegionIdInput = byId<HTMLInputElement>("dev-mountain-new-region-id")!;
+        const newRegionLabelInput = byId<HTMLInputElement>("dev-mountain-new-region-label")!;
+        const saveRegionButton = byId<HTMLButtonElement>("dev-mountain-save-region")!;
+        const regionHelp = byId<HTMLElement>("dev-mountain-region-help")!;
         const panoramaEnabled = byId<HTMLInputElement>("dev-mountain-panorama-enabled")!;
         const panoramaFrame = byId<HTMLIFrameElement>("dev-mountain-panorama-preview")!;
         const previewTabs = Array.from(dialog.querySelectorAll<HTMLButtonElement>("[data-preview-tab]"));
@@ -1143,12 +1143,12 @@
         const saveStatus = byId<HTMLElement>("dev-mountain-save-status")!;
 
         let managerData: ManagerData | null = null;
-        let currentMountain: MountainWithRegion | null = null;
+        let currentMountain: MountainWithMap | null = null;
         let currentViewBox: SvgViewBox = [0, 0, 100, 100];
         let initialConstraintViewBox: SvgViewBox = [0, 0, 100, 100];
         let sourceViewBox: SvgViewBox = [0, 0, 100, 100];
-        let lastExistingContextId = "";
-        let isCreatingContext = false;
+        let lastExistingRegionId = "";
+        let isCreatingRegion = false;
         const mapPointers = new Map<number, { x: number; y: number }>();
         let lastPinchDistance: number | null = null;
         let lastPinchCentre: { x: number; y: number } | null = null;
@@ -1163,7 +1163,7 @@
         const backgroundMountain = parseMountainTagPath(location.pathname);
         const isBackgroundMountain = (mountain: MountainRef) =>
             backgroundMountain !== null && isSameMountain(mountain, backgroundMountain);
-        const toRef = ({ region, name }: MountainRef): MountainRef => ({ region, name });
+        const toRef = ({ map, name }: MountainRef): MountainRef => ({ map, name });
 
         const queueMountainNavigation = (mountain: MountainRef) => {
             mountainSelectionChanged = true;
@@ -1176,27 +1176,27 @@
             latitude: numberOrUndefined(latitudeInput) ?? null,
             longitude: numberOrUndefined(longitudeInput) ?? null,
             description: descriptionInput.value.trim(),
-            context: contextSelect.value,
+            region: regionSelect.value,
             panorama: panoramaEnabled.checked,
         });
 
         type MountainFormState = ReturnType<typeof readMountainFormState>;
         type PendingMountainDraft = {
-            region: string;
+            map: string;
             name: string;
             state: MountainFormState;
             forceContour: boolean;
         };
 
         const pendingMountainDrafts = new Map<string, PendingMountainDraft>();
-        const mountainDraftKey = (region: string, name: string) =>
-            `${region}\u0000${name}`;
+        const mountainDraftKey = (map: string, name: string) =>
+            `${map}\u0000${name}`;
         const getMountainFormState = () => JSON.stringify(readMountainFormState());
 
         const updateSaveButtonState = () => {
             if (currentMountain && !isLoadingMountain) {
                 const key = mountainDraftKey(
-                    currentMountain.region,
+                    currentMountain.map,
                     currentMountain.name,
                 );
                 const dirty =
@@ -1204,7 +1204,7 @@
                     getMountainFormState() !== savedMountainFormState;
                 if (dirty) {
                     pendingMountainDrafts.set(key, {
-                        region: currentMountain.region,
+                        map: currentMountain.map,
                         name: currentMountain.name,
                         state: readMountainFormState(),
                         forceContour: contourPreviewNeedsSave,
@@ -1233,7 +1233,7 @@
         };
 
         const preserveManagerState = (
-            contextId: string,
+            regionId: string,
             preserveOtherDrafts = false,
         ) => {
             try {
@@ -1246,13 +1246,13 @@
                     navigationMountain: mountainSelectionChanged && currentMountain
                         ? toRef(currentMountain)
                         : undefined,
-                    contextId,
+                    regionId,
                     previewMode,
                     ...(preserveOtherDrafts
                         ? {
                             pendingDrafts: [...pendingMountainDrafts.values()].filter(
                                 (draft) =>
-                                    draft.region !== currentMountain?.region ||
+                                    draft.map !== currentMountain?.map ||
                                     draft.name !== currentMountain?.name,
                             ),
                         }
@@ -1272,12 +1272,12 @@
             }
         };
 
-        const getContextParts = (contextId = contextSelect.value) => {
+        const getRegionParts = (regionId = regionSelect.value) => {
             if (!managerData) return null;
-            const resolvedContextId = isCreatingContext ? lastExistingContextId : contextId;
-            const context = managerData.contexts[resolvedContextId];
-            const source = context && managerData.sources[context.source];
-            return context && source ? { context, source } : null;
+            const resolvedRegionId = isCreatingRegion ? lastExistingRegionId : regionId;
+            const region = managerData.regions[resolvedRegionId];
+            const source = region && managerData.sources[region.source];
+            return region && source ? { region, source } : null;
         };
 
         const updateMapMarker = () => {
@@ -1337,19 +1337,19 @@
             const peaks = (managerData?.mountains ?? []).filter((mountain) =>
                 mountain.location &&
                 !(currentMountain && isSameMountain(mountain, currentMountain)) &&
-                managerData!.contexts[mountain.location.mapContext]?.source === sourceId);
+                managerData!.regions[mountain.location.region]?.source === sourceId);
             mapPeaks.innerHTML = peaks.map((mountain) => {
                 const point = projectCoordinates(mountain.location!.latitude, mountain.location!.longitude);
                 return `<path class="dev-mountain-map-peak" data-x="${point.x}" data-y="${point.y}"><title>${escapeHtml(mountain.name)}</title></path>`;
             }).join("");
         };
 
-        const renderMapContext = (bounds?: MapBounds) => {
-            const parts = getContextParts();
+        const renderMapRegion = (bounds?: MapBounds) => {
+            const parts = getRegionParts();
             if (!parts) return;
-            const { context, source } = parts;
+            const { region, source } = parts;
             sourceViewBox = [...source.extent];
-            initialConstraintViewBox = boundsToViewBox(bounds ?? context.bounds);
+            initialConstraintViewBox = boundsToViewBox(bounds ?? region.bounds);
             currentViewBox = [...initialConstraintViewBox];
             const featureUses = (className: string) => source.featureIds
                 .map((featureId) => `<use href="${escapeHtml(source.asset)}#${escapeHtml(featureId)}" class="${className}"></use>`)
@@ -1363,7 +1363,7 @@
             ].join("");
             mapShell.toggleAttribute("data-relief", Boolean(relief));
             renderMapPeaks(source.id);
-            mapLabel.textContent = context.label;
+            mapLabel.textContent = region.label;
             mapShell.hidden = false;
             noMapMessage.hidden = true;
             boundsOutput.dataset.available = "true";
@@ -1381,7 +1381,7 @@
         const renderMountainMenu = () => {
             if (!managerData) return;
             mountainMenu.innerHTML = managerData.mountains
-                .filter((mountain) => mountain.region === regionSelect.value)
+                .filter((mountain) => mountain.map === mapSelect.value)
                 .map((mountain) => {
                 const hasCompleteData = Boolean(
                     typeof mountain.elevation === "number" &&
@@ -1389,19 +1389,19 @@
                     mountain.location &&
                     Number.isFinite(mountain.location.latitude) &&
                     Number.isFinite(mountain.location.longitude) &&
-                    managerData!.contexts[mountain.location.mapContext],
+                    managerData!.regions[mountain.location.region],
                 );
                 const check = hasCompleteData
-                    ? `<span class="dev-mountain-complete-check" title="Elevation, coordinates, and Map Context set" aria-label="Elevation, coordinates, and Map Context set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg></span>`
+                    ? `<span class="dev-mountain-complete-check" title="Elevation, coordinates, and Map Region set" aria-label="Elevation, coordinates, and Map Region set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg></span>`
                     : "<span></span>";
-                return `<div class="dev-mountain-context-option"><button class="dev-mountain-context-choice" type="button" role="option" aria-selected="${String(mountainSelect.value === mountain.name)}" data-mountain-name="${escapeHtml(mountain.name)}">${escapeHtml(mountain.name)}</button>${check}</div>`;
+                return `<div class="dev-mountain-region-option"><button class="dev-mountain-region-choice" type="button" role="option" aria-selected="${String(mountainSelect.value === mountain.name)}" data-mountain-name="${escapeHtml(mountain.name)}">${escapeHtml(mountain.name)}</button>${check}</div>`;
             }).join("");
         };
 
         const populateMountainSelect = (preferredName = "") => {
             if (!managerData) return;
             const mountains = managerData.mountains.filter(
-                (mountain) => mountain.region === regionSelect.value,
+                (mountain) => mountain.map === mapSelect.value,
             );
             mountainSelect.innerHTML = mountains
                 .map(
@@ -1415,96 +1415,96 @@
             renderMountainMenu();
         };
 
-        const renderContextMenu = () => {
+        const renderRegionMenu = () => {
             if (!managerData) return;
-            const contexts = Object.values(managerData.contexts)
+            const regions = Object.values(managerData.regions)
                 .sort((left, right) => Number(Boolean(right.protected)) - Number(Boolean(left.protected)) || left.label.localeCompare(right.label));
-            contextMenu.innerHTML = contexts.map((context) => {
-                const action = context.protected
-                    ? `<button class="dev-mountain-context-action" type="button" data-context-action="add" data-context-id="${escapeHtml(context.id)}" title="Create Context from ${escapeHtml(context.label)}" aria-label="Create Context from ${escapeHtml(context.label)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>`
-                    : `<button class="dev-mountain-context-action dev-mountain-context-action--danger" type="button" data-context-action="delete" data-context-id="${escapeHtml(context.id)}" title="Delete ${escapeHtml(context.label)}" aria-label="Delete ${escapeHtml(context.label)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"></path></svg></button>`;
-                return `<div class="dev-mountain-context-option"><button class="dev-mountain-context-choice" type="button" role="option" aria-selected="${String(!isCreatingContext && contextSelect.value === context.id)}" data-context-id="${escapeHtml(context.id)}">${escapeHtml(context.label)} (${escapeHtml(context.id)})</button>${action}</div>`;
+            regionMenu.innerHTML = regions.map((region) => {
+                const action = region.protected
+                    ? `<button class="dev-mountain-region-action" type="button" data-region-action="add" data-region-id="${escapeHtml(region.id)}" title="Create Region from ${escapeHtml(region.label)}" aria-label="Create Region from ${escapeHtml(region.label)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>`
+                    : `<button class="dev-mountain-region-action dev-mountain-region-action--danger" type="button" data-region-action="delete" data-region-id="${escapeHtml(region.id)}" title="Delete ${escapeHtml(region.label)}" aria-label="Delete ${escapeHtml(region.label)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"></path></svg></button>`;
+                return `<div class="dev-mountain-region-option"><button class="dev-mountain-region-choice" type="button" role="option" aria-selected="${String(!isCreatingRegion && regionSelect.value === region.id)}" data-region-id="${escapeHtml(region.id)}">${escapeHtml(region.label)} (${escapeHtml(region.id)})</button>${action}</div>`;
             }).join("");
 
-            if (contextSelect.value && !managerData.contexts[contextSelect.value]) {
-                contextMenu.insertAdjacentHTML(
+            if (regionSelect.value && !managerData.regions[regionSelect.value]) {
+                regionMenu.insertAdjacentHTML(
                     "beforeend",
-                    `<div class="dev-mountain-context-option"><button class="dev-mountain-context-choice" type="button" role="option" aria-selected="true" data-context-id="${escapeHtml(contextSelect.value)}">Missing Context (${escapeHtml(contextSelect.value)})</button><span></span></div>`,
+                    `<div class="dev-mountain-region-option"><button class="dev-mountain-region-choice" type="button" role="option" aria-selected="true" data-region-id="${escapeHtml(regionSelect.value)}">Missing Region (${escapeHtml(regionSelect.value)})</button><span></span></div>`,
                 );
             }
         };
 
-        const updateContextActionButtons = () => {
-            const context = managerData?.contexts[contextSelect.value];
-            const selectedOption = contextSelect.selectedOptions[0]?.textContent;
-            contextTriggerLabel.textContent = isCreatingContext
-                ? `New Context from ${managerData?.contexts[lastExistingContextId]?.label ?? "full map"}`
-                : selectedOption || (context ? `${context.label} (${context.id})` : "Choose a context");
-            renderContextMenu();
+        const updateRegionActionButtons = () => {
+            const region = managerData?.regions[regionSelect.value];
+            const selectedOption = regionSelect.selectedOptions[0]?.textContent;
+            regionTriggerLabel.textContent = isCreatingRegion
+                ? `New Region from ${managerData?.regions[lastExistingRegionId]?.label ?? "full map"}`
+                : selectedOption || (region ? `${region.label} (${region.id})` : "Choose a region");
+            renderRegionMenu();
         };
 
-        const populateContextSelect = () => {
+        const populateRegionSelect = () => {
             if (!managerData) return;
-            const selectedValue = contextSelect.value;
-            contextSelect.innerHTML = Object.values(managerData.contexts)
+            const selectedValue = regionSelect.value;
+            regionSelect.innerHTML = Object.values(managerData.regions)
                 .sort((left, right) => Number(Boolean(right.protected)) - Number(Boolean(left.protected)) || left.label.localeCompare(right.label))
-                .map((context) => `<option value="${escapeHtml(context.id)}">${escapeHtml(context.label)} (${escapeHtml(context.id)})</option>`)
+                .map((region) => `<option value="${escapeHtml(region.id)}">${escapeHtml(region.label)} (${escapeHtml(region.id)})</option>`)
                 .join("");
-            if (managerData.contexts[selectedValue]) {
-                contextSelect.value = selectedValue;
+            if (managerData.regions[selectedValue]) {
+                regionSelect.value = selectedValue;
             }
-            updateContextActionButtons();
+            updateRegionActionButtons();
         };
 
-        const renderMissingContext = (contextId: string) => {
-            if (!contextSelect.querySelector(`option[value="${CSS.escape(contextId)}"]`)) {
-                contextSelect.insertAdjacentHTML(
+        const renderMissingRegion = (regionId: string) => {
+            if (!regionSelect.querySelector(`option[value="${CSS.escape(regionId)}"]`)) {
+                regionSelect.insertAdjacentHTML(
                     "beforeend",
-                    `<option value="${escapeHtml(contextId)}">Missing Context (${escapeHtml(contextId)})</option>`,
+                    `<option value="${escapeHtml(regionId)}">Missing Region (${escapeHtml(regionId)})</option>`,
                 );
             }
-            isCreatingContext = false;
-            contextSelect.value = contextId;
-            newContextIdInput.value = contextId;
-            newContextLabelInput.value = "";
-            saveContextButton.disabled = true;
-            mapLabel.textContent = "No Map Context";
+            isCreatingRegion = false;
+            regionSelect.value = regionId;
+            newRegionIdInput.value = regionId;
+            newRegionLabelInput.value = "";
+            saveRegionButton.disabled = true;
+            mapLabel.textContent = "No Map Region";
             mapShell.hidden = true;
             noMapMessage.hidden = false;
             boundsOutput.textContent = "";
             boundsOutput.dataset.available = "false";
             boundsOutput.dataset.previewVisible = "false";
-            contextHelp.textContent = "This context no longer exists. Choose a valid full or custom context to restore the map.";
-            updateContextActionButtons();
+            regionHelp.textContent = "This region no longer exists. Choose a valid full or custom region to restore the map.";
+            updateRegionActionButtons();
         };
 
-        const loadContextEditor = (contextId: string) => {
+        const loadRegionEditor = (regionId: string) => {
             if (!managerData) return;
-            if (contextId === NEW_CONTEXT_VALUE) {
-                isCreatingContext = true;
-                newContextIdInput.value = "";
-                newContextLabelInput.value = "";
-                saveContextButton.disabled = false;
-                saveContextButton.title = "Save Range as New Context";
-                saveContextButton.setAttribute("aria-label", "Save Range as New Context");
-                contextHelp.textContent = `Enter an ID and name, adjust the map viewport, then save it from ${managerData.contexts[lastExistingContextId]?.label ?? "the full map"}.`;
-                mapLabel.textContent = "New Context";
-                updateContextActionButtons();
+            if (regionId === NEW_REGION_VALUE) {
+                isCreatingRegion = true;
+                newRegionIdInput.value = "";
+                newRegionLabelInput.value = "";
+                saveRegionButton.disabled = false;
+                saveRegionButton.title = "Save Range as New Region";
+                saveRegionButton.setAttribute("aria-label", "Save Range as New Region");
+                regionHelp.textContent = `Enter an ID and name, adjust the map viewport, then save it from ${managerData.regions[lastExistingRegionId]?.label ?? "the full map"}.`;
+                mapLabel.textContent = "New Region";
+                updateRegionActionButtons();
                 return;
             }
-            const parts = getContextParts(contextId);
-            if (!parts) return renderMissingContext(contextId);
-            isCreatingContext = false;
-            lastExistingContextId = contextId;
-            contextSelect.value = contextId;
-            newContextIdInput.value = parts.context.id;
-            newContextLabelInput.value = parts.context.label;
-            saveContextButton.disabled = false;
-            saveContextButton.title = "Update Range";
-            saveContextButton.setAttribute("aria-label", "Update Range");
-            contextHelp.textContent = "Edit the ID, name, or map viewport, then update this context.";
-            renderMapContext();
-            updateContextActionButtons();
+            const parts = getRegionParts(regionId);
+            if (!parts) return renderMissingRegion(regionId);
+            isCreatingRegion = false;
+            lastExistingRegionId = regionId;
+            regionSelect.value = regionId;
+            newRegionIdInput.value = parts.region.id;
+            newRegionLabelInput.value = parts.region.label;
+            saveRegionButton.disabled = false;
+            saveRegionButton.title = "Update Range";
+            saveRegionButton.setAttribute("aria-label", "Update Range");
+            regionHelp.textContent = "Edit the ID, name, or map viewport, then update this region.";
+            renderMapRegion();
+            updateRegionActionButtons();
         };
 
         const pointInsideViewBox = (point: { x: number; y: number }, viewBox: SvgViewBox) =>
@@ -1525,21 +1525,21 @@
             }
 
             const marker = projectCoordinates(latitude, longitude);
-            const wasNewContext = isCreatingContext;
-            let parts = getContextParts();
+            const wasNewRegion = isCreatingRegion;
+            let parts = getRegionParts();
             if (!parts || !pointInsideViewBox(marker, parts.source.extent as SvgViewBox)) {
-                const compatibleContext = managerData && Object.values(managerData.contexts).find((context) => {
-                    const source = managerData!.sources[context.source];
+                const compatibleRegion = managerData && Object.values(managerData.regions).find((region) => {
+                    const source = managerData!.sources[region.source];
                     return source && pointInsideViewBox(marker, source.extent);
                 });
-                if (!compatibleContext) {
+                if (!compatibleRegion) {
                     updateMapMarker();
                     setStatus("No existing map source contains these coordinates", true);
                     return false;
                 }
-                loadContextEditor(compatibleContext.id);
-                if (wasNewContext) loadContextEditor(NEW_CONTEXT_VALUE);
-                parts = getContextParts();
+                loadRegionEditor(compatibleRegion.id);
+                if (wasNewRegion) loadRegionEditor(NEW_REGION_VALUE);
+                parts = getRegionParts();
             }
             if (!parts) return false;
 
@@ -1627,7 +1627,7 @@
                 return;
             }
             const assetUrl = getMountainContourAssetUrl(
-                currentMountain.region,
+                currentMountain.map,
                 currentMountain.name,
             );
             const url = cacheBust
@@ -1662,7 +1662,7 @@
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                        region: currentMountain.region,
+                        map: currentMountain.map,
                         name: currentMountain.name,
                         latitude,
                         longitude,
@@ -1753,7 +1753,7 @@
                 (previewTabs.find(
                     (tab) => tab.getAttribute("aria-selected") === "true",
                 )?.dataset.previewTab as PreviewMode | undefined) ?? "location";
-            regionSelect.value = mountain.region;
+            mapSelect.value = mountain.map;
             populateMountainSelect(mountain.name);
             mountainSelect.value = mountain.name;
             mountainTriggerLabel.textContent = mountain.name;
@@ -1764,21 +1764,21 @@
             descriptionInput.value = mountain.description;
             latitudeInput.value = mountain.location ? String(mountain.location.latitude) : "";
             longitudeInput.value = mountain.location ? String(mountain.location.longitude) : "";
-            const contextId = mountain.location?.mapContext;
+            const regionId = mountain.location?.region;
             panoramaEnabled.checked = mountain.panorama !== false;
             candidatesRoot.innerHTML = "";
             lookupStatus.textContent = "";
             panoramaFrame.removeAttribute("src");
             updatePanoramaVisibility(true);
             refreshContour(false, true);
-            if (contextId && managerData.contexts[contextId]) {
-                loadContextEditor(contextId);
+            if (regionId && managerData.regions[regionId]) {
+                loadRegionEditor(regionId);
             } else {
-                renderMissingContext(contextId || "unassigned");
+                renderMissingRegion(regionId || "unassigned");
             }
             savedMountainFormState = getMountainFormState();
             const pendingDraft = pendingMountainDrafts.get(
-                mountainDraftKey(mountain.region, mountain.name),
+                mountainDraftKey(mountain.map, mountain.name),
             );
             if (pendingDraft) {
                 const { state } = pendingDraft;
@@ -1795,10 +1795,10 @@
                 descriptionInput.value = state.description;
                 panoramaEnabled.checked = state.panorama;
                 updatePanoramaVisibility(true);
-                if (managerData.contexts[state.context]) {
-                    loadContextEditor(state.context);
+                if (managerData.regions[state.region]) {
+                    loadRegionEditor(state.region);
                 } else {
-                    renderMissingContext(state.context || "unassigned");
+                    renderMissingRegion(state.region || "unassigned");
                 }
                 contourPreviewNeedsSave = pendingDraft.forceContour;
                 updateMapMarker();
@@ -1817,16 +1817,16 @@
             const data = await response.json();
             if (!response.ok) throw new Error(data.error || "Unable to load mountain data");
             managerData = data as ManagerData;
-            regionSelect.innerHTML = managerData.regions
+            mapSelect.innerHTML = managerData.maps
                 .map(
-                    (region) =>
-                        `<option value="${escapeHtml(region.id)}">${escapeHtml(region.label)}</option>`,
+                    (map) =>
+                        `<option value="${escapeHtml(map.id)}">${escapeHtml(map.label)}</option>`,
                 )
                 .join("");
             let restoreState: {
                 mountain?: MountainRef;
                 navigationMountain?: MountainRef;
-                contextId?: string;
+                regionId?: string;
                 previewMode?: PreviewMode;
                 pendingDrafts?: PendingMountainDraft[];
             } | null = null;
@@ -1839,14 +1839,14 @@
             }
             if (Array.isArray(restoreState?.pendingDrafts)) {
                 for (const draft of restoreState.pendingDrafts) {
-                    if (!draft?.region || !draft?.name || !draft?.state) continue;
+                    if (!draft?.map || !draft?.name || !draft?.state) continue;
                     pendingMountainDrafts.set(
-                        mountainDraftKey(draft.region, draft.name),
+                        mountainDraftKey(draft.map, draft.name),
                         draft,
                     );
                 }
             }
-            populateContextSelect();
+            populateRegionSelect();
             const restoredMountain = restoreState?.mountain;
             const initialMountain = (restoredMountain
                 ? managerData.mountains.find((mountain) => isSameMountain(mountain, restoredMountain))
@@ -1855,15 +1855,15 @@
                 ?? managerData.mountains.find((mountain) => mountain.location)
                 ?? managerData.mountains[0];
             if (initialMountain) {
-                regionSelect.value = initialMountain.region;
+                mapSelect.value = initialMountain.map;
                 populateMountainSelect(initialMountain.name);
                 loadMountain(initialMountain);
             }
             if (restoreState?.navigationMountain) {
                 queueMountainNavigation(restoreState.navigationMountain);
             }
-            if (restoreState?.contextId && managerData.contexts[restoreState.contextId]) {
-                loadContextEditor(restoreState.contextId);
+            if (restoreState?.regionId && managerData.regions[restoreState.regionId]) {
+                loadRegionEditor(restoreState.regionId);
             }
             if (restoreState?.previewMode) {
                 activatePreview(restoreState.previewMode);
@@ -1871,19 +1871,19 @@
             setStatus("");
         };
 
-        const suggestContext = (latitude: number, longitude: number) => {
+        const suggestRegion = (latitude: number, longitude: number) => {
             if (!managerData) return;
-            const matches = Object.values(managerData.contexts)
-                .filter((context) =>
-                    latitude >= context.bounds.south && latitude <= context.bounds.north &&
-                    longitude >= context.bounds.west && longitude <= context.bounds.east,
+            const matches = Object.values(managerData.regions)
+                .filter((region) =>
+                    latitude >= region.bounds.south && latitude <= region.bounds.north &&
+                    longitude >= region.bounds.west && longitude <= region.bounds.east,
                 )
                 .sort((left, right) => {
                     const leftArea = (left.bounds.east - left.bounds.west) * (left.bounds.north - left.bounds.south);
                     const rightArea = (right.bounds.east - right.bounds.west) * (right.bounds.north - right.bounds.south);
                     return leftArea - rightArea;
                 });
-            if (matches[0]) contextSelect.value = matches[0].id;
+            if (matches[0]) regionSelect.value = matches[0].id;
         };
 
         const renderCandidates = () => {
@@ -1910,8 +1910,8 @@
                     if (candidate.latitude !== null && candidate.longitude !== null) {
                         latitudeInput.value = String(candidate.latitude);
                         longitudeInput.value = String(candidate.longitude);
-                        suggestContext(candidate.latitude, candidate.longitude);
-                        loadContextEditor(contextSelect.value);
+                        suggestRegion(candidate.latitude, candidate.longitude);
+                        loadRegionEditor(regionSelect.value);
                     }
                     updateSaveButtonState();
                     lookupStatus.textContent = `Applied ${candidate.name}. Review the values, then save.`;
@@ -1921,7 +1921,7 @@
             });
         };
 
-        const collectMountainDraft = (mapContext = contextSelect.value): Mountain => {
+        const collectMountainDraft = (region = regionSelect.value): Mountain => {
             if (!currentMountain) throw new Error("No mountain selected");
             const elevation = normalizeNumberInput(elevationInput, 0);
             const latitude = normalizeNumberInput(latitudeInput, 6);
@@ -1945,7 +1945,7 @@
                 mountain.location = {
                     latitude,
                     longitude,
-                    mapContext,
+                    region,
                 };
             }
             mountain.panorama = panoramaEnabled.checked;
@@ -1953,7 +1953,7 @@
         };
 
         const buildMountainDraftFromState = (
-            baseMountain: MountainWithRegion,
+            baseMountain: MountainWithMap,
             state: MountainFormState,
         ): Mountain => {
             if ((state.latitude === null) !== (state.longitude === null)) {
@@ -1962,9 +1962,9 @@
             if (
                 state.latitude !== null &&
                 state.longitude !== null &&
-                !managerData?.contexts[state.context]
+                !managerData?.regions[state.region]
             ) {
-                throw new Error(`${baseMountain.name}: choose a valid map context`);
+                throw new Error(`${baseMountain.name}: choose a valid map region`);
             }
             const mountain: Mountain = {
                 name: baseMountain.name,
@@ -1985,7 +1985,7 @@
                 mountain.location = {
                     latitude: roundNumber(state.latitude, 6),
                     longitude: roundNumber(state.longitude, 6),
-                    mapContext: state.context,
+                    region: state.region,
                 };
             }
             return mountain;
@@ -2084,7 +2084,7 @@
 
         mountainSelect.addEventListener("change", async () => {
             const mountainName = mountainSelect.value;
-            const selected = { region: regionSelect.value, name: mountainName };
+            const selected = { map: mapSelect.value, name: mountainName };
             loadMountain(selected);
             queueMountainNavigation(selected);
             const copyMountainName = navigator.clipboard?.writeText
@@ -2105,11 +2105,11 @@
             );
         });
 
-        regionSelect.addEventListener("change", () => {
+        mapSelect.addEventListener("change", () => {
             populateMountainSelect();
             const nextMountain = managerData?.mountains.find(
                 (mountain) =>
-                    mountain.region === regionSelect.value &&
+                    mountain.map === mapSelect.value &&
                     mountain.name === mountainSelect.value,
             );
             if (nextMountain) {
@@ -2198,193 +2198,193 @@
 
                 latitudeInput.value = String(coordinates.latitude);
                 longitudeInput.value = String(coordinates.longitude);
-                suggestContext(coordinates.latitude, coordinates.longitude);
-                loadContextEditor(contextSelect.value);
+                suggestRegion(coordinates.latitude, coordinates.longitude);
+                loadRegionEditor(regionSelect.value);
                 updateSaveButtonState();
                 setStatus("Coordinates pasted. Changes are not saved yet.");
             } catch {
                 setStatus("Unable to read the clipboard. Allow clipboard access and try again.", true);
             }
         });
-        newContextLabelInput.addEventListener("input", () => {
-            mapLabel.textContent = newContextLabelInput.value.trim() ||
-                (isCreatingContext ? "New Context" : "Untitled Context");
+        newRegionLabelInput.addEventListener("input", () => {
+            mapLabel.textContent = newRegionLabelInput.value.trim() ||
+                (isCreatingRegion ? "New Region" : "Untitled Region");
         });
 
-        const closeContextMenu = (restoreFocus = false) => {
-            contextMenu.hidden = true;
-            contextTrigger.setAttribute("aria-expanded", "false");
-            if (restoreFocus) contextTrigger.focus();
+        const closeRegionMenu = (restoreFocus = false) => {
+            regionMenu.hidden = true;
+            regionTrigger.setAttribute("aria-expanded", "false");
+            if (restoreFocus) regionTrigger.focus();
         };
 
-        const startAddingContext = (contextId: string) => {
-            const baseContext = managerData?.contexts[contextId];
-            if (!baseContext?.protected) return;
-            contextSelect.value = baseContext.id;
-            lastExistingContextId = baseContext.id;
-            loadContextEditor(NEW_CONTEXT_VALUE);
-            closeContextMenu();
-            setStatus(`Creating a new context from ${baseContext.label}. Changes are not saved yet.`);
+        const startAddingRegion = (regionId: string) => {
+            const baseRegion = managerData?.regions[regionId];
+            if (!baseRegion?.protected) return;
+            regionSelect.value = baseRegion.id;
+            lastExistingRegionId = baseRegion.id;
+            loadRegionEditor(NEW_REGION_VALUE);
+            closeRegionMenu();
+            setStatus(`Creating a new region from ${baseRegion.label}. Changes are not saved yet.`);
         };
 
-        const deleteContext = async (contextId: string, actionButton: HTMLButtonElement) => {
+        const deleteRegion = async (regionId: string, actionButton: HTMLButtonElement) => {
             if (!managerData) return;
-            const context = managerData.contexts[contextId];
-            if (!context || context.protected) return;
+            const region = managerData.regions[regionId];
+            if (!region || region.protected) return;
             const affectedMountains = managerData.mountains.filter(
-                (mountain) => mountain.location?.mapContext === contextId,
+                (mountain) => mountain.location?.region === regionId,
             );
             const affectedMessage = affectedMountains.length
-                ? `${affectedMountains.length} mountain${affectedMountains.length === 1 ? "" : "s"} currently reference this context. Their coordinates will remain, but their Location maps will be hidden until another context is assigned.`
-                : "No mountains currently reference this context.";
+                ? `${affectedMountains.length} mountain${affectedMountains.length === 1 ? "" : "s"} currently reference this region. Their coordinates will remain, but their Location maps will be hidden until another region is assigned.`
+                : "No mountains currently reference this region.";
             const confirmed = window.confirm(
-                `Delete "${context.label}" (${context.id})?\n\n${affectedMessage}\n\nThis writes map-contexts.json immediately and cannot be undone from DevTool.`,
+                `Delete "${region.label}" (${region.id})?\n\n${affectedMessage}\n\nThis writes map-regions.json immediately and cannot be undone from DevTool.`,
             );
             if (!confirmed) {
-                setStatus("Context deletion cancelled.");
+                setStatus("Region deletion cancelled.");
                 return;
             }
 
             actionButton.disabled = true;
             try {
-                const response = await fetch("/api/mountain-contexts", {
+                const response = await fetch("/api/mountain-regions", {
                     method: "DELETE",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ id: contextId }),
+                    body: JSON.stringify({ id: regionId }),
                 });
                 const data = await response.json();
-                if (!response.ok) throw new Error(data.error || "Unable to delete context");
-                delete managerData.contexts[contextId];
-                populateContextSelect();
-                renderMissingContext(contextId);
-                setStatus(`Deleted ${context.label}. ${Number(data.affectedCount) || 0} mountain reference${Number(data.affectedCount) === 1 ? "" : "s"} now have no map context.`);
+                if (!response.ok) throw new Error(data.error || "Unable to delete region");
+                delete managerData.regions[regionId];
+                populateRegionSelect();
+                renderMissingRegion(regionId);
+                setStatus(`Deleted ${region.label}. ${Number(data.affectedCount) || 0} mountain reference${Number(data.affectedCount) === 1 ? "" : "s"} now have no map region.`);
             } catch (error) {
-                setStatus(error instanceof Error ? error.message : "Unable to delete context", true);
+                setStatus(error instanceof Error ? error.message : "Unable to delete region", true);
             } finally {
                 actionButton.disabled = false;
             }
         };
 
-        contextTrigger.addEventListener("click", () => {
-            const willOpen = contextMenu.hidden;
-            contextMenu.hidden = !willOpen;
-            contextTrigger.setAttribute("aria-expanded", String(willOpen));
+        regionTrigger.addEventListener("click", () => {
+            const willOpen = regionMenu.hidden;
+            regionMenu.hidden = !willOpen;
+            regionTrigger.setAttribute("aria-expanded", String(willOpen));
             if (willOpen) {
-                renderContextMenu();
-                contextMenu.querySelector<HTMLButtonElement>('[aria-selected="true"]')?.focus();
+                renderRegionMenu();
+                regionMenu.querySelector<HTMLButtonElement>('[aria-selected="true"]')?.focus();
             }
         });
 
-        contextMenu.addEventListener("click", (event) => {
-            const target = (event.target as Element).closest<HTMLButtonElement>("button[data-context-id]");
+        regionMenu.addEventListener("click", (event) => {
+            const target = (event.target as Element).closest<HTMLButtonElement>("button[data-region-id]");
             if (!target) return;
-            const contextId = target.dataset.contextId;
-            if (!contextId) return;
-            if (target.dataset.contextAction === "add") {
-                startAddingContext(contextId);
+            const regionId = target.dataset.regionId;
+            if (!regionId) return;
+            if (target.dataset.regionAction === "add") {
+                startAddingRegion(regionId);
                 return;
             }
-            if (target.dataset.contextAction === "delete") {
-                closeContextMenu();
-                void deleteContext(contextId, target);
+            if (target.dataset.regionAction === "delete") {
+                closeRegionMenu();
+                void deleteRegion(regionId, target);
                 return;
             }
-            contextSelect.value = contextId;
-            loadContextEditor(contextId);
+            regionSelect.value = regionId;
+            loadRegionEditor(regionId);
             updateSaveButtonState();
-            closeContextMenu(true);
+            closeRegionMenu(true);
         });
 
-        contextPicker.addEventListener("keydown", (event) => {
-            if (event.key !== "Escape" || contextMenu.hidden) return;
+        regionPicker.addEventListener("keydown", (event) => {
+            if (event.key !== "Escape" || regionMenu.hidden) return;
             event.preventDefault();
-            closeContextMenu(true);
+            closeRegionMenu(true);
         });
 
         document.addEventListener("click", (event) => {
-            if (!contextMenu.hidden && !contextPicker.contains(event.target as Node)) closeContextMenu();
+            if (!regionMenu.hidden && !regionPicker.contains(event.target as Node)) closeRegionMenu();
         });
 
-        saveContextButton.addEventListener("click", async () => {
-            const id = newContextIdInput.value.trim();
-            const label = newContextLabelInput.value.trim();
-            if (!id || !label) return setStatus("Enter a Context ID and display name", true);
-            const isNewContext = isCreatingContext;
-            if (isNewContext && !lastExistingContextId) {
-                return setStatus("Select an existing context before creating the first new context", true);
+        saveRegionButton.addEventListener("click", async () => {
+            const id = newRegionIdInput.value.trim();
+            const label = newRegionLabelInput.value.trim();
+            if (!id || !label) return setStatus("Enter a Region ID and display name", true);
+            const isNewRegion = isCreatingRegion;
+            if (isNewRegion && !lastExistingRegionId) {
+                return setStatus("Select an existing region before creating the first new region", true);
             }
-            if (!isNewContext) {
-                const idChangeNotice = id !== lastExistingContextId
-                    ? `\n\nThe Context ID will change from "${lastExistingContextId}" to "${id}", and all mountain references will be migrated.`
+            if (!isNewRegion) {
+                const idChangeNotice = id !== lastExistingRegionId
+                    ? `\n\nThe Region ID will change from "${lastExistingRegionId}" to "${id}", and all mountain references will be migrated.`
                     : "";
                 const confirmed = window.confirm(
-                    `Update the range for "${label}"?\n\nThis writes map-contexts.json immediately and also saves the current mountain draft.${idChangeNotice}`,
+                    `Update the range for "${label}"?\n\nThis writes map-regions.json immediately and also saves the current mountain draft.${idChangeNotice}`,
                 );
                 if (!confirmed) {
-                    setStatus("Context update cancelled.");
+                    setStatus("Region update cancelled.");
                     return;
                 }
             }
-            saveContextButton.disabled = true;
+            saveRegionButton.disabled = true;
             preserveManagerState(id, true);
             try {
-                const originalContextId = lastExistingContextId;
+                const originalRegionId = lastExistingRegionId;
                 const mountain = collectMountainDraft(id);
-                const response = await fetch("/api/mountain-contexts", {
-                    method: isNewContext ? "POST" : "PUT",
+                const response = await fetch("/api/mountain-regions", {
+                    method: isNewRegion ? "POST" : "PUT",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
                         id,
                         label,
-                        ...(isNewContext
-                            ? { baseContextId: originalContextId }
-                            : { originalId: originalContextId }),
+                        ...(isNewRegion
+                            ? { baseRegionId: originalRegionId }
+                            : { originalId: originalRegionId }),
                         bounds: viewBoxToBounds(currentViewBox),
                         ...(mountain.location
                             ? {
                                 originalName: currentMountain?.name,
-                                region: currentMountain?.region,
+                                map: currentMountain?.map,
                                 mountain,
                             }
                             : {}),
                     }),
                 });
                 const data = await response.json();
-                if (!response.ok) throw new Error(data.error || "Unable to save context");
+                if (!response.ok) throw new Error(data.error || "Unable to save region");
                 if (managerData) {
-                    if (!isNewContext && id !== originalContextId) {
-                        delete managerData.contexts[originalContextId];
+                    if (!isNewRegion && id !== originalRegionId) {
+                        delete managerData.regions[originalRegionId];
                         for (const entry of managerData.mountains) {
-                            if (entry.location?.mapContext !== originalContextId) continue;
-                            entry.location.mapContext = id;
+                            if (entry.location?.region !== originalRegionId) continue;
+                            entry.location.region = id;
                             delete entry.location.initialBounds;
                         }
                     }
-                    managerData.contexts[id] = data.context;
+                    managerData.regions[id] = data.region;
                     if (data.mountain) {
-                        const savedMountain = data.mountain as MountainWithRegion;
+                        const savedMountain = data.mountain as MountainWithMap;
                         const mountainIndex = managerData.mountains.findIndex(
                             (entry) => isSameMountain(entry, savedMountain),
                         );
                         if (mountainIndex >= 0) managerData.mountains[mountainIndex] = savedMountain;
                         currentMountain = savedMountain;
                     }
-                    lastExistingContextId = id;
-                    populateContextSelect();
-                    loadContextEditor(id);
+                    lastExistingRegionId = id;
+                    populateRegionSelect();
+                    loadRegionEditor(id);
                     savedMountainFormState = getMountainFormState();
                     updateSaveButtonState();
                 }
                 const affected = Number(data.affectedMountains) || 0;
-                setStatus(isNewContext
+                setStatus(isNewRegion
                     ? `Created ${label}${data.mountain ? " and saved the current mountain" : ""}.`
                     : `Updated ${label}${affected ? ` and migrated ${affected} mountain reference${affected === 1 ? "" : "s"}` : ""}.`);
                 window.setTimeout(clearPreservedManagerState, 2000);
             } catch (error) {
                 clearPreservedManagerState();
-                setStatus(error instanceof Error ? error.message : "Unable to save context", true);
+                setStatus(error instanceof Error ? error.message : "Unable to save region", true);
             } finally {
-                saveContextButton.disabled = false;
+                saveRegionButton.disabled = false;
             }
         });
 
@@ -2507,8 +2507,8 @@
 
         const saveMountain = async () => {
             if (!currentMountain || !managerData) return;
-            if (isCreatingContext) {
-                return setStatus("Save the new context before saving mountain data", true);
+            if (isCreatingRegion) {
+                return setStatus("Save the new region before saving mountain data", true);
             }
             updateSaveButtonState();
             if (!pendingMountainDrafts.size) {
@@ -2516,7 +2516,7 @@
             }
             let changes: Array<{
                 originalName: string;
-                region: string;
+                map: string;
                 mountain: Mountain;
                 forceContour: boolean;
             }>;
@@ -2524,7 +2524,7 @@
                 changes = [...pendingMountainDrafts.values()].map((pending) => {
                     const baseMountain = managerData!.mountains.find(
                         (entry) =>
-                            entry.region === pending.region &&
+                            entry.map === pending.map &&
                             entry.name === pending.name,
                     );
                     if (!baseMountain) {
@@ -2539,7 +2539,7 @@
                         baseMountain.location?.longitude !== mountain.location?.longitude;
                     return {
                         originalName: baseMountain.name,
-                        region: baseMountain.region,
+                        map: baseMountain.map,
                         mountain,
                         forceContour: pending.forceContour || coordinatesChanged,
                     };
@@ -2553,7 +2553,7 @@
 
             saveButton.disabled = true;
             refreshLocationButton.disabled = true;
-            preserveManagerState(contextSelect.value);
+            preserveManagerState(regionSelect.value);
             setStatus(`Saving ${changes.length} mountain${changes.length === 1 ? "" : "s"}…`);
             let saveSucceeded = false;
             try {
@@ -2564,11 +2564,11 @@
                 });
                 const data = await response.json();
                 if (!response.ok) throw new Error(data.error || "Save failed");
-                const savedMountains = data.mountains as MountainWithRegion[];
+                const savedMountains = data.mountains as MountainWithMap[];
                 for (const savedMountain of savedMountains) {
                     const index = managerData.mountains.findIndex(
                         (entry) =>
-                            entry.region === savedMountain.region &&
+                            entry.map === savedMountain.map &&
                             entry.name === savedMountain.name,
                     );
                     if (index >= 0) managerData.mountains[index] = savedMountain;

@@ -30,7 +30,7 @@ const option = (name) => {
   return index === -1 ? undefined : args[index + 1];
 };
 
-const selectedRegion = option("--region");
+const selectedMap = option("--map");
 const selectedMountain = option("--mountain");
 const overrideLatitude = option("--latitude");
 const overrideLongitude = option("--longitude");
@@ -733,8 +733,8 @@ async function sampleJapan({ latitude, longitude }) {
   };
 }
 
-async function loadMountains(region) {
-  const filePath = path.join(PROJECT_ROOT, "src/mountains", `${region}.json`);
+async function loadMountains(map) {
+  const filePath = path.join(PROJECT_ROOT, "src/mountains", `${map}.json`);
   const mountains = JSON.parse(await fs.readFile(filePath, "utf8"));
   return mountains
     .filter(
@@ -752,22 +752,22 @@ async function loadMountains(region) {
 }
 
 async function main() {
-  const regions = selectedRegion ? [selectedRegion] : ["taiwan", "japan"];
-  const taiwanSampler = regions.includes("taiwan")
+  const maps = selectedMap ? [selectedMap] : ["taiwan", "japan"];
+  const taiwanSampler = maps.includes("taiwan")
     ? await createTaiwanSampler(taiwanDemPath)
     : null;
   let generated = 0;
 
-  for (const region of regions) {
-    if (region !== "taiwan" && region !== "japan") {
-      throw new Error(`Unsupported contour region: ${region}`);
+  for (const map of maps) {
+    if (map !== "taiwan" && map !== "japan") {
+      throw new Error(`Unsupported contour map: ${map}`);
     }
-    const mountains = await loadMountains(region);
-    const outputDirectory = path.join(outputRoot, region);
+    const mountains = await loadMountains(map);
+    const outputDirectory = path.join(outputRoot, map);
     await fs.mkdir(outputDirectory, { recursive: true });
     for (const mountain of mountains) {
       const sample =
-        region === "taiwan"
+        map === "taiwan"
           ? await taiwanSampler(mountain.location)
           : await sampleJapan(mountain.location);
       const workingGrid = sample.isWorkingGrid
@@ -807,7 +807,7 @@ async function main() {
         svg,
       );
       generated += 1;
-      process.stdout.write(`Generated ${region}/${mountain.name}\n`);
+      process.stdout.write(`Generated ${map}/${mountain.name}\n`);
     }
 
     if (!selectedMountain) {

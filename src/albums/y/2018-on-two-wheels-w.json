@@ -860,13 +860,13 @@
       "tags": [
         {
           "name": "大母母山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 25.97,
           "y": 40.3
         },
         {
           "name": "麻留賀山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 44.89,
           "y": 36.01
         }
@@ -905,13 +905,13 @@
       "tags": [
         {
           "name": "大母母山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 37.36,
           "y": 39.03
         },
         {
           "name": "麻留賀山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 45.92,
           "y": 37.44
         }
@@ -926,13 +926,13 @@
       "tags": [
         {
           "name": "大母母山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 33.28,
           "y": 39.22
         },
         {
           "name": "麻留賀山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 41.84,
           "y": 38.08
         }
@@ -971,13 +971,13 @@
       "tags": [
         {
           "name": "大母母山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 36.39,
           "y": 19.84
         },
         {
           "name": "麻留賀山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 47.88,
           "y": 15.82
         }

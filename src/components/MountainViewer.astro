@@ -3,16 +3,16 @@ import MountainMap from "./MountainMap.astro";
 import { buildPeakFinderEmbedUrl } from "../lib/mountains/panorama";
 import { getMountainContourAssetUrl } from "../lib/mountains/contours";
 import {
-    MAP_CONTEXTS,
+    MAP_REGIONS,
     MAP_SOURCES,
     type MapBounds,
-    type MapContextId,
+    type MapRegionId,
 } from "../lib/mountains/map";
 
 interface Props {
     latitude: number;
     longitude: number;
-    contextId: MapContextId;
+    regionId: MapRegionId;
     mountainName: string;
     elevation: number | null;
     panorama?: boolean;
@@ -23,7 +23,7 @@ interface Props {
 const {
     latitude,
     longitude,
-    contextId,
+    regionId,
     mountainName,
     elevation,
     panorama,
@@ -39,7 +39,7 @@ const panoramaUrl = hasPanorama
           elevation,
       })
     : null;
-const viewerId = `mountain-viewer-${contextId}`;
+const viewerId = `mountain-viewer-${regionId}`;
 const locationTabId = `${viewerId}-location-tab`;
 const locationPanelId = `${viewerId}-location-panel`;
 const panoramaTabId = `${viewerId}-panorama-tab`;
@@ -47,10 +47,10 @@ const panoramaPanelId = `${viewerId}-panorama-panel`;
 const contourTabId = `${viewerId}-contour-tab`;
 const contourPanelId = `${viewerId}-contour-panel`;
 const contourUrl = getMountainContourAssetUrl(
-    MAP_CONTEXTS[contextId].source,
+    MAP_REGIONS[regionId].source,
     mountainName,
 );
-const contourSource = MAP_SOURCES[MAP_CONTEXTS[contextId].source].elevation;
+const contourSource = MAP_SOURCES[MAP_REGIONS[regionId].source].elevation;
 ---
 
 <section
@@ -115,7 +115,7 @@ const contourSource = MAP_SOURCES[MAP_CONTEXTS[contextId].source].elevation;
         <MountainMap
             latitude={latitude}
             longitude={longitude}
-            contextId={contextId}
+            regionId={regionId}
             mountainName={mountainName}
             initialBounds={initialBounds}
         />

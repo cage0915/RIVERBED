@@ -111,7 +111,7 @@
       "tags": [
         {
           "name": "北葛岳",
-          "region": "japan",
+          "map": "japan",
           "x": 54.49,
           "y": 17.13
         }
@@ -126,7 +126,7 @@
       "tags": [
         {
           "name": "餓鬼岳",
-          "region": "japan",
+          "map": "japan",
           "x": 50.24,
           "y": 20.61
         }
@@ -141,13 +141,13 @@
       "tags": [
         {
           "name": "鹿島槍ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 69.47,
           "y": 24.4
         },
         {
           "name": "爺ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 32.13,
           "y": 18.27
         }
@@ -162,13 +162,13 @@
       "tags": [
         {
           "name": "鹿島槍ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 76.2,
           "y": 29.63
         },
         {
           "name": "爺ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 21.15,
           "y": 22.54
         }
@@ -183,7 +183,7 @@
       "tags": [
         {
           "name": "爺ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 42.31,
           "y": 11
         }
@@ -198,7 +198,7 @@
       "tags": [
         {
           "name": "鹿島槍ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 53.29,
           "y": 18.87
         }
@@ -213,7 +213,7 @@
       "tags": [
         {
           "name": "蓮華岳",
-          "region": "japan",
+          "map": "japan",
           "x": 50.96,
           "y": 11.66
         }
@@ -228,13 +228,13 @@
       "tags": [
         {
           "name": "蓮華岳",
-          "region": "japan",
+          "map": "japan",
           "x": 70.27,
           "y": 17.79
         },
         {
           "name": "北葛岳",
-          "region": "japan",
+          "map": "japan",
           "x": 29.65,
           "y": 24.16
         }
@@ -249,7 +249,7 @@
       "tags": [
         {
           "name": "北葛岳",
-          "region": "japan",
+          "map": "japan",
           "x": 50.24,
           "y": 12.86
         }
@@ -264,7 +264,7 @@
       "tags": [
         {
           "name": "蓮華岳",
-          "region": "japan",
+          "map": "japan",
           "x": 52.08,
           "y": 15.02
         }
@@ -279,25 +279,25 @@
       "tags": [
         {
           "name": "北葛岳",
-          "region": "japan",
+          "map": "japan",
           "x": 6.25,
           "y": 37.99
         },
         {
           "name": "蓮華岳",
-          "region": "japan",
+          "map": "japan",
           "x": 18.91,
           "y": 32.75
         },
         {
           "name": "爺ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 60.34,
           "y": 35.71
         },
         {
           "name": "鹿島槍ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 76.2,
           "y": 38.22
         }
@@ -336,7 +336,7 @@
       "tags": [
         {
           "name": "爺ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 50,
           "y": 29.71
         }
@@ -351,7 +351,7 @@
       "tags": [
         {
           "name": "爺ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 50.48,
           "y": 19.92
         }
@@ -390,7 +390,7 @@
       "tags": [
         {
           "name": "鹿島槍ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 54.89,
           "y": 16.51
         }
@@ -405,7 +405,7 @@
       "tags": [
         {
           "name": "爺ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 51.6,
           "y": 29.43
         }
@@ -420,19 +420,19 @@
       "tags": [
         {
           "name": "白馬鑓ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 49.84,
           "y": 41.51
         },
         {
           "name": "杓子岳",
-          "region": "japan",
+          "map": "japan",
           "x": 69.71,
           "y": 48.6
         },
         {
           "name": "白馬岳",
-          "region": "japan",
+          "map": "japan",
           "x": 89.26,
           "y": 48.48
         }
@@ -447,7 +447,7 @@
       "tags": [
         {
           "name": "鹿島槍ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 49.6,
           "y": 11.52
         }

@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { parseMountainRegionSource } from "./source.ts";
+import { parseMountainMapSource } from "./source.ts";
 
-const contexts = new Set(["tw-mainland"]);
+const regions = new Set(["tw-mainland"]);
 
-test("parses a valid Mountain region source", () => {
+test("parses a valid Mountain map source", () => {
     assert.deepEqual(
-        parseMountainRegionSource(
+        parseMountainMapSource(
             [{ name: "山", elevation: null, description: "" }],
             "/src/mountains/taiwan.json",
-            contexts,
+            regions,
         ),
         [{ name: "山", elevation: null, description: "" }],
     );
@@ -19,13 +19,13 @@ test("parses a valid Mountain region source", () => {
 test("source errors identify path and array index", () => {
     assert.throws(
         () =>
-            parseMountainRegionSource(
+            parseMountainMapSource(
                 [
                     { name: "山一", elevation: null, description: "" },
                     { name: "山二", elevation: "bad", description: "" },
                 ],
                 "/src/mountains/taiwan.json",
-                contexts,
+                regions,
             ),
         /Invalid Mountain source \/src\/mountains\/taiwan\.json.*Mountain entry 1.*elevation/is,
     );

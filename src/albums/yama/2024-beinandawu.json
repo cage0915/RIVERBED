@@ -121,13 +121,13 @@
       "tags": [
         {
           "name": "北大武山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 35.9,
           "y": 36.66
         },
         {
           "name": "南大武山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 65.3,
           "y": 36.42
         }
@@ -174,7 +174,7 @@
       "tags": [
         {
           "name": "北大武山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 48.48,
           "y": 21.78
         }
@@ -189,7 +189,7 @@
       "tags": [
         {
           "name": "北大武山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 49.76,
           "y": 16.43
         }
@@ -220,7 +220,7 @@
       "tags": [
         {
           "name": "霧頭山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 38.46,
           "y": 27.36
         }
@@ -259,7 +259,7 @@
       "tags": [
         {
           "name": "北大武山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 26.92,
           "y": 15.22
         }

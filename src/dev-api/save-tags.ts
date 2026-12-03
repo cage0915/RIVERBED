@@ -10,10 +10,10 @@ import {
     replaceAlbumPhotoTags,
 } from '../lib/albums/manifest-files';
 import {
-    isMountainRegion,
-    readAllMountainRegions,
-    readMountainRegion,
-    writeMountainRegion,
+    isMountainMap,
+    readAllMountainMaps,
+    readMountainMap,
+    writeMountainMap,
 } from '../lib/mountains/files';
 import { isSameMountain } from '../lib/mountains/ref';
 import { json } from './_http';
@@ -47,13 +47,13 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     const newlyTagged = findNewlyTaggedMountains(previousTagMap, normalizedTagMap);
-    const invalidRegions = newlyTagged.filter((mountain) => !isMountainRegion(mountain.region));
-    if (invalidRegions.length > 0) {
+    const invalidMaps = newlyTagged.filter((mountain) => !isMountainMap(mountain.map));
+    if (invalidMaps.length > 0) {
         return json({
-            error: `Choose a region for: ${invalidRegions.map((mountain) => mountain.name).join(', ')}`,
+            error: `Choose a map for: ${invalidMaps.map((mountain) => mountain.name).join(', ')}`,
         }, 400);
     }
-    const allMountains = await readAllMountainRegions();
+    const allMountains = await readAllMountainMaps();
     const newMountains = newlyTagged.filter(
         (tagged) => !allMountains.some((mountain) => isSameMountain(mountain, tagged)),
     );
@@ -64,14 +64,14 @@ export const POST: APIRoute = async ({ request }) => {
         return json({ error: error instanceof Error ? error.message : 'Unable to save Album tags' }, 400);
     }
 
-    for (const region of new Set(newMountains.map((mountain) => mountain.region))) {
-        const mountains = await readMountainRegion(region);
+    for (const map of new Set(newMountains.map((mountain) => mountain.map))) {
+        const mountains = await readMountainMap(map);
         mountains.push(
             ...newMountains
-                .filter((mountain) => mountain.region === region)
+                .filter((mountain) => mountain.map === map)
                 .map(({ name }) => ({ name, elevation: null, description: '' })),
         );
-        await writeMountainRegion(region, mountains);
+        await writeMountainMap(map, mountains);
     }
 
     return json({ success: true });

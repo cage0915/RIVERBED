@@ -135,7 +135,7 @@
       "tags": [
         {
           "name": "龜山島",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 49.76,
           "y": 42.2
         }
@@ -230,7 +230,7 @@
       "tags": [
         {
           "name": "龜山島",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 48.75,
           "y": 41.25
         }

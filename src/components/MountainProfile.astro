@@ -1,7 +1,7 @@
 ---
 import MountainViewer from "./MountainViewer.astro";
 import RichText from "./RichText.astro";
-import { isMapContextId } from "../lib/mountains/map";
+import { isMapRegionId } from "../lib/mountains/map";
 import type { Mountain } from "../lib/mountains/schema";
 import { resolveFeatureFlag } from "../lib/feature-flags";
 
@@ -27,7 +27,7 @@ const hasValidCoordinates =
 const hasMap =
     hasValidCoordinates &&
     location !== undefined &&
-    isMapContextId(location.mapContext);
+    isMapRegionId(location.region);
 ---
 
 <section
@@ -65,11 +65,11 @@ const hasMap =
         )}
     </div>
 
-    {hasMap && location && isMapContextId(location.mapContext) && (
+    {hasMap && location && isMapRegionId(location.region) && (
         <MountainViewer
             latitude={location.latitude}
             longitude={location.longitude}
-            contextId={location.mapContext}
+            regionId={location.region}
             mountainName={mountain.name}
             elevation={mountain.elevation}
             panorama={mountain.panorama}

@@ -455,7 +455,7 @@
       "tags": [
         {
           "name": "赤牛岳",
-          "region": "japan",
+          "map": "japan",
           "x": 23.7,
           "y": 13.16
         }
@@ -478,7 +478,7 @@
       "tags": [
         {
           "name": "赤牛岳",
-          "region": "japan",
+          "map": "japan",
           "x": 46.28,
           "y": 23.15
         }
@@ -517,7 +517,7 @@
       "tags": [
         {
           "name": "鹿島槍ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 53.62,
           "y": 17.21
         }
@@ -532,25 +532,25 @@
       "tags": [
         {
           "name": "大汝山",
-          "region": "japan",
+          "map": "japan",
           "x": 62.5,
           "y": 30.8
         },
         {
           "name": "雄山",
-          "region": "japan",
+          "map": "japan",
           "x": 79.49,
           "y": 27.1
         },
         {
           "name": "富士ノ折立",
-          "region": "japan",
+          "map": "japan",
           "x": 46.96,
           "y": 33.84
         },
         {
           "name": "立山真砂岳",
-          "region": "japan",
+          "map": "japan",
           "x": 19.64,
           "y": 39.19
         }
@@ -581,19 +581,19 @@
       "tags": [
         {
           "name": "大汝山",
-          "region": "japan",
+          "map": "japan",
           "x": 59.22,
           "y": 24.23
         },
         {
           "name": "雄山",
-          "region": "japan",
+          "map": "japan",
           "x": 82.77,
           "y": 20.18
         },
         {
           "name": "富士ノ折立",
-          "region": "japan",
+          "map": "japan",
           "x": 39.62,
           "y": 28.51
         }
@@ -608,19 +608,19 @@
       "tags": [
         {
           "name": "雄山",
-          "region": "japan",
+          "map": "japan",
           "x": 80.36,
           "y": 5.92
         },
         {
           "name": "富士ノ折立",
-          "region": "japan",
+          "map": "japan",
           "x": 23.41,
           "y": 14.17
         },
         {
           "name": "大汝山",
-          "region": "japan",
+          "map": "japan",
           "x": 50.63,
           "y": 10.04
         }
@@ -643,25 +643,25 @@
       "tags": [
         {
           "name": "大汝山",
-          "region": "japan",
+          "map": "japan",
           "x": 49.28,
           "y": 21.75
         },
         {
           "name": "雄山",
-          "region": "japan",
+          "map": "japan",
           "x": 62.02,
           "y": 19.79
         },
         {
           "name": "富士ノ折立",
-          "region": "japan",
+          "map": "japan",
           "x": 37.31,
           "y": 23.56
         },
         {
           "name": "立山真砂岳",
-          "region": "japan",
+          "map": "japan",
           "x": 13.56,
           "y": 26.24
         }
@@ -692,7 +692,7 @@
       "tags": [
         {
           "name": "雄山",
-          "region": "japan",
+          "map": "japan",
           "x": 17.23,
           "y": 18.91
         }
@@ -707,7 +707,7 @@
       "tags": [
         {
           "name": "雄山",
-          "region": "japan",
+          "map": "japan",
           "x": 64.91,
           "y": 2.38
         }
@@ -722,13 +722,13 @@
       "tags": [
         {
           "name": "雄山",
-          "region": "japan",
+          "map": "japan",
           "x": 92.33,
           "y": 4.89
         },
         {
           "name": "立山真砂岳",
-          "region": "japan",
+          "map": "japan",
           "x": 36.05,
           "y": 34.97
         }
@@ -815,7 +815,7 @@
       "tags": [
         {
           "name": "槍ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 51.4,
           "y": 36.29
         }
@@ -830,7 +830,7 @@
       "tags": [
         {
           "name": "剱岳",
-          "region": "japan",
+          "map": "japan",
           "x": 50.92,
           "y": 17.32
         }
@@ -845,7 +845,7 @@
       "tags": [
         {
           "name": "剱岳",
-          "region": "japan",
+          "map": "japan",
           "x": 55.36,
           "y": 10.59
         }
@@ -860,13 +860,13 @@
       "tags": [
         {
           "name": "針ノ木岳",
-          "region": "japan",
+          "map": "japan",
           "x": 51.59,
           "y": 11.22
         },
         {
           "name": "スバリ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 40.69,
           "y": 13.39
         }
@@ -881,13 +881,13 @@
       "tags": [
         {
           "name": "針ノ木岳",
-          "region": "japan",
+          "map": "japan",
           "x": 50.63,
           "y": 6.95
         },
         {
           "name": "スバリ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 29.39,
           "y": 10.13
         }
@@ -902,13 +902,13 @@
       "tags": [
         {
           "name": "針ノ木岳",
-          "region": "japan",
+          "map": "japan",
           "x": 52.65,
           "y": 7.24
         },
         {
           "name": "スバリ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 32.96,
           "y": 5.64
         }
@@ -955,7 +955,7 @@
       "tags": [
         {
           "name": "大汝山",
-          "region": "japan",
+          "map": "japan",
           "x": 50.24,
           "y": 11.86
         }
@@ -1026,25 +1026,25 @@
       "tags": [
         {
           "name": "雄山",
-          "region": "japan",
+          "map": "japan",
           "x": 62.89,
           "y": 6.87
         },
         {
           "name": "大汝山",
-          "region": "japan",
+          "map": "japan",
           "x": 54.49,
           "y": 6
         },
         {
           "name": "富士ノ折立",
-          "region": "japan",
+          "map": "japan",
           "x": 44.45,
           "y": 5.42
         },
         {
           "name": "立山真砂岳",
-          "region": "japan",
+          "map": "japan",
           "x": 36.82,
           "y": 15.26
         }
@@ -1067,13 +1067,13 @@
       "tags": [
         {
           "name": "白馬岳",
-          "region": "japan",
+          "map": "japan",
           "x": 55.74,
           "y": 27.42
         },
         {
           "name": "白馬鑓ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 87.6,
           "y": 30.02
         }
@@ -1088,7 +1088,7 @@
       "tags": [
         {
           "name": "剱岳",
-          "region": "japan",
+          "map": "japan",
           "x": 53.43,
           "y": 9.66
         }
@@ -1103,7 +1103,7 @@
       "tags": [
         {
           "name": "剱岳",
-          "region": "japan",
+          "map": "japan",
           "x": 54.49,
           "y": 5.6
         }
@@ -1118,7 +1118,7 @@
       "tags": [
         {
           "name": "剱岳",
-          "region": "japan",
+          "map": "japan",
           "x": 52.17,
           "y": 10.53
         }
@@ -1173,7 +1173,7 @@
       "tags": [
         {
           "name": "剱岳",
-          "region": "japan",
+          "map": "japan",
           "x": 52.85,
           "y": 20.42
         }
@@ -1188,7 +1188,7 @@
       "tags": [
         {
           "name": "剱岳",
-          "region": "japan",
+          "map": "japan",
           "x": 51.69,
           "y": 5.7
         }
@@ -1203,7 +1203,7 @@
       "tags": [
         {
           "name": "剱岳",
-          "region": "japan",
+          "map": "japan",
           "x": 51.4,
           "y": 7.8
         }
@@ -1218,7 +1218,7 @@
       "tags": [
         {
           "name": "剱岳",
-          "region": "japan",
+          "map": "japan",
           "x": 52.36,
           "y": 5.53
         }
@@ -1233,7 +1233,7 @@
       "tags": [
         {
           "name": "剱岳",
-          "region": "japan",
+          "map": "japan",
           "x": 47.54,
           "y": 9.85
         }
@@ -1280,7 +1280,7 @@
       "tags": [
         {
           "name": "五竜岳",
-          "region": "japan",
+          "map": "japan",
           "x": 52.46,
           "y": 15.41
         }
@@ -1295,7 +1295,7 @@
       "tags": [
         {
           "name": "鹿島槍ヶ岳",
-          "region": "japan",
+          "map": "japan",
           "x": 48.7,
           "y": 18.93
         }

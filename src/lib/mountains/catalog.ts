@@ -1,34 +1,33 @@
-import { MAP_CONTEXTS } from "./map.ts";
+import { MAP_REGIONS } from "./map.ts";
 import {
-    MOUNTAIN_REGION_DEFINITIONS,
-    type MountainSourceRegion,
-} from "./regions.ts";
+    MOUNTAIN_MAP_DEFINITIONS,
+    type MountainMapId,
+} from "./maps.ts";
 import type { Mountain } from "./schema.ts";
-import { parseMountainRegionSource } from "./source.ts";
+import { parseMountainMapSource } from "./source.ts";
 
 export {
-    MOUNTAIN_REGION_DEFINITIONS,
-    MOUNTAIN_REGION_LABELS,
-    MOUNTAIN_REGIONS,
-} from "./regions.ts";
+    MOUNTAIN_MAP_DEFINITIONS,
+    MOUNTAIN_MAP_LABELS,
+    MOUNTAIN_MAPS,
+} from "./maps.ts";
 export type {
-    MountainRegion,
-    MountainRegionDefinition,
-    MountainSourceRegion,
-} from "./regions.ts";
+    MountainMapId,
+    MountainMapDefinition,
+} from "./maps.ts";
 
-export type MountainWithRegion = Mountain & {
-    region: MountainSourceRegion;
+export type MountainWithMap = Mountain & {
+    map: MountainMapId;
 };
 
 const mountainFiles = import.meta.glob("../../mountains/*.json", {
     eager: true,
 }) as Record<string, { default?: unknown } | unknown>;
-const contextIds = new Set(Object.keys(MAP_CONTEXTS));
+const regionIds = new Set(Object.keys(MAP_REGIONS));
 
-export const mountainsByRegion = Object.fromEntries(
-    MOUNTAIN_REGION_DEFINITIONS.map((region) => {
-        const sourcePath = `../../mountains/${region.id}.json`;
+export const mountainsByMap = Object.fromEntries(
+    MOUNTAIN_MAP_DEFINITIONS.map((map) => {
+        const sourcePath = `../../mountains/${map.id}.json`;
         const module = mountainFiles[sourcePath];
         if (module === undefined) {
             throw new Error(`Missing Mountain source ${sourcePath}`);
@@ -40,17 +39,17 @@ export const mountainsByRegion = Object.fromEntries(
                 ? module.default
                 : module;
         return [
-            region.id,
-            parseMountainRegionSource(input, sourcePath, contextIds),
+            map.id,
+            parseMountainMapSource(input, sourcePath, regionIds),
         ];
     }),
-) as Record<MountainSourceRegion, Mountain[]>;
+) as Record<MountainMapId, Mountain[]>;
 
-export const allMountains: MountainWithRegion[] = Object.entries(
-    mountainsByRegion,
-).flatMap(([region, mountains]) =>
+export const allMountains: MountainWithMap[] = Object.entries(
+    mountainsByMap,
+).flatMap(([map, mountains]) =>
     mountains.map((mountain) => ({
         ...mountain,
-        region: region as MountainSourceRegion,
+        map: map as MountainMapId,
     })),
 );

@@ -12,8 +12,8 @@ import path from "node:path";
 import test from "node:test";
 
 import {
-    readMountainRegion,
-    writeMountainRegion,
+    readMountainMap,
+    writeMountainMap,
 } from "./files.ts";
 
 async function project(t) {
@@ -21,8 +21,8 @@ async function project(t) {
     const previous = process.cwd();
     await mkdir(path.join(root, "src/mountains"), { recursive: true });
     await writeFile(
-        path.join(root, "src/map-contexts.json"),
-        JSON.stringify({ contexts: { existing: {} } }),
+        path.join(root, "src/map-regions.json"),
+        JSON.stringify({ regions: { existing: {} } }),
     );
     process.chdir(root);
     t.after(async () => {
@@ -38,7 +38,7 @@ test("filesystem JSON errors identify the Mountain source path", async (t) => {
     await writeFile(file, "not-json");
     const resolvedFile = await realpath(file);
 
-    await assert.rejects(readMountainRegion("taiwan"), new RegExp(
+    await assert.rejects(readMountainMap("taiwan"), new RegExp(
         `Invalid Mountain source ${resolvedFile.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`,
     ));
 });
@@ -50,29 +50,29 @@ test("filesystem writes validate before replacing stored data", async (t) => {
     await writeFile(file, original);
 
     await assert.rejects(
-        writeMountainRegion("taiwan", [{
+        writeMountainMap("taiwan", [{
             name: "山",
             elevation: null,
             description: "",
-            location: { latitude: 24, longitude: 121, mapContext: "missing" },
+            location: { latitude: 24, longitude: 121, region: "missing" },
         }]),
-        /mapContext.*unknown/i,
+        /region.*unknown/i,
     );
     assert.equal(await readFile(file, "utf8"), original);
 });
 
-test("filesystem writes accept a proposed context set", async (t) => {
+test("filesystem writes accept a proposed region set", async (t) => {
     const root = await project(t);
     const file = path.join(root, "src/mountains/taiwan.json");
     await writeFile(file, "[]\n");
 
-    await writeMountainRegion("taiwan", [{
+    await writeMountainMap("taiwan", [{
         name: "山",
         elevation: null,
         description: "",
-        location: { latitude: 24, longitude: 121, mapContext: "proposed" },
+        location: { latitude: 24, longitude: 121, region: "proposed" },
     }], new Set(["existing", "proposed"]));
 
     const stored = JSON.parse(await readFile(file, "utf8"));
-    assert.equal(stored[0].location.mapContext, "proposed");
+    assert.equal(stored[0].location.region, "proposed");
 });

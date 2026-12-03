@@ -60,7 +60,7 @@ test('mountain navigation uses the static yama tag route hierarchy', () => {
         false,
     );
     assert.equal(
-        existsSync(new URL('../pages/yama/tags/[region]/[tag].astro', import.meta.url)),
+        existsSync(new URL('../pages/yama/tags/[map]/[tag].astro', import.meta.url)),
         true,
     );
 });
@@ -905,7 +905,7 @@ test('copied tags paste directly on right click and Escape clears the copy state
     assert.match(devTool, /M12 4v6M12 14v6M4 12h6M14 12h6/);
     assert.match(devTool, /const pasteCopiedTagAtPointer = \(e: MouseEvent, wrapper: HTMLElement\) =>/);
     assert.match(devTool, /if \(pasteCopiedTagAtPointer\(e as MouseEvent, wrapper as HTMLElement\)\) return;/);
-    assert.match(devTool, /setCopiedTag\(\{ region, name: tagName \}\);/);
+    assert.match(devTool, /setCopiedTag\(\{ map, name: tagName \}\);/);
     assert.match(devTool, /if \(activeTagMode && copiedTag\) \{[\s\S]*?setCopiedTag\(null\);/);
 });
 
@@ -1032,7 +1032,7 @@ test('tag and photo-caption APIs persist metadata only through Album manifests',
         'untrusted tagsMap must be parsed before touching a manifest',
     );
     assert.ok(
-        saveTags.indexOf('await replaceAlbumPhotoTags') < saveTags.indexOf('await writeMountainRegion'),
+        saveTags.indexOf('await replaceAlbumPhotoTags') < saveTags.indexOf('await writeMountainMap'),
         'photo tags must validate and persist before creating mountain metadata',
     );
     assert.match(editCaption, /updatePhotoCaption/);
@@ -1040,7 +1040,7 @@ test('tag and photo-caption APIs persist metadata only through Album manifests',
     assert.match(editCaption, /typeof body\.caption !== ['"]string['"]/);
     assert.doesNotMatch(editCaption, /blockIndex|src\/content\/albums|Row\|PhotoCarousel/);
     assert.match(mountainCover, /readAlbumManifestFile/);
-    assert.match(mountainCover, /writeMountainRegion/);
+    assert.match(mountainCover, /writeMountainMap/);
 });
 
 test('cover and folder-order APIs persist only through Album manifests', () => {
@@ -1075,10 +1075,10 @@ test('Mountain data uses one canonical schema and validated read boundaries', ()
     const mountains = readProjectFile('src/lib/mountains/catalog.ts');
     const files = readProjectFile('src/lib/mountains/files.ts');
     const profile = readProjectFile('src/components/MountainProfile.astro');
-    const tagPage = readProjectFile('src/pages/yama/tags/[region]/[tag].astro');
+    const tagPage = readProjectFile('src/pages/yama/tags/[map]/[tag].astro');
 
-    assert.match(mountains, /parseMountainRegionSource/);
-    assert.match(files, /parseMountainRegionSource/);
+    assert.match(mountains, /parseMountainMapSource/);
+    assert.match(files, /parseMountainMapSource/);
     assert.doesNotMatch(mountains, /\.\/editor|EditableMountain/);
     assert.doesNotMatch(files, /\.\/editor|EditableMountain/);
     assert.match(
@@ -1089,50 +1089,50 @@ test('Mountain data uses one canonical schema and validated read boundaries', ()
     assert.doesNotMatch(tagPage, /mountainsData as Mountain\[\]/);
 });
 
-test('Mountain context writes validate against the proposed context set', () => {
-    const contexts = readProjectFile('src/dev-api/mountain-contexts.ts');
-
-    assert.match(
-        contexts,
-        /const proposedContextIds = new Set\(Object\.keys\(config\.contexts\)\)/,
-    );
-    assert.match(
-        contexts,
-        /createMountainRegionProposal\(\s*body\.region,\s*mountains,\s*proposedContextIds/s,
-    );
-    assert.match(
-        contexts,
-        /createAllMountainRegionProposals\(\s*mountains,\s*proposedContextIds/s,
-    );
-    assert.match(
-        contexts,
-        /getMountainContextReferences\(mountains, id\)[\s\S]*affectedMountains\.length > 0[\s\S]*}, 409\);[\s\S]*delete config\.contexts\[id\]/,
-    );
-});
-
-test('Mountain context config and records share one source transaction', () => {
-    const contexts = readProjectFile('src/dev-api/mountain-contexts.ts');
-
-    assert.match(contexts, /commitTextFiles/);
-    assert.match(contexts, /createMountainRegionProposal/);
-    assert.match(contexts, /createAllMountainRegionProposals/);
-    assert.match(
-        contexts,
-        /commitTextFiles\(\[\s*configProposal\(configFile, config\),[\s\S]*createMountainRegionProposal/,
-    );
-    assert.match(
-        contexts,
-        /commitTextFiles\(\[\s*configProposal\(configFile, config\),\s*\.\.\.\(await createAllMountainRegionProposals/,
-    );
-    assert.doesNotMatch(contexts, /Promise\.all\(\[\s*writeConfig/);
-});
-
-test('region removal validates Mountains against persisted map contexts', () => {
+test('Mountain region writes validate against the proposed region set', () => {
     const regions = readProjectFile('src/dev-api/mountain-regions.ts');
 
-    assert.match(regions, /readMountainRegion/);
-    assert.doesNotMatch(regions, /MAP_CONTEXTS/);
-    assert.doesNotMatch(regions, /parseMountainRegionSource/);
+    assert.match(
+        regions,
+        /const proposedRegionIds = new Set\(Object\.keys\(config\.regions\)\)/,
+    );
+    assert.match(
+        regions,
+        /createMountainMapProposal\(\s*body\.map,\s*mountains,\s*proposedRegionIds/s,
+    );
+    assert.match(
+        regions,
+        /createAllMountainMapProposals\(\s*mountains,\s*proposedRegionIds/s,
+    );
+    assert.match(
+        regions,
+        /getMountainRegionReferences\(mountains, id\)[\s\S]*affectedMountains\.length > 0[\s\S]*}, 409\);[\s\S]*delete config\.regions\[id\]/,
+    );
+});
+
+test('Mountain region config and records share one source transaction', () => {
+    const regions = readProjectFile('src/dev-api/mountain-regions.ts');
+
+    assert.match(regions, /commitTextFiles/);
+    assert.match(regions, /createMountainMapProposal/);
+    assert.match(regions, /createAllMountainMapProposals/);
+    assert.match(
+        regions,
+        /commitTextFiles\(\[\s*configProposal\(configFile, config\),[\s\S]*createMountainMapProposal/,
+    );
+    assert.match(
+        regions,
+        /commitTextFiles\(\[\s*configProposal\(configFile, config\),\s*\.\.\.\(await createAllMountainMapProposals/,
+    );
+    assert.doesNotMatch(regions, /Promise\.all\(\[\s*writeConfig/);
+});
+
+test('map removal validates Mountains against persisted map regions', () => {
+    const maps = readProjectFile('src/dev-api/mountain-maps.ts');
+
+    assert.match(maps, /readMountainMap/);
+    assert.doesNotMatch(maps, /MAP_REGIONS/);
+    assert.doesNotMatch(maps, /parseMountainMapSource/);
 });
 
 test('Layout delegates footer and development tool rendering boundaries', () => {
@@ -1468,7 +1468,7 @@ test('album blocks use native margin collapsing for predictable spacing', () => 
 test("covered client scripts do not retain after-swap initializers", () => {
     const paths = [
         "src/pages/[folder]/[album].astro",
-        "src/pages/yama/tags/[region]/[tag].astro",
+        "src/pages/yama/tags/[map]/[tag].astro",
         "src/components/MountainTagGrid.astro",
         "src/components/DevTool.astro",
         "src/scripts/dev-tool/index.ts",
@@ -1489,7 +1489,7 @@ test("covered client scripts do not retain after-swap initializers", () => {
     }
 
     const mountainTagPage = readProjectFile(
-        "src/pages/yama/tags/[region]/[tag].astro",
+        "src/pages/yama/tags/[map]/[tag].astro",
     );
     const albumPage = readProjectFile("src/pages/[folder]/[album].astro");
     assert.match(albumPage, /data-album-page/);

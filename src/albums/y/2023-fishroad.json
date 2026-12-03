@@ -130,7 +130,7 @@
       "tags": [
         {
           "name": "七星山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 30.22,
           "y": 38.95
         }
@@ -145,7 +145,7 @@
       "tags": [
         {
           "name": "七星山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 5.99,
           "y": 38.08
         }
@@ -160,7 +160,7 @@
       "tags": [
         {
           "name": "七星山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 70.85,
           "y": 27.05
         }
@@ -183,7 +183,7 @@
       "tags": [
         {
           "name": "竹子山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 47.59,
           "y": 46.11
         }
@@ -222,7 +222,7 @@
       "tags": [
         {
           "name": "大油坑",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 47.3,
           "y": 18.52
         }
@@ -245,7 +245,7 @@
       "tags": [
         {
           "name": "七星山",
-          "region": "taiwan",
+          "map": "taiwan",
           "x": 45.27,
           "y": 39.62
         }

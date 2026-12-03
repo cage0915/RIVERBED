@@ -1,17 +1,17 @@
-import type { MountainRegion } from "./regions.ts";
+import type { MountainMapId } from "./maps.ts";
 
-/** A Mountain's identity: names are unique only within a region. */
-export type MountainRef = { region: MountainRegion; name: string };
+/** A Mountain's identity: names are unique only within a map. */
+export type MountainRef = { map: MountainMapId; name: string };
 
 export const isSameMountain = (left: MountainRef, right: MountainRef) =>
-    left.region === right.region && left.name === right.name;
+    left.map === right.map && left.name === right.name;
 
-export const mountainKey = ({ region, name }: MountainRef) => `${region}/${name}`;
+export const mountainKey = ({ map, name }: MountainRef) => `${map}/${name}`;
 
 const TAG_PAGE_PREFIX = "/yama/tags/";
 
-export const mountainTagHref = ({ region, name }: MountainRef) =>
-    `${TAG_PAGE_PREFIX}${encodeURIComponent(region)}/${encodeURIComponent(name)}`;
+export const mountainTagHref = ({ map, name }: MountainRef) =>
+    `${TAG_PAGE_PREFIX}${encodeURIComponent(map)}/${encodeURIComponent(name)}`;
 
 export const parseMountainTagPath = (pathname: string): MountainRef | null => {
     if (!pathname.startsWith(TAG_PAGE_PREFIX)) return null;
@@ -19,7 +19,7 @@ export const parseMountainTagPath = (pathname: string): MountainRef | null => {
     if (segments.length !== 2) return null;
     try {
         return {
-            region: decodeURIComponent(segments[0]),
+            map: decodeURIComponent(segments[0]),
             name: decodeURIComponent(segments[1]),
         };
     } catch {

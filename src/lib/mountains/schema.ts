@@ -3,7 +3,7 @@ import { isValidMapBounds, type MapBounds } from "./map.ts";
 export type MountainLocation = {
     latitude: number;
     longitude: number;
-    mapContext: string;
+    region: string;
     initialBounds?: MapBounds;
 };
 
@@ -36,7 +36,7 @@ const ROOT_FIELDS = [
 const LOCATION_FIELDS = [
     "latitude",
     "longitude",
-    "mapContext",
+    "region",
     "initialBounds",
 ] as const;
 const BOUNDS_FIELDS = ["west", "south", "east", "north"] as const;
@@ -117,18 +117,18 @@ function parseInitialBounds(value: unknown): MapBounds {
 
 function parseLocation(
     value: unknown,
-    contextIds: ReadonlySet<string>,
+    regionIds: ReadonlySet<string>,
 ): MountainLocation {
     const location = requireRecord(value, "location");
     rejectUnknownFields(location, LOCATION_FIELDS, "location");
-    const mapContext = requireCanonicalString(
-        location.mapContext,
-        "location.mapContext",
+    const region = requireCanonicalString(
+        location.region,
+        "location.region",
         64,
         false,
     );
-    if (!contextIds.has(mapContext)) {
-        throw new Error(`location.mapContext is unknown: ${mapContext}`);
+    if (!regionIds.has(region)) {
+        throw new Error(`location.region is unknown: ${region}`);
     }
     return {
         latitude: requireFiniteNumber(
@@ -143,7 +143,7 @@ function parseLocation(
             -180,
             180,
         ),
-        mapContext,
+        region,
         ...(location.initialBounds === undefined
             ? {}
             : { initialBounds: parseInitialBounds(location.initialBounds) }),
@@ -169,7 +169,7 @@ export function parseMountainCoverKey(
 
 export function parseMountain(
     input: unknown,
-    contextIds: ReadonlySet<string>,
+    regionIds: ReadonlySet<string>,
 ): Mountain {
     const candidate = requireRecord(input, "Mountain");
     rejectUnknownFields(candidate, ROOT_FIELDS, "Mountain");
@@ -219,7 +219,7 @@ export function parseMountain(
         result.coverKey = parsedCoverKey.coverKey;
     }
     if (candidate.location !== undefined) {
-        result.location = parseLocation(candidate.location, contextIds);
+        result.location = parseLocation(candidate.location, regionIds);
     }
     if (candidate.panorama !== undefined) {
         if (typeof candidate.panorama !== "boolean") {
@@ -233,14 +233,14 @@ export function parseMountain(
 
 export function parseMountainArray(
     input: unknown,
-    contextIds: ReadonlySet<string>,
+    regionIds: ReadonlySet<string>,
 ): Mountain[] {
     if (!Array.isArray(input)) {
         throw new Error("Mountain source must be an array");
     }
     return input.map((entry, index) => {
         try {
-            return parseMountain(entry, contextIds);
+            return parseMountain(entry, regionIds);
         } catch (cause) {
             const message = cause instanceof Error ? cause.message : String(cause);
             throw new Error(`Mountain entry ${index}: ${message}`, { cause });
