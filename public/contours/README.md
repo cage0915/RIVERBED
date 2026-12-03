@@ -36,3 +36,6 @@ tiles are cached under `/private/tmp/riverbed-gsi-dem-cache` by default.
 In development, saving a mountain whose latitude or longitude changed calls the
 same generator for that mountain. Set `TAIWAN_DEM_PATH` to the local
 `dem_20m.tif` path so Taiwan contours can be refreshed automatically.
+
+Raw DEM formats, coordinate systems, and GSI tile encoding are in
+[docs/elevation-data.md](../../docs/elevation-data.md).

@@ -52,6 +52,9 @@ node --max-old-space-size=8000 scripts/generate-mountain-relief-svg.mjs taiwan \
 node scripts/generate-mountain-relief-svg.mjs japan
 ```
 
+Raw file formats, coordinate systems, and the reasons behind the relief
+settings are in [docs/elevation-data.md](../../docs/elevation-data.md).
+
 Required public attribution is rendered by `MountainMap.astro`.
 
 Map sources remain code-owned in `src/lib/mountain-map.ts`. Editable context
