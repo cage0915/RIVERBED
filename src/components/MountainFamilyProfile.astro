@@ -16,6 +16,12 @@ interface Props {
 }
 
 const { family, members } = Astro.props;
+// Highest first; mountains without an elevation go last.
+const sortedMembers = [...members].sort(
+    (left, right) =>
+        (right.elevation ?? Number.NEGATIVE_INFINITY) -
+        (left.elevation ?? Number.NEGATIVE_INFINITY),
+);
 const locatedMembers = members.flatMap((mountain) =>
     mountain.location
         ? [{
@@ -52,7 +58,7 @@ const peakFinderEnabled = resolveFeatureFlag(
         {family.alternateName && <p class="mountain-family-profile__kana">{family.alternateName}</p>}
 
         <ul class="mountain-family-profile__members" aria-label={`${family.name} mountains`}>
-            {members.map((mountain) => (
+            {sortedMembers.map((mountain) => (
                 <li>
                     <span class="mountain-family-profile__member-name">{mountain.name}</span>
                     {mountain.alternateName && <span>{mountain.alternateName}</span>}

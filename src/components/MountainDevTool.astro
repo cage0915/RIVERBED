@@ -241,7 +241,7 @@
                                 role="img"
                                 aria-label="Mountain contour preview"
                             ></div>
-                            <span id="dev-mountain-contour-marker" class="dev-mountain-contour-marker" aria-hidden="true"></span>
+                            <span id="dev-mountain-contour-marker" class="dev-mountain-contour-marker" aria-hidden="true"><svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -5.774L5 2.887L-5 2.887Z"></path></svg></span>
                         </div>
                     </div>
 
@@ -951,40 +951,43 @@
         user-select: none;
     }
 
-    .dev-mountain-contour-marker {
+    /* Summit triangles as on the location map: the current mountain in ochre,
+       the family's other mountains in grey. Each is centred on its summit; the
+       20-unit viewBox is drawn 20px wide, so stroke widths are in pixels. */
+    .dev-mountain-contour-marker,
+    .dev-mountain-contour-peak {
         position: absolute;
         top: 50%;
         left: 50%;
-        width: 1.05rem;
-        height: 1.05rem;
+        width: 20px;
+        height: 20px;
         translate: -50% -50%;
         pointer-events: none;
     }
 
-    .dev-mountain-contour-marker::before,
-    .dev-mountain-contour-marker::after {
-        position: absolute;
-        top: 50%;
-        left: 0;
+    .dev-mountain-contour-marker svg,
+    .dev-mountain-contour-peak svg {
+        display: block;
         width: 100%;
-        height: 1.5px;
-        border-radius: 999px;
-        background: rgb(113 113 122);
-        content: "";
+        height: 100%;
+        overflow: visible;
     }
 
-    .dev-mountain-contour-marker::before { rotate: 45deg; }
-    .dev-mountain-contour-marker::after { rotate: -45deg; }
+    .dev-mountain-contour-marker path,
+    .dev-mountain-contour-peak path {
+        stroke-width: 2.5;
+        stroke-linejoin: round;
+        paint-order: stroke;
+    }
 
-    /* The family's other mountains on its contour; the cross is the current one. */
-    .dev-mountain-contour-peak {
-        position: absolute;
-        width: 0.4rem;
-        height: 0.4rem;
-        border-radius: 999px;
-        translate: -50% -50%;
-        background: rgb(161 161 170);
-        pointer-events: none;
+    .dev-mountain-contour-marker path {
+        fill: var(--color-summit, #b4532a);
+        stroke: #ffffff;
+    }
+
+    .dev-mountain-contour-peak path {
+        fill: rgb(161 161 170);
+        stroke: #18181b;
     }
 
     .dev-mountain-no-map {
@@ -2120,7 +2123,7 @@
             return peakKey(savedPeaks) === peakKey(peaks);
         };
 
-        /** Marks the family's mountains on its contour: the cross for the current one, dots for the rest. */
+        /** Marks the family's mountains on its contour: an ochre triangle for the current one, grey ones for the rest. */
         const renderContourPeaks = (peaks: LocatedPeak[]) => {
             contourShell.querySelectorAll(".dev-mountain-contour-peak").forEach((peak) => peak.remove());
             if (peaks.length === 0) {
@@ -2139,6 +2142,7 @@
                 }
                 const dot = document.createElement("span");
                 dot.className = "dev-mountain-contour-peak";
+                dot.innerHTML = contourMarker.innerHTML;
                 dot.title = marker.name;
                 dot.style.left = `${marker.left}%`;
                 dot.style.top = `${marker.top}%`;

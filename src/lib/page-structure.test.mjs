@@ -1591,6 +1591,41 @@ test("mountain manager shows a family member the family contour, redrawn when it
     assert.match(preview, /generateMountainFamilyContours\(\[\{ map, familyId: id \}\]/);
 });
 
+test("families list their mountains by height and stand in for them on the tag overview", () => {
+    const profile = readProjectFile("src/components/MountainFamilyProfile.astro");
+    const overview = readProjectFile("src/pages/yama/tags/index.astro");
+    const viewer = readProjectFile("src/components/MountainViewer.astro");
+
+    assert.match(
+        profile,
+        /\(right\.elevation \?\? Number\.NEGATIVE_INFINITY\) -\s*\(left\.elevation \?\? Number\.NEGATIVE_INFINITY\)/,
+    );
+    assert.match(profile, /\{sortedMembers\.map\(\(mountain\) => \(/);
+    // Family members are left out and one card per family is added.
+    assert.match(
+        overview,
+        /!mountain\.familyId \|\| !getMountainFamily\(mountain\.map, mountain\.familyId\)/,
+    );
+    assert.match(overview, /name: family\.name,\s*elevation: members\[0\]\.elevation/);
+    // Contour markers are the location map's summit triangle.
+    assert.match(viewer, /<path d=\{summitTrianglePath\(\{ x: 0, y: 0 \}, 10\)\} \/>/);
+    assert.match(viewer, /fill: var\(--color-summit\);/);
+});
+
+test("location map names the page's own mountains on hover without linking them", () => {
+    const map = readProjectFile("src/components/MountainMap.astro");
+
+    assert.match(map, /data-map-marker\s+data-name=\{focusPeak\.name\}/);
+    // Same zoom threshold as the other peaks.
+    assert.match(
+        map,
+        /const peakAt = \(clientX: number, clientY: number\) => \{\s*if \(!peaksInteractive\(\)\) return null;[\s\S]*?for \(const peak of \[\.\.\.focusPeaks, \.\.\.peaks\]\)/,
+    );
+    assert.match(map, /canvas\.dataset\.peakHover = String\(Boolean\(peak\?\.href\)\);/);
+    assert.match(map, /if \(peak\?\.href\) navigate\(peak\.href\);/);
+    assert.match(map, /setActivePeak\(peak, peak\?\.href \? "tag" : "hover"\);/);
+});
+
 test("mountain manager survives consecutive development reloads after saving", () => {
     const manager = readProjectFile("src/components/MountainDevTool.astro");
 

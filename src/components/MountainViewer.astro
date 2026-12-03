@@ -5,6 +5,7 @@ import { getMountainContourAssetUrl } from "../lib/mountains/contours";
 import {
     MAP_REGIONS,
     MAP_SOURCES,
+    summitTrianglePath,
     type MapBounds,
     type MapRegionId,
 } from "../lib/mountains/map";
@@ -149,12 +150,16 @@ const contourSource = MAP_SOURCES[MAP_REGIONS[regionId].source].elevation;
                 aria-label={`${mountainName} contour map`}
             ></div>
             {contourMarkers.map((marker) => (
-                <span
+                <svg
                     class="mountain-viewer__contour-marker"
                     style={`left:${marker.left}%;top:${marker.top}%`}
-                    title={marker.name}
+                    viewBox="-10 -10 20 20"
+                    role="img"
                     aria-label={marker.name}
-                ></span>
+                >
+                    <title>{marker.name}</title>
+                    <path d={summitTrianglePath({ x: 0, y: 0 }, 10)} />
+                </svg>
             ))}
         </div>
         <div class="mountain-viewer__footer">
@@ -266,34 +271,26 @@ const contourSource = MAP_SOURCES[MAP_REGIONS[regionId].source].elevation;
             var(--color-panel);
     }
 
+    /* The location map's summit marker: an ochre triangle in a white ring,
+       centred on the summit. The 20-unit viewBox is drawn 20px wide, so
+       stroke widths are in pixels. */
     .mountain-viewer__contour-marker {
         position: absolute;
         top: 50%;
         left: 50%;
-        width: 1.05rem;
-        height: 1.05rem;
+        width: 20px;
+        height: 20px;
+        overflow: visible;
         translate: -50% -50%;
         pointer-events: none;
     }
 
-    .mountain-viewer__contour-marker::before,
-    .mountain-viewer__contour-marker::after {
-        position: absolute;
-        top: 50%;
-        left: 0;
-        width: 100%;
-        height: 1.5px;
-        border-radius: 999px;
-        background: var(--color-subtle);
-        content: "";
-    }
-
-    .mountain-viewer__contour-marker::before {
-        rotate: 45deg;
-    }
-
-    .mountain-viewer__contour-marker::after {
-        rotate: -45deg;
+    .mountain-viewer__contour-marker path {
+        fill: var(--color-summit);
+        stroke: #ffffff;
+        stroke-width: 2.5;
+        stroke-linejoin: round;
+        paint-order: stroke;
     }
 
     .mountain-viewer__contour {

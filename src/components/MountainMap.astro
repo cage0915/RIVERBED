@@ -147,6 +147,9 @@ const peaks = allMountains.flatMap((mountain) => {
                 <g
                     class="mountain-map__marker"
                     data-map-marker
+                    data-name={focusPeak.name}
+                    data-x={focusPeak.x}
+                    data-y={focusPeak.y}
                     transform={`translate(${focusPeak.x} ${focusPeak.y})`}
                 >
                     <title>{focusPeak.name}</title>
@@ -377,7 +380,25 @@ const peaks = allMountains.flatMap((mountain) => {
                     y: Number(element.dataset.y),
                     name: element.dataset.name ?? "",
                     href: element.dataset.href ?? "",
+                    focus: false,
                 }),
+            );
+            /** The page's own mountains: they show their name under the pointer from the
+                same zoom as the other peaks, but link nowhere since this is their page. */
+            const focusPeaks = [...root.querySelectorAll<SVGGElement>("[data-map-marker]")].flatMap(
+                (marker) => {
+                    const element = marker.querySelector<SVGPathElement>("[data-map-marker-summit]");
+                    return element
+                        ? [{
+                              element,
+                              x: Number(marker.dataset.x),
+                              y: Number(marker.dataset.y),
+                              name: marker.dataset.name ?? "",
+                              href: "",
+                              focus: true,
+                          }]
+                        : [];
+                },
             );
 
             if (!canvas || markerSummits.length === 0 || !initialViewBox || !sourceViewBox) {
@@ -405,7 +426,7 @@ const peaks = allMountains.flatMap((mountain) => {
                 const reach = PEAK_HIT_PX * unitsPerPixel;
                 let nearest: (typeof peaks)[number] | null = null;
                 let nearestDistance = reach;
-                for (const peak of peaks) {
+                for (const peak of [...focusPeaks, ...peaks]) {
                     const distance = Math.hypot(peak.x - point.x, peak.y - point.y);
                     if (distance <= nearestDistance) {
                         nearest = peak;
@@ -416,6 +437,8 @@ const peaks = allMountains.flatMap((mountain) => {
             };
 
             const sizePeak = (peak: (typeof peaks)[number]) => {
+                // The page's own markers keep their size; renderViewBox sets it.
+                if (peak.focus) return;
                 const side = markerRadius * (peak === activePeak ? ACTIVE_PEAK_SIDE : PEAK_SIDE);
                 peak.element.setAttribute("d", summitTrianglePath(peak, side));
             };
@@ -434,7 +457,8 @@ const peaks = allMountains.flatMap((mountain) => {
                     sizePeak(previous);
                 }
                 if (peak) sizePeak(peak);
-                canvas.dataset.peakHover = String(peak !== null);
+                // Only links get the pointer cursor.
+                canvas.dataset.peakHover = String(Boolean(peak?.href));
                 if (!peakLabel) return;
                 if (!peak) {
                     peakLabel.textContent = "";
@@ -649,15 +673,16 @@ const peaks = allMountains.flatMap((mountain) => {
                 if (!wasPress) return;
                 if (event.pointerType === "mouse") {
                     const peak = peakAt(event.clientX, event.clientY);
-                    if (peak) navigate(peak.href);
+                    if (peak?.href) navigate(peak.href);
                     return;
                 }
-                if (activePeak && isOnPeakTag(event.clientX, event.clientY)) {
+                if (activePeak?.href && isOnPeakTag(event.clientX, event.clientY)) {
                     navigate(activePeak.href);
                     return;
                 }
+                // A tap on the page's own mountain shows its plain name, not a tag to tap.
                 const peak = peakAt(event.clientX, event.clientY);
-                setActivePeak(peak, peak ? "tag" : "hover");
+                setActivePeak(peak, peak?.href ? "tag" : "hover");
             });
             canvas.addEventListener("pointerleave", (event) => {
                 if (event.pointerType === "mouse" && pointers.size === 0) setActivePeak(null);
