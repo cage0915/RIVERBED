@@ -46,6 +46,10 @@ const outputRoot = path.resolve(
   PROJECT_ROOT,
   option("--output") ?? "public/contours",
 );
+// Where mountain-families.json and mountains/<map>.json are read from. The
+// dev server points this at proposed files in a temporary folder, so family
+// contours are drawn before any source file is written.
+const dataRoot = path.resolve(PROJECT_ROOT, option("--data-root") ?? "src");
 // Elevation data lives under .dem/ (see src/lib/mountains/dem.ts). With
 // --offline nothing is downloaded: missing data is reported as DEM_MISSING
 // for the mountain manager to download, which is how the dev server runs it.
@@ -766,7 +770,7 @@ async function sampleJapan({ latitude, longitude }) {
 }
 
 async function loadMountains(map) {
-  const filePath = path.join(PROJECT_ROOT, "src/mountains", `${map}.json`);
+  const filePath = path.join(dataRoot, "mountains", `${map}.json`);
   const mountains = JSON.parse(await fs.readFile(filePath, "utf8"));
   return mountains
     .filter(
@@ -801,8 +805,8 @@ function familyGeometry(members) {
 
 async function loadFamilies(map) {
   const [families, mountains] = await Promise.all([
-    JSON.parse(await fs.readFile(path.join(PROJECT_ROOT, "src/mountain-families.json"), "utf8")),
-    JSON.parse(await fs.readFile(path.join(PROJECT_ROOT, "src/mountains", `${map}.json`), "utf8")),
+    JSON.parse(await fs.readFile(path.join(dataRoot, "mountain-families.json"), "utf8")),
+    JSON.parse(await fs.readFile(path.join(dataRoot, "mountains", `${map}.json`), "utf8")),
   ]);
   return families
     .filter((family) => family.map === map && (!selectedFamily || family.id === selectedFamily))

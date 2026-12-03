@@ -1548,7 +1548,47 @@ test("mountain manager region picker assigns the displayed region", () => {
         /const chooseRegion = \(regionId: string\) => \{\s*assignRegion\(regionId\);\s*filterRegion\(regionId\);/,
     );
     assert.match(manager, /case "pin":\s*chooseRegion\(regionId\);/);
-    assert.match(manager, /default:\s*closeRegionMenu\(true\);\s*chooseRegion\(regionId\);/);
+    // Unassigned only browses, so finding an unassigned mountain never strips
+    // the current one of its region.
+    assert.match(
+        manager,
+        /default:\s*closeRegionMenu\(true\);\s*if \(regionId\) chooseRegion\(regionId\);\s*else showRegion\(regionId\);/,
+    );
+});
+
+test("mountain manager fills in a family member's region from its family", () => {
+    const manager = readProjectFile("src/components/MountainDevTool.astro");
+
+    assert.match(manager, /const regionId = familyRegionForMountain\(mountain\) \?\? \(/);
+    assert.match(manager, /const region = family\?\.region \?\? state\.region;/);
+    assert.match(
+        manager,
+        /const assignRegion = \(regionId: string\) => \{\s*const family = currentFamily\(\);\s*if \(family && regionId !== family\.region\)/,
+    );
+    assert.match(
+        manager,
+        /const suggestRegion = \(latitude: number, longitude: number\) => \{\s*const family = currentFamily\(\);/,
+    );
+});
+
+test("mountain manager shows a family member the family contour, redrawn when its mountains change", () => {
+    const manager = readProjectFile("src/components/MountainDevTool.astro");
+    const preview = readProjectFile("src/dev-api/mountain-contour-preview.ts");
+
+    assert.match(
+        manager,
+        /const familyPeaks = family \? familyContourPeaks\(family\) : \[\];\s*if \(family && familyPeaks\.length > 0\) \{\s*void showFamilyContour\(family, familyPeaks, cacheBust\);/,
+    );
+    assert.match(manager, /contourPreviewCentre = mountainFamilyCentre\(peaks\);/);
+    assert.match(manager, /contourPreviewBoundary = mountainFamilyContourBoundary\(peaks\);/);
+    assert.match(manager, /if \(familyContourIsSaved\(family, peaks\)\)/);
+    assert.match(manager, /const eastMetres = \(xRatio - 0\.5\) \* contourPreviewBoundary;/);
+    // Joining a family redraws the contour.
+    assert.match(
+        manager,
+        /selectRegion\(family\.region\);\s*renderFamilyBadge\(\);\s*refreshContour\(false, true\);/,
+    );
+    assert.match(preview, /generateMountainFamilyContours\(\[\{ map, familyId: id \}\]/);
 });
 
 test("mountain manager survives consecutive development reloads after saving", () => {

@@ -976,6 +976,17 @@
     .dev-mountain-contour-marker::before { rotate: 45deg; }
     .dev-mountain-contour-marker::after { rotate: -45deg; }
 
+    /* The family's other mountains on its contour; the cross is the current one. */
+    .dev-mountain-contour-peak {
+        position: absolute;
+        width: 0.4rem;
+        height: 0.4rem;
+        border-radius: 999px;
+        translate: -50% -50%;
+        background: rgb(161 161 170);
+        pointer-events: none;
+    }
+
     .dev-mountain-no-map {
         display: grid;
         place-content: center;
@@ -1142,6 +1153,13 @@
     } from "../lib/mountains/map";
     import { buildPeakFinderEmbedUrl } from "../lib/mountains/panorama";
     import { getMountainContourAssetUrl } from "../lib/mountains/contours";
+    import {
+        MINIMUM_FAMILY_CONTOUR_METRES,
+        mountainFamilyCentre,
+        mountainFamilyContourBoundary,
+        mountainFamilyContourMarkers,
+        type LocatedPeak,
+    } from "../lib/mountains/family-geometry";
     import { parseDirectionalCoordinates } from "../lib/mountains/coordinates";
     import type { MountainLookupCandidate } from "../lib/mountains/wikidata";
     import type { DemMissing } from "../lib/mountains/dem";
@@ -1322,6 +1340,10 @@
         let lastPinchCentre: { x: number; y: number } | null = null;
         let lookupCandidates: MountainLookupCandidate[] = [];
         let contourPreviewCentre: { latitude: number; longitude: number } | null = null;
+        /** Width and height of the contour preview, in metres: 400 for a mountain, more for a spread-out family. */
+        let contourPreviewBoundary = MINIMUM_FAMILY_CONTOUR_METRES;
+        /** Bumped on every contour refresh, so a slow family preview never replaces a newer view. */
+        let contourRequest = 0;
         let contourPreviewObjectUrl: string | null = null;
         let contourPreviewNeedsSave = false;
         let savedMountainFormState = "";
@@ -1772,11 +1794,13 @@
 
         /** The region a mountain is listed under: the form for the current mountain, else its unsaved draft, else its saved region. "" when none of the map's regions applies. */
         const listedRegionId = (mountain: MountainWithMap) => {
-            const regionId = currentMountain && isSameMountain(mountain, currentMountain)
-                ? currentRegionId
-                : pendingMountainDrafts.get(mountainDraftKey(mountain.map, mountain.name))?.state.region
-                    ?? mountain.location?.region
-                    ?? "";
+            const regionId = familyRegionForMountain(mountain) ?? (
+                currentMountain && isSameMountain(mountain, currentMountain)
+                    ? currentRegionId
+                    : pendingMountainDrafts.get(mountainDraftKey(mountain.map, mountain.name))?.state.region
+                        ?? mountain.location?.region
+                        ?? ""
+            );
             return managerData?.regions[regionId]?.source === mountain.map ? regionId : "";
         };
 
@@ -1928,8 +1952,19 @@
             renderRegionTrigger();
         };
 
-        /** Changes the current mountain's region as an unsaved draft. The Region filter stays where it is. */
+        /** Changes the current mountain's region as an unsaved draft. The Region filter stays where it is.
+            A family member keeps its family's region, which the server requires. */
         const assignRegion = (regionId: string) => {
+            const family = currentFamily();
+            if (family && regionId !== family.region) {
+                if (currentRegionId !== family.region) selectRegion(family.region);
+                const label = managerData?.regions[family.region]?.label ?? family.region;
+                setStatus(
+                    `${currentMountain?.name} is in ${family.name}, so it stays in ${label}. Remove it from the family to move it.`,
+                    true,
+                );
+                return;
+            }
             selectRegion(regionId);
             updateSaveButtonState();
             populateMountainSelect(currentMountain?.name);
@@ -1946,6 +1981,20 @@
         const chooseRegion = (regionId: string) => {
             assignRegion(regionId);
             filterRegion(regionId);
+        };
+
+        /** Lists a region's mountains without touching the current one, and opens the first
+            unless the current mountain is already listed there. Picking Unassigned uses this:
+            assigning it would strip the current mountain's region and leave a draft that cannot
+            be saved, when the point is to find a mountain that still needs one. */
+        const showRegion = (regionId: string) => {
+            filterRegion(regionId);
+            const mountains = listedMountains();
+            if (currentMountain && mountains.some((mountain) => isSameMountain(mountain, currentMountain!))) return;
+            const nextMountain = mountains[0];
+            if (!nextMountain) return;
+            loadMountain(nextMountain);
+            queueMountainNavigation(nextMountain);
         };
 
         const pointInsideViewBox = (point: { x: number; y: number }, viewBox: SvgViewBox) =>
@@ -2033,12 +2082,141 @@
             contourPreviewObjectUrl = null;
         };
 
+        /** The family's located mountains as they stand in the manager: saved data,
+            unsaved drafts on top, and the current mountain's coordinates from the form. */
+        const familyContourPeaks = (family: MountainFamily): LocatedPeak[] =>
+            (managerData?.mountains ?? []).flatMap((mountain) => {
+                const isCurrent = Boolean(currentMountain && isSameMountain(mountain, currentMountain));
+                const familyId = isCurrent ? currentFamilyId : familyIdForMountain(mountain);
+                if (mountain.map !== family.map || familyId !== family.id) return [];
+                const draft = pendingMountainDrafts.get(mountainDraftKey(mountain.map, mountain.name))?.state;
+                const latitude = isCurrent
+                    ? numberOrUndefined(latitudeInput)
+                    : draft ? draft.latitude : mountain.location?.latitude;
+                const longitude = isCurrent
+                    ? numberOrUndefined(longitudeInput)
+                    : draft ? draft.longitude : mountain.location?.longitude;
+                return typeof latitude === "number" && Number.isFinite(latitude) &&
+                    typeof longitude === "number" && Number.isFinite(longitude)
+                    ? [{ name: mountain.name, latitude, longitude }]
+                    : [];
+            });
+
+        const peakKey = (peaks: LocatedPeak[]) =>
+            peaks.map(({ name, latitude, longitude }) => `${name}\0${latitude}\0${longitude}`).sort().join("\n");
+
+        /** True when the family's saved contour already shows these mountains. */
+        const familyContourIsSaved = (family: MountainFamily, peaks: LocatedPeak[]) => {
+            const savedFamily = (JSON.parse(savedFamiliesState) as MountainFamily[]).some(
+                (candidate) =>
+                    candidate.map === family.map && candidate.id === family.id && candidate.name === family.name,
+            );
+            if (!savedFamily || !managerData) return false;
+            const savedPeaks = managerData.mountains.flatMap((mountain) =>
+                mountain.map === family.map && mountain.familyId === family.id && mountain.location
+                    ? [{ name: mountain.name, latitude: mountain.location.latitude, longitude: mountain.location.longitude }]
+                    : [],
+            );
+            return peakKey(savedPeaks) === peakKey(peaks);
+        };
+
+        /** Marks the family's mountains on its contour: the cross for the current one, dots for the rest. */
+        const renderContourPeaks = (peaks: LocatedPeak[]) => {
+            contourShell.querySelectorAll(".dev-mountain-contour-peak").forEach((peak) => peak.remove());
+            if (peaks.length === 0) {
+                contourMarker.hidden = false;
+                contourMarker.style.left = "50%";
+                contourMarker.style.top = "50%";
+                return;
+            }
+            contourMarker.hidden = true;
+            for (const marker of mountainFamilyContourMarkers(peaks)) {
+                if (marker.name === currentMountain?.name) {
+                    contourMarker.hidden = false;
+                    contourMarker.style.left = `${marker.left}%`;
+                    contourMarker.style.top = `${marker.top}%`;
+                    continue;
+                }
+                const dot = document.createElement("span");
+                dot.className = "dev-mountain-contour-peak";
+                dot.title = marker.name;
+                dot.style.left = `${marker.left}%`;
+                dot.style.top = `${marker.top}%`;
+                contourShell.append(dot);
+            }
+        };
+
+        /** A family member's contour is the family's: centred on the geometric centre of its
+            located mountains and wide enough for all of them, as on the family's page. When the
+            mountains differ from the saved ones, say after one joins, the contour is drawn again. */
+        const showFamilyContour = async (
+            family: MountainFamily,
+            peaks: LocatedPeak[],
+            cacheBust: boolean,
+        ) => {
+            const request = contourRequest;
+            contourTab.disabled = false;
+            contourPreviewCentre = mountainFamilyCentre(peaks);
+            contourPreviewBoundary = mountainFamilyContourBoundary(peaks);
+            renderContourPeaks(peaks);
+            contourPreview.setAttribute("aria-label", `${family.name} family contour preview`);
+            if (familyContourIsSaved(family, peaks)) {
+                const assetUrl = getMountainContourAssetUrl(family.map, family.name);
+                contourPreview.style.setProperty(
+                    "--dev-mountain-contour-image",
+                    `url("${cacheBust ? `${assetUrl}?v=${Date.now()}` : assetUrl}")`,
+                );
+                return;
+            }
+            contourPreview.style.removeProperty("--dev-mountain-contour-image");
+            try {
+                const response = await fetch("/api/mountain-contour-preview", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        map: family.map,
+                        family: { id: family.id, name: family.name },
+                        peaks,
+                    }),
+                });
+                if (!response.ok) {
+                    const data = await response.json().catch(() => null);
+                    if (request !== contourRequest) return;
+                    if (data?.dem) offerDemDownload(data.dem, () => refreshContour(false, true));
+                    throw new Error(data?.error || "Unable to draw the family contour");
+                }
+                const svg = await response.text();
+                if (request !== contourRequest) return;
+                hideDemDownload();
+                releaseContourPreviewObjectUrl();
+                contourPreviewObjectUrl = URL.createObjectURL(
+                    new Blob([svg], { type: "image/svg+xml" }),
+                );
+                contourPreview.style.setProperty(
+                    "--dev-mountain-contour-image",
+                    `url("${contourPreviewObjectUrl}")`,
+                );
+            } catch (error) {
+                if (request !== contourRequest) return;
+                setStatus(error instanceof Error ? error.message : "Unable to draw the family contour", true);
+            }
+        };
+
         const refreshContour = (
             cacheBust = false,
             preserveActiveView = false,
         ) => {
             releaseContourPreviewObjectUrl();
             contourPreviewNeedsSave = false;
+            contourRequest += 1;
+            const family = currentFamily();
+            const familyPeaks = family ? familyContourPeaks(family) : [];
+            if (family && familyPeaks.length > 0) {
+                void showFamilyContour(family, familyPeaks, cacheBust);
+                return;
+            }
+            contourPreviewBoundary = MINIMUM_FAMILY_CONTOUR_METRES;
+            renderContourPeaks([]);
             const hasCoordinates =
                 currentMountain?.location !== undefined &&
                 Number.isFinite(currentMountain.location.latitude) &&
@@ -2083,6 +2261,12 @@
             const latitude = numberOrUndefined(latitudeInput);
             const longitude = numberOrUndefined(longitudeInput);
             if (latitude === undefined || longitude === undefined) return;
+            if (currentFamily()) {
+                refreshContour(false, true);
+                updateSaveButtonState();
+                setStatus("Recentred the family contour on its mountains. Save to write the changes.");
+                return;
+            }
 
             refreshLocationButton.disabled = true;
             setStatus("Generating temporary contour preview…");
@@ -2147,8 +2331,8 @@
                 0,
                 Math.min(1, (event.clientY - bounds.top) / bounds.height),
             );
-            const eastMetres = (xRatio - 0.5) * 400;
-            const northMetres = (0.5 - yRatio) * 400;
+            const eastMetres = (xRatio - 0.5) * contourPreviewBoundary;
+            const northMetres = (0.5 - yRatio) * contourPreviewBoundary;
             const earthRadius = 6_378_137;
             const latitudeRadians =
                 (contourPreviewCentre.latitude * Math.PI) / 180;
@@ -2167,6 +2351,7 @@
 
             latitudeInput.value = String(latitude);
             longitudeInput.value = String(longitude);
+            contourMarker.hidden = false;
             contourMarker.style.left = `${xRatio * 100}%`;
             contourMarker.style.top = `${yRatio * 100}%`;
             panoramaFrame.removeAttribute("src");
@@ -2194,6 +2379,17 @@
             pendingMountainDrafts.get(mountainDraftKey(mountain.map, mountain.name))
                 ?.state.familyId ?? mountain.familyId ?? "";
 
+        /** A family member's region is its family's: the family's map and region fill in for every member. */
+        const familyRegionForMountain = (mountain: MountainWithMap) => {
+            const familyId = currentMountain && isSameMountain(mountain, currentMountain)
+                ? currentFamilyId
+                : familyIdForMountain(mountain);
+            if (!familyId) return undefined;
+            return managerData?.families.find(
+                (family) => family.map === mountain.map && family.id === familyId,
+            )?.region;
+        };
+
         const loadMountain = (target: MountainRef) => {
             if (!managerData) return;
             const mountain = managerData.mountains.find((entry) => isSameMountain(entry, target));
@@ -2220,7 +2416,6 @@
             candidatesRoot.innerHTML = "";
             lookupStatus.textContent = "";
             panoramaFrame.removeAttribute("src");
-            refreshContour(false, true);
             selectRegion(family?.region ?? mountain.location?.region ?? "");
             savedMountainFormState = getMountainFormState();
             const pendingDraft = pendingMountainDrafts.get(
@@ -2241,9 +2436,11 @@
                 descriptionInput.value = state.description;
                 currentFamilyId = state.familyId;
                 selectRegion(state.region);
-                contourPreviewNeedsSave = pendingDraft.forceContour;
                 updateMapMarker();
             }
+            // After a draft's coordinates and family are in the form, which a family contour reads.
+            refreshContour(false, true);
+            if (pendingDraft) contourPreviewNeedsSave = pendingDraft.forceContour;
             filterRegionId = listedRegionId(mountain);
             populateMountainSelect(mountain.name);
             renderRegionTrigger();
@@ -2318,6 +2515,11 @@
 
         /** Assigns the smallest region of the current map that contains the coordinates. */
         const suggestRegion = (latitude: number, longitude: number) => {
+            const family = currentFamily();
+            if (family) {
+                if (currentRegionId !== family.region) assignRegion(family.region);
+                return;
+            }
             const matches = mapRegions()
                 .filter((region) =>
                     latitude >= region.bounds.south && latitude <= region.bounds.north &&
@@ -2372,10 +2574,17 @@
             if ((state.latitude === null) !== (state.longitude === null)) {
                 throw new Error(`${baseMountain.name}: latitude and longitude must be entered together`);
             }
+            const family = state.familyId
+                ? managerData?.families.find(
+                      (candidate) =>
+                          candidate.map === baseMountain.map && candidate.id === state.familyId,
+                  )
+                : undefined;
+            const region = family?.region ?? state.region;
             if (
                 state.latitude !== null &&
                 state.longitude !== null &&
-                !managerData?.regions[state.region]
+                !managerData?.regions[region]
             ) {
                 throw new Error(`${baseMountain.name}: choose a valid map region`);
             }
@@ -2398,7 +2607,7 @@
                 mountain.location = {
                     latitude: roundNumber(state.latitude, 6),
                     longitude: roundNumber(state.longitude, 6),
-                    region: state.region,
+                    region,
                 };
             }
             return mountain;
@@ -2564,6 +2773,7 @@
             descriptionInput.value = family.description;
             selectRegion(family.region);
             renderFamilyBadge();
+            refreshContour(false, true);
             updateSaveButtonState();
             closeFamilyMenu(true);
             setStatus(`Assigned “${currentMountain.name}” to ${family.name}.`);
@@ -2623,6 +2833,7 @@
             if (alternateName) family.alternateName = alternateName;
             else delete family.alternateName;
             renderFamilyBadge();
+            refreshContour(false, true);
             updateSaveButtonState();
             closeFamilyMenu(true);
             setStatus(`Renamed the family to ${name}. Changes are not saved yet.`);
@@ -2710,6 +2921,7 @@
                 );
             }
             renderFamilyBadge();
+            refreshContour(false, true);
             updateSaveButtonState();
         });
 
@@ -3027,7 +3239,8 @@
                     return;
                 default:
                     closeRegionMenu(true);
-                    chooseRegion(regionId);
+                    if (regionId) chooseRegion(regionId);
+                    else showRegion(regionId);
             }
         });
 

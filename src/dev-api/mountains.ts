@@ -21,8 +21,9 @@ import { MAP_SOURCES } from "../lib/mountains/map";
 import {
     generateMountainContourPreview,
     mountainContourFileExists,
-    regenerateMountainFamilyContour,
+    generateMountainFamilyContours,
     taiwanDemExists,
+    writeContourFile,
     writeMountainContour,
 } from "../lib/mountains/contour-files";
 import { DemMissingError } from "../lib/mountains/dem";
@@ -254,26 +255,45 @@ export const POST: APIRoute = async ({ request }) => {
                 svg: await generateMountainContourPreview(job.map, job.name, job.location),
             });
         }
+        const familyJobs = [...familyContourJobs]
+            .map((key) => {
+                const [map, familyId] = key.split("\0") as [MountainMapId, string];
+                return { map, familyId };
+            })
+            .filter(({ map, familyId }) =>
+                families.some((family) => family.map === map && family.id === familyId),
+            );
+        const familyMaps = new Set(familyJobs.map((job) => job.map));
+        const mapProposals = new Map(await Promise.all(
+            [...new Set([...changedMaps, ...familyMaps])].map(async (map) => [
+                map,
+                await createMountainMapProposal(
+                    map,
+                    mapMountains.get(map) ?? await readMountainMap(map),
+                    validRegions,
+                ),
+            ] as const),
+        ));
+        const familyProposal = await createMountainFamilyProposal(families, validRegions);
+        // Family contours read the proposed files, so they too are drawn
+        // before anything is written.
+        const familyContourSvgs = await generateMountainFamilyContours(familyJobs, {
+            families: familyProposal.contents,
+            maps: Object.fromEntries(
+                [...familyMaps].map((map) => [map, mapProposals.get(map)!.contents]),
+            ),
+        });
 
         try {
             await commitTextFiles([
-                ...await Promise.all(
-                    [...changedMaps].map((map) =>
-                        createMountainMapProposal(map, mapMountains.get(map)!, validRegions),
-                    ),
-                ),
-                ...(familiesChanged
-                    ? [await createMountainFamilyProposal(families, validRegions)]
-                    : []),
+                ...[...changedMaps].map((map) => mapProposals.get(map)!),
+                ...(familiesChanged ? [familyProposal] : []),
             ]);
             for (const job of contourSvgs) {
                 await writeMountainContour(job.map, job.name, job.svg);
             }
-            for (const key of familyContourJobs) {
-                const [map, familyId] = key.split("\0") as [MountainMapId, string];
-                if (families.some((family) => family.map === map && family.id === familyId)) {
-                    await regenerateMountainFamilyContour(map, familyId);
-                }
+            for (const contour of familyContourSvgs) {
+                await writeContourFile(contour.map, contour.fileName, contour.svg);
             }
         } catch (error) {
             await commitTextFiles([
