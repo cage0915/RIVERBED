@@ -7,6 +7,7 @@ import {
     projectCoordinates,
     type MapBounds,
     type MapContextId,
+    type MapSource,
 } from "../lib/mountains/map";
 import { allMountains } from "../lib/mountains/catalog";
 
@@ -20,7 +21,11 @@ interface Props {
 
 const { latitude, longitude, contextId, mountainName, initialBounds } = Astro.props;
 const context = MAP_CONTEXTS[contextId];
-const source = MAP_SOURCES[context.source];
+const source: MapSource = MAP_SOURCES[context.source];
+const relief = source.relief;
+const attribution = relief
+    ? [...source.attribution, source.elevation]
+    : source.attribution;
 const marker = projectCoordinates(latitude, longitude);
 const effectiveBounds = isValidMapBounds(initialBounds)
     ? initialBounds
@@ -54,6 +59,7 @@ const peaks = allMountains.flatMap((mountain) => {
     data-mountain-map
     data-initialized="false"
     data-source-view-box={source.extent.join(" ")}
+    data-relief={relief ? "true" : undefined}
     aria-label={`${mountainName} location map`}
 >
     <p id={interactionHelpId} class="sr-only">
@@ -77,7 +83,23 @@ const peaks = allMountains.flatMap((mountain) => {
                     source.featureIds.map((featureId) => (
                         <use
                             href={`${source.asset}#${featureId}`}
-                            class="mountain-map__feature"
+                            class="mountain-map__land"
+                        />
+                    ))
+                }
+                {
+                    relief?.levels.map((level, index) => (
+                        <use
+                            href={`${relief.asset}#relief-${level}`}
+                            style={`fill: var(--mountain-map-relief-${index + 1})`}
+                        />
+                    ))
+                }
+                {
+                    source.featureIds.map((featureId) => (
+                        <use
+                            href={`${source.asset}#${featureId}`}
+                            class="mountain-map__boundary"
                         />
                     ))
                 }
@@ -122,7 +144,7 @@ const peaks = allMountains.flatMap((mountain) => {
 
     <div class="mountain-map__footer">
         {
-            source.attribution.map((item, index) => (
+            attribution.map((item, index) => (
                 <>
                     {index > 0 && ", "}
                     <a href={item.url} target="_blank" rel="noreferrer">
@@ -137,9 +159,31 @@ const peaks = allMountains.flatMap((mountain) => {
 <style>
     .mountain-map {
         min-width: 0;
+
+        /* Elevation bands, index 0 for the land below the first relief level:
+           lighter lowlands, darker peaks, with wider steps higher up. The same
+           greys serve both themes. */
+        --mountain-map-relief-0: #e4e4e4;
+        --mountain-map-relief-1: #d3d3d3;
+        --mountain-map-relief-2: #b5b5b5;
+        --mountain-map-relief-3: #939393;
+        --mountain-map-relief-4: #686868;
+        --mountain-map-relief-5: #414141;
     }
 
+    /* The map itself always wears the light theme, so the grey relief reads
+       the same in both themes. Keep these in step with
+       :root[data-theme='light'] in global.css. */
     .mountain-map__frame {
+        color-scheme: light;
+        --color-surface: #d4d4d8;
+        --color-surface-2: #c4c4cc;
+        --color-fg-strong: #09090b;
+        --color-fg-soft: #3f3f46;
+        --color-subtle: #71717a;
+        --color-line-subtle: rgb(0 0 0 / 0.07);
+        --color-focus: rgb(0 0 0 / 0.5);
+        --color-fill-subtle: rgb(0 0 0 / 0.04);
         overflow: hidden;
         border: 1px solid var(--color-line-subtle);
         background:
@@ -165,8 +209,17 @@ const peaks = allMountains.flatMap((mountain) => {
         outline-offset: -3px;
     }
 
-    .mountain-map__feature {
+    .mountain-map__land {
         fill: var(--color-surface-2);
+    }
+
+    .mountain-map[data-relief] .mountain-map__land {
+        fill: var(--mountain-map-relief-0);
+    }
+
+    /* Boundaries are drawn above the relief so it never hides a border. */
+    .mountain-map__boundary {
+        fill: none;
         stroke: var(--color-subtle);
         stroke-width: var(--mountain-map-feature-stroke-width, 0.75);
         stroke-linecap: round;
@@ -247,6 +300,11 @@ const peaks = allMountains.flatMap((mountain) => {
         return values as SvgViewBox;
     };
 
+    /** Boundary lines thicken from MIN to MAX screen pixels as the map
+        zooms in, reaching MAX at BOUNDARY_FULL_ZOOM. */
+    const BOUNDARY_MIN_PX = 1;
+    const BOUNDARY_MAX_PX = 2;
+    const BOUNDARY_FULL_ZOOM = 4;
     /** Other peaks answer the pointer only from this zoom on. */
     const PEAK_LINK_MIN_ZOOM = 2;
     /** How close, in screen pixels, the pointer must be to pick a peak. */
@@ -359,9 +417,17 @@ const peaks = allMountains.flatMap((mountain) => {
                     currentViewBox[2] / canvas.clientWidth,
                     currentViewBox[3] / canvas.clientHeight,
                 );
+                const zoom = initialViewBox[2] / currentViewBox[2];
+                const boundaryPx = Math.min(
+                    BOUNDARY_MAX_PX,
+                    Math.max(
+                        BOUNDARY_MIN_PX,
+                        BOUNDARY_MAX_PX * Math.sqrt(zoom / BOUNDARY_FULL_ZOOM),
+                    ),
+                );
                 canvas.style.setProperty(
                     "--mountain-map-feature-stroke-width",
-                    String(Math.min(0.75, 2 * unitsPerPixel)),
+                    String(Math.min(0.75, boundaryPx * unitsPerPixel)),
                 );
 
                 markerRadius = Math.min(currentViewBox[2], currentViewBox[3]) * 0.015;

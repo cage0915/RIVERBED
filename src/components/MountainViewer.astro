@@ -4,6 +4,7 @@ import { buildPeakFinderEmbedUrl } from "../lib/mountains/panorama";
 import { getMountainContourAssetUrl } from "../lib/mountains/contours";
 import {
     MAP_CONTEXTS,
+    MAP_SOURCES,
     type MapBounds,
     type MapContextId,
 } from "../lib/mountains/map";
@@ -49,16 +50,7 @@ const contourUrl = getMountainContourAssetUrl(
     MAP_CONTEXTS[contextId].source,
     mountainName,
 );
-const contourRegion = MAP_CONTEXTS[contextId].source;
-const contourSource = contourRegion === "taiwan"
-    ? {
-          label: "Ministry of the Interior 20m DTM",
-          url: "https://data.gov.tw/dataset/35430/",
-      }
-    : {
-          label: "GSI DEM10B · resampled to 20m",
-          url: "https://maps.gsi.go.jp/development/ichiran.html#dem",
-      };
+const contourSource = MAP_SOURCES[MAP_CONTEXTS[contextId].source].elevation;
 ---
 
 <section

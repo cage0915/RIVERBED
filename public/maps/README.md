@@ -29,6 +29,29 @@ node scripts/generate-mountain-map-svg.mjs \
   "Japan administrative boundaries"
 ```
 
+## Relief
+
+`taiwan-relief.svg` and `japan-relief.svg` hold stacked elevation layers drawn
+under the outlines: layer `relief-<level>` covers the land at or above
+`<level>` metres, clipped to the outline's coastline. Each region uses the same
+elevation source as its contour assets:
+
+- Taiwan: Ministry of the Interior 20m DTM
+  ([data.gov.tw dataset 35430](https://data.gov.tw/dataset/35430/)). Kinmen and
+  Matsu are outside the DTM and show only the base land colour.
+- Japan: GSI DEM PNG tiles at zoom 8, downloaded and cached on first run.
+
+The relief is clipped to the outline, so regenerate the outline first. For
+Taiwan, download `不分幅_全台及澎湖DEM.zip` from the dataset and extract it to a
+temporary directory. Then run:
+
+```sh
+node --max-old-space-size=8000 scripts/generate-mountain-relief-svg.mjs taiwan \
+  --dtm /tmp/不分幅_全台及澎湖DEM
+
+node scripts/generate-mountain-relief-svg.mjs japan
+```
+
 Required public attribution is rendered by `MountainMap.astro`.
 
 Map sources remain code-owned in `src/lib/mountain-map.ts`. Editable context

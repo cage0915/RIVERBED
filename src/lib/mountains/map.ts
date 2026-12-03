@@ -22,6 +22,17 @@ export type MapSource = {
     asset: string;
     featureIds: string[];
     extent: readonly [number, number, number, number];
+    /** Stacked elevation layers drawn between the land fill and the boundaries. */
+    relief?: {
+        asset: string;
+        /** Ascending metres; layer `relief-<level>` covers land at or above it. */
+        levels: readonly number[];
+    };
+    /** Elevation data behind both the relief bands and the contour panel. */
+    elevation: {
+        label: string;
+        url: string;
+    };
     attribution: Array<{
         label: string;
         url: string;
@@ -73,6 +84,14 @@ export const MAP_SOURCES = {
         asset: "/maps/taiwan-outline.svg",
         featureIds: TAIWAN_FEATURE_IDS,
         extent: [8238.52, 4236.3, 153.99, 179.29],
+        relief: {
+            asset: "/maps/taiwan-relief.svg",
+            levels: [100, 500, 1000, 2000, 3000],
+        },
+        elevation: {
+            label: "Ministry of the Interior",
+            url: "https://data.gov.tw/dataset/35430/",
+        },
         attribution: [
             {
                 label: "geoBoundaries",
@@ -89,6 +108,14 @@ export const MAP_SOURCES = {
         asset: "/maps/japan-outline.svg",
         featureIds: JAPAN_FEATURE_IDS,
         extent: [8397.57, 3559.36, 897.08, 769.44],
+        relief: {
+            asset: "/maps/japan-relief.svg",
+            levels: [100, 500, 1000, 2000, 3000],
+        },
+        elevation: {
+            label: "Geospatial Information Authority of Japan",
+            url: "https://maps.gsi.go.jp/development/ichiran.html#dem",
+        },
         attribution: [
             {
                 label: "geoBoundaries",
