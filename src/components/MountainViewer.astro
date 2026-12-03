@@ -15,7 +15,6 @@ interface Props {
     regionId: MapRegionId;
     mountainName: string;
     elevation: number | null;
-    panorama?: boolean;
     initialBounds?: MapBounds;
     peakFinderEnabled?: boolean;
 }
@@ -26,12 +25,10 @@ const {
     regionId,
     mountainName,
     elevation,
-    panorama,
     initialBounds,
     peakFinderEnabled = true,
 } = Astro.props;
-const hasPanorama = peakFinderEnabled && panorama !== false;
-const panoramaUrl = hasPanorama
+const panoramaUrl = peakFinderEnabled
     ? buildPeakFinderEmbedUrl({
           latitude,
           longitude,
@@ -88,7 +85,7 @@ const contourSource = MAP_SOURCES[MAP_REGIONS[regionId].source].elevation;
             Contour
         </button>
         {
-            hasPanorama && (
+            panoramaUrl && (
                 <button
                     id={panoramaTabId}
                     class="mountain-viewer__tab"

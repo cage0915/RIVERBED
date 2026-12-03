@@ -203,7 +203,6 @@
                                 aria-selected="false"
                                 aria-controls="dev-mountain-panorama-panel"
                                 data-preview-tab="panorama"
-                                disabled
                             >Panorama</button>
                         </div>
                     </div>
@@ -274,12 +273,6 @@
                         data-preview-visible="false"
                     ></p>
                 </section>
-                <div class="dev-mountain-preview-options">
-                    <label class="dev-mountain-check dev-mountain-check--panorama">
-                        <input id="dev-mountain-panorama-enabled" type="checkbox" checked />
-                        <span>Enable PeakFinder Panorama</span>
-                    </label>
-                </div>
             </div>
         </div>
 
@@ -513,8 +506,7 @@
 
     .dev-mountain-section__heading,
     .dev-mountain-preview-card__header,
-    .dev-mountain-actions,
-    .dev-mountain-check {
+    .dev-mountain-actions {
         display: flex;
         align-items: center;
     }
@@ -794,18 +786,6 @@
         font: inherit;
         font-size: 0.72rem;
     }
-
-    .dev-mountain-check { gap: 0.55rem; margin-top: 0.75rem; color: #334155; font-size: 0.78rem; cursor: pointer; }
-    .dev-mountain-check input { width: 1rem; height: 1rem; }
-
-    .dev-mountain-preview-options {
-        display: flex;
-        justify-content: flex-end;
-        margin-top: 0.75rem;
-        padding-right: 0.25rem;
-    }
-
-    .dev-mountain-check--panorama { margin-top: 0; }
 
     .dev-mountain-candidates { display: grid; gap: 0.45rem; margin-top: 0.6rem; }
     .dev-mountain-candidate { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.7rem; padding: 0.65rem; border: 1px solid #e2e8f0; border-radius: 6px; }
@@ -1161,11 +1141,9 @@
         const regionTriggerLabel = byId<HTMLElement>("dev-mountain-region-trigger-label")!;
         const regionMenu = byId<HTMLElement>("dev-mountain-region-menu")!;
         const saveRegionRangeButton = byId<HTMLButtonElement>("dev-mountain-save-region-range")!;
-        const panoramaEnabled = byId<HTMLInputElement>("dev-mountain-panorama-enabled")!;
         const panoramaFrame = byId<HTMLIFrameElement>("dev-mountain-panorama-preview")!;
         const previewTabs = Array.from(dialog.querySelectorAll<HTMLButtonElement>("[data-preview-tab]"));
         const previewPanels = Array.from(dialog.querySelectorAll<HTMLElement>("[data-preview-panel]"));
-        const panoramaTab = byId<HTMLButtonElement>("dev-mountain-panorama-tab")!;
         const contourTab = byId<HTMLButtonElement>("dev-mountain-contour-tab")!;
         const contourPreview = byId<HTMLElement>("dev-mountain-contour-preview")!;
         const contourShell = byId<HTMLElement>("dev-mountain-contour-shell")!;
@@ -1221,7 +1199,6 @@
             longitude: numberOrUndefined(longitudeInput) ?? null,
             description: descriptionInput.value.trim(),
             region: currentRegionId,
-            panorama: panoramaEnabled.checked,
         });
 
         type MountainFormState = ReturnType<typeof readMountainFormState>;
@@ -1645,7 +1622,6 @@
         };
 
         const activatePreview = (mode: PreviewMode, moveFocus = false) => {
-            if (mode === "panorama" && !panoramaEnabled.checked) return;
             if (mode === "contour" && contourTab.disabled) return;
             previewTabs.forEach((tab) => {
                 const selected = tab.dataset.previewTab === mode;
@@ -1661,17 +1637,8 @@
             );
         };
 
-        const updatePanoramaVisibility = (preserveActiveView = false) => {
-            const enabled = panoramaEnabled.checked;
-            panoramaTab.disabled = !enabled;
-            if (!enabled && !preserveActiveView) {
-                panoramaFrame.removeAttribute("src");
-                activatePreview("location");
-            }
-        };
-
         const refreshPanorama = () => {
-            if (!panoramaEnabled.checked || !currentMountain) return;
+            if (!currentMountain) return;
             const latitude = numberOrUndefined(latitudeInput);
             const longitude = numberOrUndefined(longitudeInput);
             if (latitude === undefined || longitude === undefined) {
@@ -1850,11 +1817,9 @@
             descriptionInput.value = mountain.description;
             latitudeInput.value = mountain.location ? String(mountain.location.latitude) : "";
             longitudeInput.value = mountain.location ? String(mountain.location.longitude) : "";
-            panoramaEnabled.checked = mountain.panorama !== false;
             candidatesRoot.innerHTML = "";
             lookupStatus.textContent = "";
             panoramaFrame.removeAttribute("src");
-            updatePanoramaVisibility(true);
             refreshContour(false, true);
             selectRegion(mountain.location?.region ?? "");
             savedMountainFormState = getMountainFormState();
@@ -1874,8 +1839,6 @@
                     ? ""
                     : String(state.longitude);
                 descriptionInput.value = state.description;
-                panoramaEnabled.checked = state.panorama;
-                updatePanoramaVisibility(true);
                 selectRegion(state.region);
                 contourPreviewNeedsSave = pendingDraft.forceContour;
                 updateMapMarker();
@@ -1883,7 +1846,7 @@
             filterRegionId = listedRegionId(mountain);
             populateMountainSelect(mountain.name);
             renderRegionTrigger();
-            if (activePreviewMode === "panorama" && panoramaEnabled.checked) {
+            if (activePreviewMode === "panorama") {
                 refreshPanorama();
             }
             isLoadingMountain = false;
@@ -2026,7 +1989,6 @@
                 ...(baseMountain.coverKey
                     ? { coverKey: baseMountain.coverKey }
                     : {}),
-                panorama: state.panorama,
             };
             if (state.latitude !== null && state.longitude !== null) {
                 mountain.location = {
@@ -2491,17 +2453,12 @@
             }
         });
 
-        panoramaEnabled.addEventListener("change", () => {
-            updatePanoramaVisibility();
-        });
-
         [
             alternateNameInput,
             elevationInput,
             latitudeInput,
             longitudeInput,
             descriptionInput,
-            panoramaEnabled,
         ].forEach((control) => {
             control.addEventListener("input", updateSaveButtonState);
             control.addEventListener("change", updateSaveButtonState);

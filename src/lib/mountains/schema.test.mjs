@@ -26,7 +26,6 @@ const valid = (overrides = {}) => ({
             north: 24.72,
         },
     },
-    panorama: true,
     ...overrides,
 });
 
@@ -94,7 +93,7 @@ test("stored parsing never coerces form values", () => {
         /name/i,
     );
     assert.throws(
-        () => parseMountain(valid({ panorama: "true" }), regions),
+        () => parseMountain(valid({ panorama: true }), regions),
         /panorama/i,
     );
 });

@@ -7,7 +7,7 @@ import { parseMountain } from "./schema.ts";
 
 const regions = new Set(["tw-dabajian"]);
 
-test("mountain editor stores panorama as a boolean and omits lookup metadata", () => {
+test("mountain editor omits lookup metadata and the retired panorama setting", () => {
     assert.deepEqual(
         sanitizeMountainEntry(
             {
@@ -50,27 +50,6 @@ test("mountain editor stores panorama as a boolean and omits lookup metadata", (
                     north: 24.72,
                 },
             },
-            panorama: true,
-        },
-    );
-});
-
-test("mountain editor preserves an explicitly disabled panorama", () => {
-    assert.deepEqual(
-        sanitizeMountainEntry(
-            {
-                name: "山",
-                elevation: null,
-                description: "",
-                panorama: false,
-            },
-            regions,
-        ),
-        {
-            name: "山",
-            elevation: null,
-            description: "",
-            panorama: false,
         },
     );
 });
@@ -95,26 +74,6 @@ test("mountain editor rounds elevations and coordinates to storage precision", (
         longitude: 121.765433,
         region: "tw-dabajian",
     });
-});
-
-test("mountain editor allows panorama to default on before location is added", () => {
-    assert.deepEqual(
-        sanitizeMountainEntry(
-            {
-                name: "山",
-                elevation: null,
-                description: "",
-                panorama: true,
-            },
-            regions,
-        ),
-        {
-            name: "山",
-            elevation: null,
-            description: "",
-            panorama: true,
-        },
-    );
 });
 
 test("mountain editor rejects unknown regions and incomplete coordinates", () => {
@@ -173,7 +132,6 @@ test("mountain editor output satisfies the canonical stored schema", () => {
                 longitude: "121.7654326",
                 region: "tw-dabajian",
             },
-            panorama: false,
             dataSource: { wikidataId: "Q1" },
         },
         regions,

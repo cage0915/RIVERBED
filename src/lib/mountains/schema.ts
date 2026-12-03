@@ -14,7 +14,6 @@ export type Mountain = {
     description: string;
     coverKey?: string;
     location?: MountainLocation;
-    panorama?: boolean;
 };
 
 export type MountainCoverKey = {
@@ -31,7 +30,6 @@ const ROOT_FIELDS = [
     "description",
     "coverKey",
     "location",
-    "panorama",
 ] as const;
 const LOCATION_FIELDS = [
     "latitude",
@@ -221,13 +219,6 @@ export function parseMountain(
     if (candidate.location !== undefined) {
         result.location = parseLocation(candidate.location, regionIds);
     }
-    if (candidate.panorama !== undefined) {
-        if (typeof candidate.panorama !== "boolean") {
-            throw new Error("panorama must be a boolean");
-        }
-        result.panorama = candidate.panorama;
-    }
-
     return result;
 }
 

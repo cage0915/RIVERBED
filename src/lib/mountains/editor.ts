@@ -105,12 +105,5 @@ export function sanitizeMountainEntry(
         }
     }
 
-    if (candidate.panorama !== undefined && candidate.panorama !== null) {
-        if (typeof candidate.panorama !== "boolean") {
-            throw new Error("Invalid panorama settings");
-        }
-        result.panorama = candidate.panorama;
-    }
-
     return parseMountain(result, regionIds);
 }

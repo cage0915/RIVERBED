@@ -8,8 +8,7 @@
       "latitude": 25.170725,
       "longitude": 121.553454,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "七星山東峰",
@@ -55,8 +54,7 @@
       "latitude": 23.297239,
       "longitude": 121.028688,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "三角錐山",
@@ -67,8 +65,7 @@
       "latitude": 24.209582,
       "longitude": 121.590528,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "大屯山",
@@ -79,8 +76,7 @@
       "latitude": 25.1786,
       "longitude": 121.522,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "大屯山西峰",
@@ -91,8 +87,7 @@
       "latitude": 25.171115,
       "longitude": 121.513467,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "大屯山南峰",
@@ -103,8 +98,7 @@
       "latitude": 25.169972,
       "longitude": 121.517647,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "大水窟山",
@@ -120,8 +114,7 @@
     "name": "大母母山",
     "elevation": null,
     "description": "",
-    "coverKey": "y/2018-on-two-wheels-w/049.jpg",
-    "panorama": true
+    "coverKey": "y/2018-on-two-wheels-w/049.jpg"
   },
   {
     "name": "大尖山",
@@ -132,8 +125,7 @@
       "latitude": 23.589997,
       "longitude": 120.623146,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "大油坑",
@@ -149,8 +141,7 @@
       "latitude": 24.330786,
       "longitude": 121.121224,
       "region": "tw-xueshan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "大雪山北峰",
@@ -166,8 +157,7 @@
       "latitude": 23.487134,
       "longitude": 120.637259,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "大塔山",
@@ -178,8 +168,7 @@
       "latitude": 23.53579,
       "longitude": 120.808,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "大劍山",
@@ -190,8 +179,7 @@
       "latitude": 24.340966,
       "longitude": 121.200445,
       "region": "tw-xueshan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "大霸尖山",
@@ -203,8 +191,7 @@
       "latitude": 24.457719,
       "longitude": 121.258072,
       "region": "tw-xueshan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "小油坑",
@@ -235,8 +222,7 @@
       "latitude": 24.455544,
       "longitude": 121.252218,
       "region": "tw-xueshan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "小觀音山",
@@ -263,8 +249,7 @@
       "latitude": 24.310175,
       "longitude": 121.416257,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "中央尖山東峰",
@@ -305,8 +290,7 @@
       "latitude": 24.439004,
       "longitude": 121.258111,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "日湯真山",
@@ -332,8 +316,7 @@
       "latitude": 24.37732,
       "longitude": 120.73097,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "出雲山",
@@ -365,8 +348,7 @@
       "latitude": 22.626995,
       "longitude": 120.761369,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "北坑山",
@@ -382,8 +364,7 @@
       "latitude": 24.791941,
       "longitude": 121.453774,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "北稜角",
@@ -394,8 +375,7 @@
       "latitude": 24.3878,
       "longitude": 121.231,
       "region": "tw-xueshan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "半屏山",
@@ -406,8 +386,7 @@
       "latitude": 25.101653,
       "longitude": 121.868448,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "卡社大山",
@@ -432,14 +411,12 @@
   {
     "name": "布伕奇寒山",
     "elevation": null,
-    "description": "",
-    "panorama": true
+    "description": ""
   },
   {
     "name": "布秀蘭山",
     "elevation": null,
-    "description": "",
-    "panorama": true
+    "description": ""
   },
   {
     "name": "布拉克桑山",
@@ -450,8 +427,7 @@
       "latitude": 23.233115,
       "longitude": 121.078602,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "本鄉山",
@@ -478,8 +454,7 @@
       "latitude": 23.470022,
       "longitude": 120.957247,
       "region": "tw-yushan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "玉山北北峰",
@@ -490,8 +465,7 @@
       "latitude": 23.491229,
       "longitude": 120.959072,
       "region": "tw-yushan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "玉山北峰",
@@ -502,8 +476,7 @@
       "latitude": 23.487401,
       "longitude": 120.959416,
       "region": "tw-yushan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "玉山西峰",
@@ -524,8 +497,7 @@
       "latitude": 23.446556,
       "longitude": 120.958824,
       "region": "tw-yushan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "玉德山",
@@ -566,8 +538,7 @@
       "latitude": 24.2025,
       "longitude": 121.109,
       "region": "tw-xueshan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "白姑大山西南峰",
@@ -583,8 +554,7 @@
       "latitude": 24.1906,
       "longitude": 121.09399,
       "region": "tw-xueshan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "石筍尖",
@@ -595,8 +565,7 @@
       "latitude": 25.03093,
       "longitude": 121.72121,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "合歡山",
@@ -612,8 +581,7 @@
       "latitude": 24.181363,
       "longitude": 121.281327,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "合歡東峰",
@@ -624,8 +592,7 @@
       "latitude": 24.13567,
       "longitude": 121.28111,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "向天山",
@@ -636,8 +603,7 @@
       "latitude": 25.17288,
       "longitude": 121.50268,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "向陽山",
@@ -648,8 +614,7 @@
       "latitude": 23.284301,
       "longitude": 120.992489,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "向陽山北峰",
@@ -660,8 +625,7 @@
       "latitude": 23.2913,
       "longitude": 121.00848,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "安東軍山",
@@ -692,8 +656,7 @@
       "latitude": 25.214109,
       "longitude": 121.563397,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "西大武山",
@@ -725,8 +688,7 @@
       "latitude": 23.497013,
       "longitude": 121.057764,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "見晴山",
@@ -742,8 +704,7 @@
       "latitude": 24.3067,
       "longitude": 121.188,
       "region": "tw-xueshan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "卑南主山",
@@ -754,8 +715,7 @@
       "latitude": 23.051099,
       "longitude": 120.87421,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "卑南主山北峰",
@@ -781,8 +741,7 @@
       "latitude": 24.086327,
       "longitude": 121.323332,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "奇萊北峰",
@@ -793,8 +752,7 @@
       "latitude": 24.118527,
       "longitude": 121.335854,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "奇萊南峰",
@@ -825,8 +783,7 @@
       "latitude": 24.1858,
       "longitude": 120.958,
       "region": "tw-xueshan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "東洗水山",
@@ -847,8 +804,7 @@
       "latitude": 24.4578,
       "longitude": 121.272,
       "region": "tw-xueshan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "東巒大山",
@@ -864,8 +820,7 @@
       "latitude": 23.562513,
       "longitude": 120.820732,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "林田山",
@@ -886,8 +841,7 @@
       "latitude": 24.3222,
       "longitude": 121.205,
       "region": "tw-xueshan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "治茆山",
@@ -898,8 +852,7 @@
       "latitude": 23.7447,
       "longitude": 120.981,
       "region": "tw-yushan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "治茆山南峰",
@@ -920,8 +873,7 @@
       "latitude": 22.57222,
       "longitude": 120.74861,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "南玉山",
@@ -943,8 +895,7 @@
       "latitude": 24.361795,
       "longitude": 121.439461,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "南雙頭山",
@@ -955,8 +906,7 @@
       "latitude": 23.345824,
       "longitude": 121.010571,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "品田山",
@@ -967,8 +917,7 @@
       "latitude": 24.430077,
       "longitude": 121.27037,
       "region": "tw-xueshan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "屏風山",
@@ -989,8 +938,7 @@
       "latitude": 25.1742,
       "longitude": 121.505,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "桃山",
@@ -1001,8 +949,7 @@
       "latitude": 24.432585,
       "longitude": 121.304851,
       "region": "tw-xueshan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "海諾南山",
@@ -1013,8 +960,7 @@
       "latitude": 23.186396,
       "longitude": 120.912054,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "紗帽山",
@@ -1025,8 +971,7 @@
       "latitude": 25.14842,
       "longitude": 121.543287,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "素密達山",
@@ -1057,8 +1002,7 @@
       "latitude": 23.57732,
       "longitude": 120.96274,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "郡大山北峰",
@@ -1084,8 +1028,7 @@
       "latitude": 23.521949,
       "longitude": 121.11739,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "馬博拉斯山",
@@ -1106,8 +1049,7 @@
       "latitude": 25.118889,
       "longitude": 121.849189,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "基隆山東峰",
@@ -1118,8 +1060,7 @@
       "latitude": 25.1201,
       "longitude": 121.85528,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "基隆嶼",
@@ -1135,8 +1076,7 @@
       "latitude": 24.235402,
       "longitude": 121.651605,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "畢祿山",
@@ -1147,8 +1087,7 @@
       "latitude": 24.213596,
       "longitude": 121.3472,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "連理山",
@@ -1165,8 +1104,7 @@
       "latitude": 22.895095,
       "longitude": 121.188404,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "雪山主峰",
@@ -1178,8 +1116,7 @@
       "latitude": 24.383281,
       "longitude": 121.231926,
       "region": "tw-xueshan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "雪山北峰",
@@ -1190,8 +1127,7 @@
       "latitude": 24.414715,
       "longitude": 121.240389,
       "region": "tw-xueshan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "雪山西峰",
@@ -1217,8 +1153,7 @@
       "latitude": 22.801309,
       "longitude": 120.760396,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "凱蘭特崑山",
@@ -1239,8 +1174,7 @@
       "latitude": 25.106393,
       "longitude": 121.865823,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "無明山",
@@ -1251,8 +1185,7 @@
       "latitude": 24.255698,
       "longitude": 121.384775,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "雲水山",
@@ -1268,8 +1201,7 @@
       "latitude": 23.353791,
       "longitude": 120.975828,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "雲峰中峰",
@@ -1290,8 +1222,7 @@
       "latitude": 23.52926,
       "longitude": 120.7813,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "塔關山",
@@ -1312,8 +1243,7 @@
       "latitude": 23.316461,
       "longitude": 121.127403,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "新望嶺",
@@ -1324,8 +1254,7 @@
       "latitude": 23.296028,
       "longitude": 120.782759,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "新港山",
@@ -1336,8 +1265,7 @@
       "latitude": 23.13973,
       "longitude": 121.32227,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "溪頭山",
@@ -1348,8 +1276,7 @@
       "latitude": 23.27779,
       "longitude": 120.968403,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "達芬尖山",
@@ -1375,8 +1302,7 @@
       "latitude": 24.47859,
       "longitude": 121.10898,
       "region": "tw-xueshan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "綠島",
@@ -1392,8 +1318,7 @@
       "latitude": 24.379273,
       "longitude": 121.21534,
       "region": "tw-xueshan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "鳳林山",
@@ -1404,8 +1329,7 @@
       "latitude": 23.7614,
       "longitude": 121.389,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "鳶嘴山",
@@ -1416,8 +1340,7 @@
       "latitude": 24.241053,
       "longitude": 120.954981,
       "region": "tw-xueshan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "劍山",
@@ -1428,8 +1351,7 @@
       "latitude": 24.295523,
       "longitude": 121.170062,
       "region": "tw-xueshan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "劍南尖山",
@@ -1455,8 +1377,7 @@
       "latitude": 24.425,
       "longitude": 121.249,
       "region": "tw-xueshan-range"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "鋸山",
@@ -1498,8 +1419,7 @@
       "latitude": 24.610166,
       "longitude": 121.075664,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "櫧山",
@@ -1515,8 +1435,7 @@
       "latitude": 23.228129,
       "longitude": 120.91173,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "關山北峰",
@@ -1537,8 +1456,7 @@
       "latitude": 22.695957,
       "longitude": 120.784528,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "魔保來山",
@@ -1549,8 +1467,7 @@
       "latitude": 23.28184,
       "longitude": 120.97256,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "巒潭山",
@@ -1571,8 +1488,7 @@
       "latitude": 23.24491,
       "longitude": 120.93768,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   },
   {
     "name": "觀音山",
@@ -1583,7 +1499,6 @@
       "latitude": 25.135957,
       "longitude": 121.426525,
       "region": "tw-mainland"
-    },
-    "panorama": true
+    }
   }
 ]
