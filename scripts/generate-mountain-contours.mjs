@@ -19,11 +19,24 @@ const GRID_SPACING_METRES = 20;
 let GRID_WIDTH = 21;
 let GRID_HEIGHT = 21;
 let BOUNDARY_METRES = 400;
-const INTERPOLATION_SCALE = 4;
-const WORKING_GRID_SPACING_METRES =
-  GRID_SPACING_METRES / INTERPOLATION_SCALE;
-const CONTOUR_INTERVAL_METRES = 20;
-const INDEX_CONTOUR_INTERVAL_METRES = 100;
+// The source grid is interpolated this many times finer before contouring.
+// Large family areas use a coarser working grid: their lines are spaced
+// further apart, and a 4x grid over several kilometres is slow to trace.
+const MAX_INTERPOLATION_SCALE = 4;
+const MAX_WORKING_GRID_CELLS = 1600;
+let INTERPOLATION_SCALE = MAX_INTERPOLATION_SCALE;
+let WORKING_GRID_SPACING_METRES = GRID_SPACING_METRES / INTERPOLATION_SCALE;
+// Contours are drawn at the smallest of these intervals that keeps the area's
+// elevation range under MAX_CONTOUR_LEVELS lines and keeps lines on its steep
+// slopes (STEEP_SLOPE_PERCENTILE) at least MIN_LINE_GAP_FRACTION of the frame
+// width apart, so a wide, steep family area does not turn into a solid mass of
+// lines. Every INDEX_CONTOUR_FACTOR-th line is an index contour; it is drawn
+// like the others but kept in its own path.
+const CONTOUR_INTERVAL_STEPS_METRES = [20, 50, 100, 200, 500];
+const MAX_CONTOUR_LEVELS = 40;
+const STEEP_SLOPE_PERCENTILE = 0.9;
+const MIN_LINE_GAP_FRACTION = 0.006;
+const INDEX_CONTOUR_FACTOR = 5;
 const SVG_WIDTH = 177;
 const SVG_HEIGHT = 100;
 const GSI_ZOOM = 14;
@@ -438,6 +451,41 @@ function lineToPath(points, width, height) {
   return isClosed ? `${pathData}Z` : pathData;
 }
 
+/** The rise per metre that STEEP_SLOPE_PERCENTILE of the area stays under. */
+function steepSlope(values, width, height) {
+  const slopes = [];
+  for (let y = 0; y < height - 1; y += 1) {
+    for (let x = 0; x < width - 1; x += 1) {
+      const here = values[y * width + x];
+      const east = values[y * width + x + 1];
+      const south = values[(y + 1) * width + x];
+      if (![here, east, south].every(Number.isFinite)) continue;
+      slopes.push(Math.hypot(east - here, south - here) / WORKING_GRID_SPACING_METRES);
+    }
+  }
+  if (slopes.length === 0) return 0;
+  slopes.sort((left, right) => left - right);
+  return slopes[Math.floor((slopes.length - 1) * STEEP_SLOPE_PERCENTILE)];
+}
+
+function contourIntervalFor(elevationRange, slope) {
+  const minimumForGap = slope * MIN_LINE_GAP_FRACTION * BOUNDARY_METRES;
+  return (
+    CONTOUR_INTERVAL_STEPS_METRES.find(
+      (interval) =>
+        elevationRange / interval <= MAX_CONTOUR_LEVELS &&
+        interval >= minimumForGap,
+    ) ?? CONTOUR_INTERVAL_STEPS_METRES.at(-1)
+  );
+}
+
+function interpolationScaleFor(gridCells) {
+  for (let scale = MAX_INTERPOLATION_SCALE; scale > 1; scale /= 2) {
+    if (gridCells * scale <= MAX_WORKING_GRID_CELLS) return scale;
+  }
+  return 1;
+}
+
 function renderSvg(values, width, height, metadata) {
   const valid = values.filter(Number.isFinite);
   if (valid.length < values.length * 0.45) {
@@ -449,17 +497,23 @@ function renderSvg(values, width, height, metadata) {
     minimum = Math.min(minimum, value);
     maximum = Math.max(maximum, value);
   }
-  const firstLevel =
-    Math.ceil(minimum / CONTOUR_INTERVAL_METRES) * CONTOUR_INTERVAL_METRES;
+  const slope = steepSlope(values, width, height);
+  const contourInterval = contourIntervalFor(maximum - minimum, slope);
+  if (debug) {
+    process.stdout.write(
+      `${metadata.name}: range ${Math.round(maximum - minimum)}m, steep slope ${slope.toFixed(2)}, interval ${contourInterval}m\n`,
+    );
+  }
+  const indexInterval = contourInterval * INDEX_CONTOUR_FACTOR;
+  const firstLevel = Math.ceil(minimum / contourInterval) * contourInterval;
   const paths = { minor: [], index: [] };
 
   for (
     let level = firstLevel;
     level <= maximum;
-    level += CONTOUR_INTERVAL_METRES
+    level += contourInterval
   ) {
-    const target =
-      level % INDEX_CONTOUR_INTERVAL_METRES === 0 ? "index" : "minor";
+    const target = level % indexInterval === 0 ? "index" : "minor";
     const lines = stitchSegments(
       segmentsForLevel(values, width, height, level),
     );
@@ -469,9 +523,9 @@ function renderSvg(values, width, height, metadata) {
     }
   }
 
-  const description = `${metadata.name} contours for a ${BOUNDARY_METRES}m by ${BOUNDARY_METRES}m area, generated from ${metadata.source} with a ${WORKING_GRID_SPACING_METRES}m interpolated working grid`;
+  const description = `${metadata.name} contours every ${contourInterval}m for a ${BOUNDARY_METRES}m by ${BOUNDARY_METRES}m area, generated from ${metadata.source} with a ${WORKING_GRID_SPACING_METRES}m interpolated working grid`;
   return [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SVG_WIDTH} ${SVG_HEIGHT}" preserveAspectRatio="none" role="presentation" data-boundary-metres="${BOUNDARY_METRES}" data-source-grid-spacing="${GRID_SPACING_METRES}" data-working-grid-spacing="${WORKING_GRID_SPACING_METRES}" data-contour-interval="${CONTOUR_INTERVAL_METRES}">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SVG_WIDTH} ${SVG_HEIGHT}" preserveAspectRatio="none" role="presentation" data-boundary-metres="${BOUNDARY_METRES}" data-source-grid-spacing="${GRID_SPACING_METRES}" data-working-grid-spacing="${WORKING_GRID_SPACING_METRES}" data-contour-interval="${contourInterval}" data-index-contour-interval="${indexInterval}">`,
     `<desc>${description}</desc>`,
     `<path d="${paths.minor.join("")}" fill="none" stroke="#111827" stroke-opacity=".7" stroke-width=".42" stroke-linecap="round" stroke-linejoin="round"/>`,
     `<path d="${paths.index.join("")}" fill="none" stroke="#111827" stroke-opacity=".7" stroke-width=".42" stroke-linecap="round" stroke-linejoin="round"/>`,
@@ -840,6 +894,8 @@ async function main() {
       BOUNDARY_METRES = mountain.boundaryMetres;
       GRID_WIDTH = BOUNDARY_METRES / GRID_SPACING_METRES + 1;
       GRID_HEIGHT = GRID_WIDTH;
+      INTERPOLATION_SCALE = interpolationScaleFor(GRID_WIDTH - 1);
+      WORKING_GRID_SPACING_METRES = GRID_SPACING_METRES / INTERPOLATION_SCALE;
       const sample =
         map === "taiwan"
           ? await taiwanSampler(mountain.location)
@@ -900,7 +956,7 @@ async function main() {
     }
   }
   process.stdout.write(
-    `Generated ${generated} contour SVG files from 20m source data with a ${WORKING_GRID_SPACING_METRES}m interpolated working grid.\n`,
+    `Generated ${generated} contour SVG files from 20m source data.\n`,
   );
 }
 
