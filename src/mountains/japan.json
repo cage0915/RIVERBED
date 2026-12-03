@@ -41,8 +41,15 @@
   },
   {
     "name": "大汝山",
-    "elevation": null,
-    "description": ""
+    "elevation": 3015,
+    "description": "",
+    "alternateName": "おおなんじやま",
+    "familyId": "立山",
+    "location": {
+      "latitude": 36.57597,
+      "longitude": 137.61977,
+      "region": "jp-northern-alps"
+    }
   },
   {
     "name": "大林山",
@@ -469,8 +476,15 @@
   },
   {
     "name": "雄山",
-    "elevation": null,
-    "description": ""
+    "elevation": 3003,
+    "description": "",
+    "alternateName": "おやま",
+    "familyId": "立山",
+    "location": {
+      "latitude": 36.57315,
+      "longitude": 137.61789,
+      "region": "jp-northern-alps"
+    }
   },
   {
     "name": "飯縄山",
