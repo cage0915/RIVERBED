@@ -8,6 +8,7 @@ import {
     type MapBounds,
     type MapContextId,
 } from "../lib/mountains/map";
+import { allMountains } from "../lib/mountains/catalog";
 
 interface Props {
     latitude: number;
@@ -29,6 +30,23 @@ const initialViewBoxParts = initialViewBox.split(" ").map(Number);
 const initialMarkerRadius =
     Math.min(initialViewBoxParts[2], initialViewBoxParts[3]) * 0.015;
 const interactionHelpId = `${contextId}-map-help`;
+// Every other mapped mountain drawn on the same source map, as faint dots
+// that link to their own tag pages once the map is zoomed in.
+const peaks = allMountains.flatMap((mountain) => {
+    const peakLocation = mountain.location;
+    if (
+        mountain.name === mountainName ||
+        !peakLocation ||
+        MAP_CONTEXTS[peakLocation.mapContext]?.source !== context.source
+    ) {
+        return [];
+    }
+    return [{
+        name: mountain.name,
+        href: `/yama/tags/${encodeURIComponent(mountain.name)}`,
+        ...projectCoordinates(peakLocation.latitude, peakLocation.longitude),
+    }];
+});
 ---
 
 <section
@@ -64,6 +82,24 @@ const interactionHelpId = `${contextId}-map-help`;
                     ))
                 }
             </g>
+
+            <g class="mountain-map__peaks">
+                {
+                    peaks.map((peak) => (
+                        <circle
+                            class="mountain-map__peak"
+                            data-map-peak
+                            data-name={peak.name}
+                            data-href={peak.href}
+                            cx={peak.x}
+                            cy={peak.y}
+                            r={initialMarkerRadius * 0.5}
+                        />
+                    ))
+                }
+            </g>
+
+            <text class="mountain-map__peak-label" data-map-peak-label aria-hidden="true" />
 
             <g
                 class="mountain-map__marker"
@@ -137,14 +173,41 @@ const interactionHelpId = `${contextId}-map-help`;
         stroke-linejoin: round;
     }
 
+    /* Peaks and the marker sit in a ring of the land colour, so a boundary
+       line running beneath them is cut instead of merging with the dot. */
+    .mountain-map__peak {
+        fill: var(--color-fg-soft);
+        stroke: var(--color-surface-2);
+        stroke-width: 3;
+        paint-order: stroke;
+        vector-effect: non-scaling-stroke;
+    }
+
+    .mountain-map__peak[data-active="true"] {
+        fill: var(--color-fg-strong);
+    }
+
+    .mountain-map__canvas[data-peak-hover="true"] {
+        cursor: pointer;
+    }
+
+    .mountain-map__peak-label {
+        fill: var(--color-fg-strong);
+        paint-order: stroke;
+        stroke: var(--color-surface);
+        stroke-linejoin: round;
+        pointer-events: none;
+    }
+
     .mountain-map__marker-halo {
         fill: color-mix(in srgb, var(--color-fg-strong) 20%, transparent);
     }
 
     .mountain-map__marker-core {
         fill: var(--color-fg-strong);
-        stroke: var(--color-page);
-        stroke-width: 1;
+        stroke: var(--color-surface-2);
+        stroke-width: 4;
+        paint-order: stroke;
         vector-effect: non-scaling-stroke;
     }
 
@@ -167,6 +230,7 @@ const interactionHelpId = `${contextId}-map-help`;
 </style>
 
 <script>
+    import { navigate } from "astro:transitions/client";
     import { installPageLifecycle } from "../lib/client-page-lifecycle";
     import {
         constrainMapViewBox,
@@ -183,6 +247,16 @@ const interactionHelpId = `${contextId}-map-help`;
         return values as SvgViewBox;
     };
 
+    /** Other peaks answer the pointer only from this zoom on. */
+    const PEAK_LINK_MIN_ZOOM = 2;
+    /** How close, in screen pixels, the pointer must be to pick a peak. */
+    const PEAK_HIT_PX = 12;
+    /** Peak dot radius against the current marker's core, at rest and under the pointer. */
+    const PEAK_RADIUS = 0.5;
+    const ACTIVE_PEAK_RADIUS = 0.8;
+    /** A press that moves further than this is a drag, not a click. */
+    const CLICK_SLOP_PX = 4;
+
     function initMountainMaps() {
         document.querySelectorAll<HTMLElement>("[data-mountain-map]").forEach((root) => {
             if (root.dataset.initialized === "true") return;
@@ -192,6 +266,16 @@ const interactionHelpId = `${contextId}-map-help`;
             const markerCore = root.querySelector<SVGCircleElement>("[data-map-marker-core]");
             const initialViewBox = parseViewBox(canvas?.dataset.initialViewBox);
             const sourceViewBox = parseViewBox(root.dataset.sourceViewBox);
+            const peakLabel = root.querySelector<SVGTextElement>("[data-map-peak-label]");
+            const peaks = [...root.querySelectorAll<SVGCircleElement>("[data-map-peak]")].map(
+                (element) => ({
+                    element,
+                    x: Number(element.getAttribute("cx")),
+                    y: Number(element.getAttribute("cy")),
+                    name: element.dataset.name ?? "",
+                    href: element.dataset.href ?? "",
+                }),
+            );
 
             if (!canvas || !markerHalo || !markerCore || !initialViewBox || !sourceViewBox) {
                 root.dataset.initialized = "true";
@@ -199,6 +283,65 @@ const interactionHelpId = `${contextId}-map-help`;
             }
 
             let currentViewBox: SvgViewBox = [...initialViewBox];
+            let unitsPerPixel = 1;
+            let markerRadius = 0;
+            let activePeak: (typeof peaks)[number] | null = null;
+            let pressStart: { x: number; y: number } | null = null;
+            let pressMoved = false;
+
+            const peaksInteractive = () =>
+                initialViewBox[2] / currentViewBox[2] >= PEAK_LINK_MIN_ZOOM;
+
+            const peakAt = (clientX: number, clientY: number) => {
+                if (!peaksInteractive()) return null;
+                const matrix = canvas.getScreenCTM();
+                if (!matrix) return null;
+                const point = new DOMPoint(clientX, clientY).matrixTransform(matrix.inverse());
+                const reach = PEAK_HIT_PX * unitsPerPixel;
+                let nearest: (typeof peaks)[number] | null = null;
+                let nearestDistance = reach;
+                for (const peak of peaks) {
+                    const distance = Math.hypot(peak.x - point.x, peak.y - point.y);
+                    if (distance <= nearestDistance) {
+                        nearest = peak;
+                        nearestDistance = distance;
+                    }
+                }
+                return nearest;
+            };
+
+            const sizePeak = (peak: (typeof peaks)[number]) => {
+                const scale = peak === activePeak ? ACTIVE_PEAK_RADIUS : PEAK_RADIUS;
+                peak.element.setAttribute("r", String(markerRadius * scale));
+            };
+
+            const setActivePeak = (peak: (typeof peaks)[number] | null) => {
+                if (peak === activePeak) return;
+                const previous = activePeak;
+                activePeak = peak;
+                if (previous) {
+                    previous.element.removeAttribute("data-active");
+                    sizePeak(previous);
+                }
+                if (peak) sizePeak(peak);
+                canvas.dataset.peakHover = String(peak !== null);
+                if (!peakLabel) return;
+                if (!peak) {
+                    peakLabel.textContent = "";
+                    return;
+                }
+                peak.element.dataset.active = "true";
+                peakLabel.textContent = peak.name;
+                placePeakLabel();
+            };
+
+            const placePeakLabel = () => {
+                if (!peakLabel || !activePeak) return;
+                peakLabel.setAttribute("x", String(activePeak.x + 8 * unitsPerPixel));
+                peakLabel.setAttribute("y", String(activePeak.y - 6 * unitsPerPixel));
+                peakLabel.style.fontSize = `${12 * unitsPerPixel}px`;
+                peakLabel.style.strokeWidth = `${3 * unitsPerPixel}px`;
+            };
             const pointers = new Map<number, { x: number; y: number }>();
             let lastPinchDistance: number | null = null;
             let lastPinchCentre: { x: number; y: number } | null = null;
@@ -212,7 +355,7 @@ const interactionHelpId = `${contextId}-map-help`;
                     "viewBox",
                     currentViewBox.map((value) => Number(value.toFixed(4))).join(" "),
                 );
-                const unitsPerPixel = Math.max(
+                unitsPerPixel = Math.max(
                     currentViewBox[2] / canvas.clientWidth,
                     currentViewBox[3] / canvas.clientHeight,
                 );
@@ -221,9 +364,14 @@ const interactionHelpId = `${contextId}-map-help`;
                     String(Math.min(0.75, 2 * unitsPerPixel)),
                 );
 
-                const radius = Math.min(currentViewBox[2], currentViewBox[3]) * 0.015;
-                markerHalo.setAttribute("r", String(radius * 2.35));
-                markerCore.setAttribute("r", String(radius));
+                markerRadius = Math.min(currentViewBox[2], currentViewBox[3]) * 0.015;
+                markerHalo.setAttribute("r", String(markerRadius * 2.35));
+                markerCore.setAttribute("r", String(markerRadius));
+                for (const peak of peaks) {
+                    sizePeak(peak);
+                }
+                if (!peaksInteractive()) setActivePeak(null);
+                placePeakLabel();
             };
 
             renderViewBox(currentViewBox);
@@ -263,6 +411,12 @@ const interactionHelpId = `${contextId}-map-help`;
             canvas.addEventListener("pointerdown", (event) => {
                 if (event.button !== 0) return;
                 pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+                if (pointers.size === 1) {
+                    pressStart = { x: event.clientX, y: event.clientY };
+                    pressMoved = false;
+                } else {
+                    pressMoved = true;
+                }
                 canvas.setPointerCapture(event.pointerId);
                 canvas.dataset.dragging = "true";
                 if (pointers.size === 2) {
@@ -277,7 +431,19 @@ const interactionHelpId = `${contextId}-map-help`;
 
             canvas.addEventListener("pointermove", (event) => {
                 const previousPosition = pointers.get(event.pointerId);
-                if (!previousPosition) return;
+                if (!previousPosition) {
+                    if (event.pointerType === "mouse") {
+                        setActivePeak(peakAt(event.clientX, event.clientY));
+                    }
+                    return;
+                }
+                if (
+                    pressStart &&
+                    Math.hypot(event.clientX - pressStart.x, event.clientY - pressStart.y) >
+                        CLICK_SLOP_PX
+                ) {
+                    pressMoved = true;
+                }
                 pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
 
                 const matrix = canvas.getScreenCTM();
@@ -331,7 +497,17 @@ const interactionHelpId = `${contextId}-map-help`;
                 }
             };
 
-            canvas.addEventListener("pointerup", finishDragging);
+            canvas.addEventListener("pointerup", (event) => {
+                const wasPress = pointers.has(event.pointerId) && pointers.size === 1 && !pressMoved;
+                finishDragging(event);
+                pressStart = null;
+                if (!wasPress) return;
+                const peak = peakAt(event.clientX, event.clientY);
+                if (peak) navigate(peak.href);
+            });
+            canvas.addEventListener("pointerleave", (event) => {
+                if (event.pointerType === "mouse" && pointers.size === 0) setActivePeak(null);
+            });
             canvas.addEventListener("pointercancel", finishDragging);
 
             canvas.addEventListener("dblclick", () => {
