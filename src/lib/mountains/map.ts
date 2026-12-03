@@ -159,6 +159,15 @@ export function projectCoordinates(
     return { x, y };
 }
 
+/** An upward triangle, the map symbol for a summit, centred on its centroid. */
+export function summitTrianglePath({ x, y }: MapPoint, side: number): string {
+    const height = (side * Math.sqrt(3)) / 2;
+    const round = (value: number) => Number(value.toFixed(3));
+    const top = round(y - (height * 2) / 3);
+    const base = round(y + height / 3);
+    return `M${round(x)} ${top}L${round(x + side / 2)} ${base}L${round(x - side / 2)} ${base}Z`;
+}
+
 export function unprojectCoordinates(point: MapPoint): {
     latitude: number;
     longitude: number;

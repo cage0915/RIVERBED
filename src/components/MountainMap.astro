@@ -5,6 +5,7 @@ import {
     formatViewBox,
     isValidMapBounds,
     projectCoordinates,
+    summitTrianglePath,
     type MapBounds,
     type MapContextId,
     type MapSource,
@@ -109,14 +110,14 @@ const peaks = allMountains.flatMap((mountain) => {
             <g class="mountain-map__peaks">
                 {
                     peaks.map((peak) => (
-                        <circle
+                        <path
                             class="mountain-map__peak"
                             data-map-peak
                             data-name={peak.name}
                             data-href={peak.href}
-                            cx={peak.x}
-                            cy={peak.y}
-                            r={initialMarkerRadius * 0.5}
+                            data-x={peak.x}
+                            data-y={peak.y}
+                            d={summitTrianglePath(peak, initialMarkerRadius * 1.2)}
                         />
                     ))
                 }
@@ -132,15 +133,10 @@ const peaks = allMountains.flatMap((mountain) => {
                 data-map-marker
                 transform={`translate(${marker.x} ${marker.y})`}
             >
-                <circle
-                    class="mountain-map__marker-halo"
-                    data-map-marker-halo
-                    r={initialMarkerRadius * 2.35}
-                />
-                <circle
-                    class="mountain-map__marker-core"
-                    data-map-marker-core
-                    r={initialMarkerRadius}
+                <path
+                    class="mountain-map__marker-summit"
+                    data-map-marker-summit
+                    d={summitTrianglePath({ x: 0, y: 0 }, initialMarkerRadius * 1.8)}
                 />
             </g>
         </svg>
@@ -235,7 +231,8 @@ const peaks = allMountains.flatMap((mountain) => {
     .mountain-map__peak {
         fill: var(--color-fg-soft);
         stroke: var(--color-surface-2);
-        stroke-width: 3;
+        stroke-width: 2.5;
+        stroke-linejoin: round;
         paint-order: stroke;
         vector-effect: non-scaling-stroke;
     }
@@ -276,14 +273,13 @@ const peaks = allMountains.flatMap((mountain) => {
         stroke: none;
     }
 
-    .mountain-map__marker-halo {
-        fill: color-mix(in srgb, var(--color-fg-strong) 20%, transparent);
-    }
-
-    .mountain-map__marker-core {
-        fill: var(--color-fg-strong);
-        stroke: var(--color-surface-2);
-        stroke-width: 4;
+    /* The current mountain: the same summit symbol as its neighbours, half
+       again as large and in the site's one accent colour. */
+    .mountain-map__marker-summit {
+        fill: var(--color-summit);
+        stroke: #ffffff;
+        stroke-width: 2.5;
+        stroke-linejoin: round;
         paint-order: stroke;
         vector-effect: non-scaling-stroke;
     }
@@ -311,6 +307,7 @@ const peaks = allMountains.flatMap((mountain) => {
     import { installPageLifecycle } from "../lib/client-page-lifecycle";
     import {
         constrainMapViewBox,
+        summitTrianglePath,
         zoomMapViewBoxAt,
         type SvgViewBox,
     } from "../lib/mountains/map";
@@ -333,9 +330,11 @@ const peaks = allMountains.flatMap((mountain) => {
     const PEAK_LINK_MIN_ZOOM = 2;
     /** How close, in screen pixels, the pointer must be to pick a peak. */
     const PEAK_HIT_PX = 12;
-    /** Peak dot radius against the current marker's core, at rest and under the pointer. */
-    const PEAK_RADIUS = 0.5;
-    const ACTIVE_PEAK_RADIUS = 0.8;
+    /** Summit triangle sides, as multiples of the map's marker unit (1.5% of the view):
+        other peaks at rest and under the pointer, and the current mountain. */
+    const PEAK_SIDE = 1.2;
+    const ACTIVE_PEAK_SIDE = 1.9;
+    const MARKER_SIDE = PEAK_SIDE * 1.5;
     /** A press that moves further than this is a drag, not a click. */
     const CLICK_SLOP_PX = 4;
 
@@ -344,24 +343,23 @@ const peaks = allMountains.flatMap((mountain) => {
             if (root.dataset.initialized === "true") return;
 
             const canvas = root.querySelector<SVGSVGElement>("[data-map-canvas]");
-            const markerHalo = root.querySelector<SVGCircleElement>("[data-map-marker-halo]");
-            const markerCore = root.querySelector<SVGCircleElement>("[data-map-marker-core]");
+            const markerSummit = root.querySelector<SVGPathElement>("[data-map-marker-summit]");
             const initialViewBox = parseViewBox(canvas?.dataset.initialViewBox);
             const sourceViewBox = parseViewBox(root.dataset.sourceViewBox);
             const peakTag = root.querySelector<SVGGElement>("[data-map-peak-tag]");
             const peakTagBg = root.querySelector<SVGRectElement>("[data-map-peak-tag-bg]");
             const peakLabel = root.querySelector<SVGTextElement>("[data-map-peak-label]");
-            const peaks = [...root.querySelectorAll<SVGCircleElement>("[data-map-peak]")].map(
+            const peaks = [...root.querySelectorAll<SVGPathElement>("[data-map-peak]")].map(
                 (element) => ({
                     element,
-                    x: Number(element.getAttribute("cx")),
-                    y: Number(element.getAttribute("cy")),
+                    x: Number(element.dataset.x),
+                    y: Number(element.dataset.y),
                     name: element.dataset.name ?? "",
                     href: element.dataset.href ?? "",
                 }),
             );
 
-            if (!canvas || !markerHalo || !markerCore || !initialViewBox || !sourceViewBox) {
+            if (!canvas || !markerSummit || !initialViewBox || !sourceViewBox) {
                 root.dataset.initialized = "true";
                 return;
             }
@@ -397,8 +395,8 @@ const peaks = allMountains.flatMap((mountain) => {
             };
 
             const sizePeak = (peak: (typeof peaks)[number]) => {
-                const scale = peak === activePeak ? ACTIVE_PEAK_RADIUS : PEAK_RADIUS;
-                peak.element.setAttribute("r", String(markerRadius * scale));
+                const side = markerRadius * (peak === activePeak ? ACTIVE_PEAK_SIDE : PEAK_SIDE);
+                peak.element.setAttribute("d", summitTrianglePath(peak, side));
             };
 
             const setActivePeak = (
@@ -490,8 +488,10 @@ const peaks = allMountains.flatMap((mountain) => {
                 );
 
                 markerRadius = Math.min(currentViewBox[2], currentViewBox[3]) * 0.015;
-                markerHalo.setAttribute("r", String(markerRadius * 2.35));
-                markerCore.setAttribute("r", String(markerRadius));
+                markerSummit.setAttribute(
+                    "d",
+                    summitTrianglePath({ x: 0, y: 0 }, markerRadius * MARKER_SIDE),
+                );
                 for (const peak of peaks) {
                     sizePeak(peak);
                 }

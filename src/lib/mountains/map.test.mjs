@@ -10,6 +10,7 @@ import {
     formatViewBox,
     isPointInsideBounds,
     projectCoordinates,
+    summitTrianglePath,
     viewBoxToBounds,
     zoomMapViewBoxAt,
 } from "./map.ts";
@@ -131,4 +132,8 @@ test("interactive pan and zoom remain constrained to the map source", () => {
     assert.equal(constrained[3], initial[3] / 32);
     assert.ok(constrained[0] > source[0] - source[2]);
     assert.ok(constrained[1] > source[1] - source[3]);
+});
+
+test("summit triangles point up and centre on the peak", () => {
+    assert.equal(summitTrianglePath({ x: 10, y: 20 }, 6), "M10 16.536L13 21.732L7 21.732Z");
 });

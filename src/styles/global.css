@@ -32,6 +32,8 @@
      focus              keyboard focus outlines
      ink                dark text on a light chip over a photo; stays dark
      on-photo-*         text laid over a photo; stays light in every theme
+     summit             the one accent: the current mountain on its map;
+                        stays the same in every theme
    The values below are the dark theme, the default. The light theme
    overrides them further down. */
 @theme static {
@@ -61,6 +63,8 @@
 
   --color-on-photo: #fafafa;
   --color-on-photo-soft: #d4d4d8;
+
+  --color-summit: #b4532a;
 }
 
 /* Themes: the inline script in Layout sets `data-theme` on <html> before the
