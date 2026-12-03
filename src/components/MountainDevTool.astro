@@ -252,9 +252,9 @@
                         <div id="dev-mountain-map-shell" class="dev-mountain-map-shell">
                             <svg id="dev-mountain-map" viewBox="0 0 100 100" aria-label="Location map editor preview">
                                 <g id="dev-mountain-map-features" aria-hidden="true"></g>
+                                <g id="dev-mountain-map-peaks" aria-hidden="true"></g>
                                 <g id="dev-mountain-map-marker" aria-hidden="true">
-                                    <circle class="dev-mountain-map-marker-halo" r="3"></circle>
-                                    <circle class="dev-mountain-map-marker-core" r="1.25"></circle>
+                                    <path class="dev-mountain-map-marker-summit"></path>
                                 </g>
                             </svg>
                         </div>
@@ -900,15 +900,46 @@
     }
 
     #dev-mountain-map[data-dragging="true"] { cursor: grabbing; }
-    #dev-mountain-map use {
-        fill: #27272a;
-        stroke: rgb(113 113 122 / 0.72);
+    /* Drawn like the tag page's MountainMap: light land, grey relief bands,
+       boundaries on top, other summits as dark triangles, this one in ochre.
+       Keep these colours in step with MountainMap.astro. */
+    .dev-mountain-map-shell {
+        --mountain-map-relief-0: #e4e4e4;
+        --mountain-map-relief-1: #d3d3d3;
+        --mountain-map-relief-2: #b5b5b5;
+        --mountain-map-relief-3: #939393;
+        --mountain-map-relief-4: #686868;
+        --mountain-map-relief-5: #414141;
+        border-color: rgb(0 0 0 / 0.07);
+        background:
+            radial-gradient(circle at center, rgb(0 0 0 / 0.04), transparent 68%),
+            #d4d4d8;
+    }
+    .dev-mountain-map-land { fill: #c4c4cc; }
+    .dev-mountain-map-shell[data-relief] .dev-mountain-map-land { fill: var(--mountain-map-relief-0); }
+    .dev-mountain-map-boundary {
+        fill: none;
+        stroke: #71717a;
         stroke-width: var(--mountain-map-feature-stroke-width, 0.75);
         stroke-linecap: round;
         stroke-linejoin: round;
     }
-    .dev-mountain-map-marker-halo { fill: rgb(255 255 255 / 0.2); }
-    .dev-mountain-map-marker-core { fill: white; stroke: #18181b; stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .dev-mountain-map-peak {
+        fill: #3f3f46;
+        stroke: #c4c4cc;
+        stroke-width: 2.5;
+        stroke-linejoin: round;
+        paint-order: stroke;
+        vector-effect: non-scaling-stroke;
+    }
+    .dev-mountain-map-marker-summit {
+        fill: var(--color-summit, #b4532a);
+        stroke: #ffffff;
+        stroke-width: 2.5;
+        stroke-linejoin: round;
+        paint-order: stroke;
+        vector-effect: non-scaling-stroke;
+    }
 
     .dev-mountain-bounds-output {
         height: 1rem;
@@ -956,6 +987,7 @@
         boundsToViewBox,
         constrainMapViewBox,
         projectCoordinates,
+        summitTrianglePath,
         viewBoxToBounds,
         zoomMapViewBoxAt,
         type MapBounds,
@@ -980,6 +1012,7 @@
         asset: string;
         featureIds: string[];
         extent: SvgViewBox;
+        relief?: { asset: string; levels: number[] };
     };
     type ManagerData = {
         mountains: MountainWithRegion[];
@@ -990,6 +1023,13 @@
     type PreviewMode = "location" | "contour" | "panorama";
 
     const NEW_CONTEXT_VALUE = "__new_context__";
+    /** Map styling shared with MountainMap.astro: boundary width in screen pixels,
+        and summit triangle sides as multiples of 1.5% of the view. */
+    const BOUNDARY_MIN_PX = 1;
+    const BOUNDARY_MAX_PX = 2;
+    const BOUNDARY_FULL_ZOOM = 4;
+    const PEAK_SIDE = 1.2;
+    const MARKER_SIDE = PEAK_SIDE * 1.5;
     const REOPEN_MANAGER_KEY = "riverbed:mountain-manager:reopen";
     const RESTORE_MANAGER_KEY = "riverbed:mountain-manager:restore";
 
@@ -1094,8 +1134,8 @@
         const noMapMessage = byId<HTMLElement>("dev-mountain-no-map")!;
         const mapFeatures = byId<SVGGElement>("dev-mountain-map-features")!;
         const mapMarker = byId<SVGGElement>("dev-mountain-map-marker")!;
-        const markerHalo = mapMarker.querySelector<SVGCircleElement>(".dev-mountain-map-marker-halo")!;
-        const markerCore = mapMarker.querySelector<SVGCircleElement>(".dev-mountain-map-marker-core")!;
+        const markerSummit = mapMarker.querySelector<SVGPathElement>(".dev-mountain-map-marker-summit")!;
+        const mapPeaks = byId<SVGGElement>("dev-mountain-map-peaks")!;
         const mapLabel = byId<HTMLElement>("dev-mountain-map-label")!;
         const boundsOutput = byId<HTMLElement>("dev-mountain-bounds-output")!;
         const saveButton = byId<HTMLButtonElement>("dev-mountain-save")!;
@@ -1263,13 +1303,26 @@
                 currentViewBox[2] / map.clientWidth,
                 currentViewBox[3] / map.clientHeight,
             );
+            const zoom = initialConstraintViewBox[2] / currentViewBox[2];
+            const boundaryPx = Math.min(
+                BOUNDARY_MAX_PX,
+                Math.max(BOUNDARY_MIN_PX, BOUNDARY_MAX_PX * Math.sqrt(zoom / BOUNDARY_FULL_ZOOM)),
+            );
             map.style.setProperty(
                 "--mountain-map-feature-stroke-width",
-                String(Math.min(0.75, 2 * unitsPerPixel)),
+                String(Math.min(0.75, boundaryPx * unitsPerPixel)),
             );
             const radius = Math.min(currentViewBox[2], currentViewBox[3]) * 0.015;
-            markerHalo.setAttribute("r", String(radius * 2.35));
-            markerCore.setAttribute("r", String(radius));
+            markerSummit.setAttribute("d", summitTrianglePath({ x: 0, y: 0 }, radius * MARKER_SIDE));
+            for (const peak of mapPeaks.querySelectorAll<SVGPathElement>("path")) {
+                peak.setAttribute(
+                    "d",
+                    summitTrianglePath(
+                        { x: Number(peak.dataset.x), y: Number(peak.dataset.y) },
+                        radius * PEAK_SIDE,
+                    ),
+                );
+            }
             const bounds = viewBoxToBounds(currentViewBox);
             boundsOutput.textContent = [
                 `N ${bounds.north.toFixed(6)}`,
@@ -1279,6 +1332,18 @@
             ].join("  ·  ");
         };
 
+        /** Every other mapped mountain drawn on the same source, as on the tag page. */
+        const renderMapPeaks = (sourceId: string) => {
+            const peaks = (managerData?.mountains ?? []).filter((mountain) =>
+                mountain.location &&
+                !(currentMountain && isSameMountain(mountain, currentMountain)) &&
+                managerData!.contexts[mountain.location.mapContext]?.source === sourceId);
+            mapPeaks.innerHTML = peaks.map((mountain) => {
+                const point = projectCoordinates(mountain.location!.latitude, mountain.location!.longitude);
+                return `<path class="dev-mountain-map-peak" data-x="${point.x}" data-y="${point.y}"><title>${escapeHtml(mountain.name)}</title></path>`;
+            }).join("");
+        };
+
         const renderMapContext = (bounds?: MapBounds) => {
             const parts = getContextParts();
             if (!parts) return;
@@ -1286,9 +1351,18 @@
             sourceViewBox = [...source.extent];
             initialConstraintViewBox = boundsToViewBox(bounds ?? context.bounds);
             currentViewBox = [...initialConstraintViewBox];
-            mapFeatures.innerHTML = source.featureIds
-                .map((featureId) => `<use href="${escapeHtml(source.asset)}#${escapeHtml(featureId)}"></use>`)
+            const featureUses = (className: string) => source.featureIds
+                .map((featureId) => `<use href="${escapeHtml(source.asset)}#${escapeHtml(featureId)}" class="${className}"></use>`)
                 .join("");
+            const relief = source.relief;
+            mapFeatures.innerHTML = [
+                featureUses("dev-mountain-map-land"),
+                ...(relief?.levels ?? []).map((level, index) =>
+                    `<use href="${escapeHtml(relief!.asset)}#relief-${level}" style="fill: var(--mountain-map-relief-${index + 1})"></use>`),
+                featureUses("dev-mountain-map-boundary"),
+            ].join("");
+            mapShell.toggleAttribute("data-relief", Boolean(relief));
+            renderMapPeaks(source.id);
             mapLabel.textContent = context.label;
             mapShell.hidden = false;
             noMapMessage.hidden = true;
