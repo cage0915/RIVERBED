@@ -73,14 +73,18 @@ test("normalizes local photos and sorts Albums by order then slug", () => {
 });
 
 test("projects tags only from block content in stable Album and content order", () => {
-    const taggedA = { name: "白馬岳", x: 10, y: 20 };
-    const taggedB = { name: "白馬岳", x: 30, y: 40 };
+    const taggedA = { name: "白馬岳", region: "japan", x: 10, y: 20 };
+    const taggedB = { name: "白馬岳", region: "japan", x: 30, y: 40 };
+    const sameNameElsewhere = { name: "白馬岳", region: "taiwan", x: 50, y: 50 };
     const catalog = createAlbumCatalog([
         record("yama/second", manifest({
             title: "Second",
             order: 20,
-            photos: [{ filename: "B.jpg", caption: "Second photo caption", tags: [taggedB] }],
-        }), ["B.jpg"]),
+            photos: [
+                { filename: "B.jpg", caption: "Second photo caption", tags: [taggedB] },
+                { filename: "C.jpg", tags: [sameNameElsewhere] },
+            ],
+        }), ["B.jpg", "C.jpg"]),
         record("yama/first", manifest({
             title: "First",
             order: 10,
@@ -98,7 +102,7 @@ test("projects tags only from block content in stable Album and content order", 
         }), ["own.jpg"]),
     ]);
 
-    const tagged = catalog.getTaggedPhotos("白馬岳");
+    const tagged = catalog.getTaggedPhotos({ region: "japan", name: "白馬岳" });
     assert.deepEqual(tagged.map((photo) => photo.assetKey), [
         "yama/second/B.jpg",
         "yama/first/A.jpg",
@@ -120,6 +124,10 @@ test("projects tags only from block content in stable Album and content order", 
         { sourceAlbumTitle: "First", filename: "A.jpg" },
     ]);
     assert.ok(!tagged.some((photo) => photo.sourceAlbumSlug === "k/borrower"));
+    assert.deepEqual(
+        catalog.getTaggedPhotos({ region: "taiwan", name: "白馬岳" }).map((photo) => photo.assetKey),
+        ["yama/second/C.jpg"],
+    );
     assert.ok(tagged.every((photo) => photo.isContent === true));
     assert.deepEqual(catalog.getExternalCoverReferences("yama/first/A.jpg"), ["k/borrower"]);
     assert.equal(catalog.getPhoto("yama/first/A.jpg")?.sourceAlbumSlug, "yama/first");
@@ -251,7 +259,7 @@ test("reports and skips an invalid Album slug", () => {
 });
 
 test("does not alias caller input or mutable query results", () => {
-    const tag = { name: "白馬岳", x: 10, y: 20 };
+    const tag = { name: "白馬岳", region: "japan", x: 10, y: 20 };
     const inputManifest = manifest({
         title: "Snapshot",
         order: 10,
@@ -271,7 +279,7 @@ test("does not alias caller input or mutable query results", () => {
     assert.equal(catalog.getAlbum("yama/snapshot").title, "Snapshot");
     assert.deepEqual(
         catalog.getAlbum("yama/snapshot").photos[0].tags,
-        [{ name: "白馬岳", x: 10, y: 20 }],
+        [{ name: "白馬岳", region: "japan", x: 10, y: 20 }],
     );
 
     const albumResult = catalog.getAlbum("yama/snapshot");
@@ -284,11 +292,11 @@ test("does not alias caller input or mutable query results", () => {
 
     const albumsResult = catalog.getAlbums();
     albumsResult[0].photos[0].caption = "Mutated list result";
-    const taggedResult = catalog.getTaggedPhotos("白馬岳");
+    const taggedResult = catalog.getTaggedPhotos({ region: "japan", name: "白馬岳" });
     taggedResult[0].tags[0].x = 99;
 
     const freshAlbum = catalog.getAlbum("yama/snapshot");
-    const freshTagged = catalog.getTaggedPhotos("白馬岳");
+    const freshTagged = catalog.getTaggedPhotos({ region: "japan", name: "白馬岳" });
     assert.equal(freshAlbum.title, "Snapshot");
     assert.deepEqual(freshAlbum.cover, {
         photo: { kind: "local", filename: "A.jpg" },
@@ -300,7 +308,7 @@ test("does not alias caller input or mutable query results", () => {
     assert.equal(freshAlbum.photos.length, 1);
     assert.equal(freshAlbum.photos[0].filename, "A.jpg");
     assert.equal(freshAlbum.photos[0].caption, "Original");
-    assert.deepEqual(freshAlbum.photos[0].tags, [{ name: "白馬岳", x: 10, y: 20 }]);
+    assert.deepEqual(freshAlbum.photos[0].tags, [{ name: "白馬岳", region: "japan", x: 10, y: 20 }]);
     assert.deepEqual(freshTagged[0].tags, freshAlbum.photos[0].tags);
 
     const diagnosticCatalog = createAlbumCatalog([

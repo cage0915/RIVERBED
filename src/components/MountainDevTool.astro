@@ -947,6 +947,12 @@
     import type { Mountain } from "../lib/mountains/schema";
     import type { MountainWithRegion } from "../lib/mountains/catalog";
     import {
+        isSameMountain,
+        mountainTagHref,
+        parseMountainTagPath,
+        type MountainRef,
+    } from "../lib/mountains/ref";
+    import {
         boundsToViewBox,
         constrainMapViewBox,
         projectCoordinates,
@@ -1112,18 +1118,16 @@
         let contourPreviewNeedsSave = false;
         let savedMountainFormState = "";
         let isLoadingMountain = false;
-        let pendingMountainNavigation: string | null = null;
+        let pendingMountainNavigation: MountainRef | null = null;
         let mountainSelectionChanged = false;
-        const pagePathParts = location.pathname.split("/").filter(Boolean);
-        const backgroundMountainName =
-            pagePathParts[0] === "tags" && pagePathParts[1]
-                ? decodeURIComponent(pagePathParts[1])
-                : "";
+        const backgroundMountain = parseMountainTagPath(location.pathname);
+        const isBackgroundMountain = (mountain: MountainRef) =>
+            backgroundMountain !== null && isSameMountain(mountain, backgroundMountain);
+        const toRef = ({ region, name }: MountainRef): MountainRef => ({ region, name });
 
-        const queueMountainNavigation = (mountainName: string) => {
+        const queueMountainNavigation = (mountain: MountainRef) => {
             mountainSelectionChanged = true;
-            pendingMountainNavigation =
-                mountainName === backgroundMountainName ? null : mountainName;
+            pendingMountainNavigation = isBackgroundMountain(mountain) ? null : toRef(mountain);
         };
 
         const readMountainFormState = () => ({
@@ -1198,9 +1202,9 @@
                 )?.dataset.previewTab;
                 sessionStorage.setItem(REOPEN_MANAGER_KEY, "true");
                 sessionStorage.setItem(RESTORE_MANAGER_KEY, JSON.stringify({
-                    mountainName: currentMountain?.name,
-                    navigationMountainName: mountainSelectionChanged
-                        ? currentMountain?.name
+                    mountain: currentMountain ? toRef(currentMountain) : undefined,
+                    navigationMountain: mountainSelectionChanged && currentMountain
+                        ? toRef(currentMountain)
                         : undefined,
                     contextId,
                     previewMode,
@@ -1666,9 +1670,9 @@
             );
         };
 
-        const loadMountain = (name: string) => {
+        const loadMountain = (target: MountainRef) => {
             if (!managerData) return;
-            const mountain = managerData.mountains.find((entry) => entry.name === name);
+            const mountain = managerData.mountains.find((entry) => isSameMountain(entry, target));
             if (!mountain) return;
             isLoadingMountain = true;
             const activePreviewMode =
@@ -1746,8 +1750,8 @@
                 )
                 .join("");
             let restoreState: {
-                mountainName?: string;
-                navigationMountainName?: string;
+                mountain?: MountainRef;
+                navigationMountain?: MountainRef;
                 contextId?: string;
                 previewMode?: PreviewMode;
                 pendingDrafts?: PendingMountainDraft[];
@@ -1769,25 +1773,20 @@
                 }
             }
             populateContextSelect();
-            const pathParts = location.pathname.split("/").filter(Boolean);
-            const tagName = pathParts[0] === "tags" && pathParts[1]
-                ? decodeURIComponent(pathParts[1])
-                : "";
-            const initialMountain = managerData.mountains.find((mountain) => mountain.name === restoreState?.mountainName)
-                ?? managerData.mountains.find((mountain) => mountain.name === tagName)
+            const restoredMountain = restoreState?.mountain;
+            const initialMountain = (restoredMountain
+                ? managerData.mountains.find((mountain) => isSameMountain(mountain, restoredMountain))
+                : undefined)
+                ?? managerData.mountains.find(isBackgroundMountain)
                 ?? managerData.mountains.find((mountain) => mountain.location)
                 ?? managerData.mountains[0];
             if (initialMountain) {
                 regionSelect.value = initialMountain.region;
                 populateMountainSelect(initialMountain.name);
-                loadMountain(initialMountain.name);
+                loadMountain(initialMountain);
             }
-            if (restoreState?.navigationMountainName) {
-                mountainSelectionChanged = true;
-                pendingMountainNavigation =
-                    restoreState.navigationMountainName === backgroundMountainName
-                        ? null
-                        : restoreState.navigationMountainName;
+            if (restoreState?.navigationMountain) {
+                queueMountainNavigation(restoreState.navigationMountain);
             }
             if (restoreState?.contextId && managerData.contexts[restoreState.contextId]) {
                 loadContextEditor(restoreState.contextId);
@@ -1939,7 +1938,7 @@
         const discardPendingDrafts = () => {
             pendingMountainDrafts.clear();
             contourPreviewNeedsSave = false;
-            if (currentMountain) loadMountain(currentMountain.name);
+            if (currentMountain) loadMountain(currentMountain);
             updateSaveButtonState();
         };
 
@@ -1947,15 +1946,15 @@
             if (!confirmDiscardPendingDrafts()) return;
             discardPendingDrafts();
             dialog.close();
-            const mountainName =
-                mountainSelectionChanged && currentMountain?.name !== backgroundMountainName
-                    ? currentMountain?.name
+            const destination =
+                mountainSelectionChanged && currentMountain && !isBackgroundMountain(currentMountain)
+                    ? toRef(currentMountain)
                     : null;
             mountainSelectionChanged = false;
             pendingMountainNavigation = null;
-            if (!mountainName) return;
+            if (!destination) return;
             clearPreservedManagerState();
-            location.assign(`/yama/tags/${encodeURIComponent(mountainName)}`);
+            location.assign(mountainTagHref(destination));
         });
         dialog.addEventListener("click", (event) => {
             if (event.target !== dialog || !confirmDiscardPendingDrafts()) return;
@@ -2011,8 +2010,9 @@
 
         mountainSelect.addEventListener("change", async () => {
             const mountainName = mountainSelect.value;
-            loadMountain(mountainName);
-            queueMountainNavigation(mountainName);
+            const selected = { region: regionSelect.value, name: mountainName };
+            loadMountain(selected);
+            queueMountainNavigation(selected);
             const copyMountainName = navigator.clipboard?.writeText
                 ? navigator.clipboard.writeText(mountainName).then(
                     () => true,
@@ -2039,8 +2039,8 @@
                     mountain.name === mountainSelect.value,
             );
             if (nextMountain) {
-                loadMountain(nextMountain.name);
-                queueMountainNavigation(nextMountain.name);
+                loadMountain(nextMountain);
+                queueMountainNavigation(nextMountain);
             }
         });
 
@@ -2290,7 +2290,7 @@
                     if (data.mountain) {
                         const savedMountain = data.mountain as MountainWithRegion;
                         const mountainIndex = managerData.mountains.findIndex(
-                            (entry) => entry.name === savedMountain.name,
+                            (entry) => isSameMountain(entry, savedMountain),
                         );
                         if (mountainIndex >= 0) managerData.mountains[mountainIndex] = savedMountain;
                         currentMountain = savedMountain;
@@ -2500,7 +2500,7 @@
                     if (index >= 0) managerData.mountains[index] = savedMountain;
                 }
                 pendingMountainDrafts.clear();
-                loadMountain(currentMountain.name);
+                loadMountain(currentMountain);
                 refreshContour(Number(data.contoursGenerated) > 0, true);
                 renderMountainMenu();
                 saveSucceeded = true;

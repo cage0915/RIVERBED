@@ -7,6 +7,7 @@ import {
 } from "../lib/mountains/tag-sort";
 import { DEFAULT_MOUNTAIN_VIEW_SETTINGS } from "../lib/mountains/view-settings";
 import { getMountainContourAssetUrl } from "../lib/mountains/contours";
+import { mountainTagHref } from "../lib/mountains/ref";
 
 interface MountainTagCard {
     name: string;
@@ -102,7 +103,7 @@ const sortedGroups = groups.map((group) => ({
                                 data-mountain-longitude={mountain.longitude}
                             >
                                 <a
-                                    href={`/yama/tags/${encodeURIComponent(mountain.name)}`}
+                                    href={mountainTagHref({ region: group.id, name: mountain.name })}
                                     class:list={[
                                         "mountain-tag-card__link",
                                         coverUrl && "photo-frame",

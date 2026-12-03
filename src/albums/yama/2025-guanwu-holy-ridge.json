@@ -98,6 +98,7 @@
       "tags": [
         {
           "name": "榛山",
+          "region": "taiwan",
           "x": 57.29,
           "y": 20.01
         }
@@ -168,46 +169,55 @@
       "tags": [
         {
           "name": "雪山主峰",
+          "region": "taiwan",
           "x": 95.7,
           "y": 63.93
         },
         {
           "name": "北稜角",
+          "region": "taiwan",
           "x": 92.71,
           "y": 63.49
         },
         {
           "name": "雪山北峰",
+          "region": "taiwan",
           "x": 62.89,
           "y": 65.03
         },
         {
           "name": "穆特勒布山",
+          "region": "taiwan",
           "x": 47.54,
           "y": 67.44
         },
         {
           "name": "布秀蘭山",
+          "region": "taiwan",
           "x": 40.49,
           "y": 71.51
         },
         {
           "name": "品田山",
+          "region": "taiwan",
           "x": 37.31,
           "y": 71.07
         },
         {
           "name": "巴紗拉雲山",
+          "region": "taiwan",
           "x": 29.87,
           "y": 70.63
         },
         {
           "name": "小霸尖山",
+          "region": "taiwan",
           "x": 13.08,
           "y": 67.77
         },
         {
           "name": "大霸尖山",
+          "region": "taiwan",
           "x": 8.64,
           "y": 65.36
         }
@@ -222,11 +232,13 @@
       "tags": [
         {
           "name": "雪山主峰",
+          "region": "taiwan",
           "x": 67.95,
           "y": 42.39
         },
         {
           "name": "北稜角",
+          "region": "taiwan",
           "x": 52.16,
           "y": 40.59
         }
@@ -241,11 +253,13 @@
       "tags": [
         {
           "name": "大霸尖山",
+          "region": "taiwan",
           "x": 43.59,
           "y": 36.08
         },
         {
           "name": "小霸尖山",
+          "region": "taiwan",
           "x": 65.22,
           "y": 38
         }
@@ -260,11 +274,13 @@
       "tags": [
         {
           "name": "穆特勒布山",
+          "region": "taiwan",
           "x": 46.79,
           "y": 38.27
         },
         {
           "name": "布秀蘭山",
+          "region": "taiwan",
           "x": 9.29,
           "y": 54.37
         }
@@ -279,21 +295,25 @@
       "tags": [
         {
           "name": "雪山主峰",
+          "region": "taiwan",
           "x": 70.11,
           "y": 56.14
         },
         {
           "name": "北稜角",
+          "region": "taiwan",
           "x": 66.59,
           "y": 56
         },
         {
           "name": "雪山北峰",
+          "region": "taiwan",
           "x": 28.85,
           "y": 56.29
         },
         {
           "name": "穆特勒布山",
+          "region": "taiwan",
           "x": 7.13,
           "y": 58.15
         }

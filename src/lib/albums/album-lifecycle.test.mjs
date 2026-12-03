@@ -41,7 +41,7 @@ const album = (overrides = {}) => ({
     blocks: [{ type: 'Row', photos: ['A.jpg', 'B.jpg'] }],
     photos: [
         { filename: 'A.jpg', caption: 'A', tags: [] },
-        { filename: 'B.jpg', tags: [{ name: 'Peak', x: 10, y: 20 }] },
+        { filename: 'B.jpg', tags: [{ name: 'Peak', region: 'taiwan', x: 10, y: 20 }] },
     ],
     ...overrides,
 });
@@ -805,7 +805,7 @@ test('Page Manager proposal keeps manifest inventory in block order and preserve
     assert.equal(proposal.gap, '3rem');
     assert.deepEqual(proposal.blocks, [{ type: 'Row', photos: ['B.jpg', 'C.jpg'] }]);
     assert.deepEqual(proposal.photos, [
-        { filename: 'B.jpg', caption: undefined, tags: [{ name: 'Peak', x: 10, y: 20 }] },
+        { filename: 'B.jpg', caption: undefined, tags: [{ name: 'Peak', region: 'taiwan', x: 10, y: 20 }] },
         { filename: 'C.jpg', caption: undefined, tags: [] },
         { filename: 'A.jpg', caption: 'A', tags: [] },
     ]);

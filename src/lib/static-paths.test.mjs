@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { albumPathParams, folderPathParams, tagPathParams } from './static-paths.ts';
+import { albumPathParams, folderPathParams, legacyTagRedirectPaths, tagPathParams } from './static-paths.ts';
 
 test('folder path params include configured and content folders once', () => {
     assert.deepEqual(
@@ -25,10 +25,36 @@ test('album path params reject malformed slugs', () => {
     assert.throws(() => albumPathParams(['missing-album']), /Invalid album slug/);
 });
 
-test('tag path params merge mountain and photo tag names once', () => {
-    assert.deepEqual(tagPathParams(['玉山', '富士山'], ['玉山', '雪山']), [
-        { params: { tag: '富士山' } },
-        { params: { tag: '玉山' } },
-        { params: { tag: '雪山' } },
-    ]);
+test('tag path params merge mountain and photo tags once per region', () => {
+    assert.deepEqual(
+        tagPathParams(
+            [
+                { region: 'taiwan', name: '玉山' },
+                { region: 'japan', name: '富士山' },
+                { region: 'taiwan', name: '大雪山' },
+            ],
+            [
+                { region: 'taiwan', name: '玉山' },
+                { region: 'japan', name: '大雪山' },
+            ],
+        ),
+        [
+            { params: { region: 'japan', tag: '大雪山' } },
+            { params: { region: 'japan', tag: '富士山' } },
+            { params: { region: 'taiwan', tag: '大雪山' } },
+            { params: { region: 'taiwan', tag: '玉山' } },
+        ],
+    );
+});
+
+test('legacy tag URLs redirect only names that belong to one region', () => {
+    assert.deepEqual(
+        legacyTagRedirectPaths([
+            { region: 'taiwan', name: '玉山' },
+            { region: 'taiwan', name: '玉山' },
+            { region: 'taiwan', name: '大雪山' },
+            { region: 'japan', name: '大雪山' },
+        ]),
+        [{ params: { tag: '玉山' }, props: { href: '/yama/tags/taiwan/%E7%8E%89%E5%B1%B1' } }],
+    );
 });

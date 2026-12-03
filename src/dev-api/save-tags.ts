@@ -1,9 +1,9 @@
 import type { APIRoute } from 'astro';
 
 import {
-    collectTagNames,
-    findNewTagNames,
+    findNewlyTaggedMountains,
     parseTagMapInput,
+    type TagMap,
 } from '../lib/dev-tag-state';
 import {
     readAlbumManifestFile,
@@ -15,17 +15,11 @@ import {
     readMountainRegion,
     writeMountainRegion,
 } from '../lib/mountains/files';
-import type { MountainRegion } from '../lib/mountains/catalog';
+import { isSameMountain } from '../lib/mountains/ref';
 import { json } from './_http';
 
-type Tag = { name: string; x: number; y: number };
-type TagMap = Record<string, Tag[]>;
 export const POST: APIRoute = async ({ request }) => {
-    let body: {
-        albumSlug?: string;
-        tagsMap?: unknown;
-        newMountainRegions?: Record<string, MountainRegion>;
-    };
+    let body: { albumSlug?: string; tagsMap?: unknown };
     try {
         body = await request.json();
     } catch {
@@ -51,24 +45,18 @@ export const POST: APIRoute = async ({ request }) => {
     } catch (error) {
         return json({ error: error instanceof Error ? error.message : 'Invalid Album tags' }, 400);
     }
-    const newTagNames = new Set(findNewTagNames(previousTagMap, normalizedTagMap));
 
-    const allMountains = await readAllMountainRegions();
-    const existingNames = new Set(allMountains.map((mountain) => mountain.name));
-    const unknownNames = collectTagNames(normalizedTagMap).filter(
-        (name) => !existingNames.has(name),
-    );
-    const missingRegions = unknownNames.filter(
-        (name) =>
-            newTagNames.has(name) &&
-            !isMountainRegion(body.newMountainRegions?.[name]),
-    );
-    if (missingRegions.length > 0) {
+    const newlyTagged = findNewlyTaggedMountains(previousTagMap, normalizedTagMap);
+    const invalidRegions = newlyTagged.filter((mountain) => !isMountainRegion(mountain.region));
+    if (invalidRegions.length > 0) {
         return json({
-            error: `Choose a region for: ${missingRegions.join(', ')}`,
-            unknownMountains: missingRegions,
+            error: `Choose a region for: ${invalidRegions.map((mountain) => mountain.name).join(', ')}`,
         }, 400);
     }
+    const allMountains = await readAllMountainRegions();
+    const newMountains = newlyTagged.filter(
+        (tagged) => !allMountains.some((mountain) => isSameMountain(mountain, tagged)),
+    );
 
     try {
         await replaceAlbumPhotoTags(cwd, albumSlug, normalizedTagMap);
@@ -76,21 +64,12 @@ export const POST: APIRoute = async ({ request }) => {
         return json({ error: error instanceof Error ? error.message : 'Unable to save Album tags' }, 400);
     }
 
-    const targetRegions = [...new Set(
-        unknownNames.map((name) => body.newMountainRegions?.[name]),
-    )].filter(isMountainRegion);
-    for (const region of targetRegions) {
-        const names = unknownNames.filter(
-            (name) => body.newMountainRegions?.[name] === region,
-        );
-        if (names.length === 0) continue;
+    for (const region of new Set(newMountains.map((mountain) => mountain.region))) {
         const mountains = await readMountainRegion(region);
         mountains.push(
-            ...names.map((name) => ({
-                name,
-                elevation: null,
-                description: '',
-            })),
+            ...newMountains
+                .filter((mountain) => mountain.region === region)
+                .map(({ name }) => ({ name, elevation: null, description: '' })),
         );
         await writeMountainRegion(region, mountains);
     }

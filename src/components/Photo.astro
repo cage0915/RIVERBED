@@ -1,9 +1,6 @@
 ---
-interface Tag {
-    name: string;
-    x: number; // percentage 0-100
-    y: number; // percentage 0-100
-}
+import type { PhotoTag as Tag } from "../lib/albums/types";
+import { mountainTagHref } from "../lib/mountains/ref";
 
 interface Props {
     assetKey: string;
@@ -82,13 +79,14 @@ const fallbackUrl = `${R2_DOMAIN}/${encodedAssetKey}`;
                             <div class="tag-content">
                                 <div class="tag-line" />
                                 <a
-                                    href={`/yama/tags/${encodeURIComponent(tag.name)}`}
+                                    href={mountainTagHref(tag)}
                                     class="tag-link"
                                     data-mountain-tag-link
                                 >
                                     <span
                                         class="tag-name"
                                         data-name={tag.name}
+                                        data-region={tag.region}
                                         data-x={tag.x}
                                         data-y={tag.y}
                                     >

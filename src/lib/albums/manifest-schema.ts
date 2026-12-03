@@ -1,3 +1,4 @@
+import { MOUNTAIN_REGIONS } from "../mountains/regions.ts";
 import { normalizeAssetKey, validateAlbumSlug, validateLocalPhotoFilename } from "./keys.ts";
 import { ALBUM_WALKERS } from "./types.ts";
 import type {
@@ -117,11 +118,16 @@ function isIsoDate(value: string): boolean {
 
 function parseTag(value: unknown, index: number): PhotoTag {
     const tag = requireRecord(value, `tag ${index}`);
-    rejectUnknownFields(tag, ["name", "x", "y"], `tag ${index}`);
+    rejectUnknownFields(tag, ["name", "region", "x", "y"], `tag ${index}`);
     const name = requireString(tag.name, `tag ${index} name`);
     if (!name.trim()) throw new Error(`tag ${index} name must not be empty`);
+    const region = requireString(tag.region, `tag ${index} region`);
+    if (!MOUNTAIN_REGIONS.includes(region)) {
+        throw new Error(`tag ${index} region must be one of ${MOUNTAIN_REGIONS.join(", ")}`);
+    }
     return {
         name,
+        region,
         x: requireCoordinate(tag.x, `tag ${index} x`),
         y: requireCoordinate(tag.y, `tag ${index} y`),
     };

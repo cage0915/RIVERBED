@@ -88,16 +88,19 @@
       "tags": [
         {
           "name": "大尖山",
+          "region": "taiwan",
           "x": 48,
           "y": 33
         },
         {
           "name": "二尖山",
+          "region": "taiwan",
           "x": 59,
           "y": 33
         },
         {
           "name": "馬鞍山",
+          "region": "taiwan",
           "x": 72,
           "y": 33
         }
@@ -112,6 +115,7 @@
       "tags": [
         {
           "name": "大尖山",
+          "region": "taiwan",
           "x": 48,
           "y": 42
         }
@@ -126,6 +130,7 @@
       "tags": [
         {
           "name": "大尖山",
+          "region": "taiwan",
           "x": 58,
           "y": 13
         }
@@ -140,6 +145,7 @@
       "tags": [
         {
           "name": "大尖山",
+          "region": "taiwan",
           "x": 56,
           "y": 32
         }
@@ -154,6 +160,7 @@
       "tags": [
         {
           "name": "大尖山",
+          "region": "taiwan",
           "x": 46,
           "y": 38
         }
@@ -168,6 +175,7 @@
       "tags": [
         {
           "name": "大尖山",
+          "region": "taiwan",
           "x": 47,
           "y": 42
         }
@@ -182,16 +190,19 @@
       "tags": [
         {
           "name": "大尖山",
+          "region": "taiwan",
           "x": 42,
           "y": 31
         },
         {
           "name": "二尖山",
+          "region": "taiwan",
           "x": 54,
           "y": 31
         },
         {
           "name": "馬鞍山",
+          "region": "taiwan",
           "x": 71,
           "y": 31
         }
@@ -222,16 +233,19 @@
       "tags": [
         {
           "name": "大尖山",
+          "region": "taiwan",
           "x": 48,
           "y": 43
         },
         {
           "name": "二尖山",
+          "region": "taiwan",
           "x": 56,
           "y": 43
         },
         {
           "name": "馬鞍山",
+          "region": "taiwan",
           "x": 68,
           "y": 43
         }

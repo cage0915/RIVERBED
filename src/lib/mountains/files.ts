@@ -113,9 +113,6 @@ export const writeMountainRegion = async (
     ]);
 };
 
-export const findMountainRegion = async (name: string) =>
-    (await readAllMountainRegions()).find((mountain) => mountain.name === name);
-
 export const createAllMountainRegionProposals = async (
     mountains: MountainWithRegion[],
     contextIds?: ReadonlySet<string>,

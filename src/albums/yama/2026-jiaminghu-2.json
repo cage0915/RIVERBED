@@ -447,6 +447,7 @@
       "tags": [
         {
           "name": "三叉山",
+          "region": "taiwan",
           "x": 50.06,
           "y": 11.76
         }
@@ -461,6 +462,7 @@
       "tags": [
         {
           "name": "北大武山",
+          "region": "taiwan",
           "x": 50.15,
           "y": 27.45
         }
@@ -475,16 +477,19 @@
       "tags": [
         {
           "name": "玉山主峰",
+          "region": "taiwan",
           "x": 54.78,
           "y": 24.38
         },
         {
           "name": "玉山東峰",
+          "region": "taiwan",
           "x": 90.19,
           "y": 28.68
         },
         {
           "name": "玉山南峰",
+          "region": "taiwan",
           "x": 18.6,
           "y": 26.58
         }
@@ -499,16 +504,19 @@
       "tags": [
         {
           "name": "玉山主峰",
+          "region": "taiwan",
           "x": 47.39,
           "y": 24.38
         },
         {
           "name": "玉山東峰",
+          "region": "taiwan",
           "x": 75.8,
           "y": 28.09
         },
         {
           "name": "玉山南峰",
+          "region": "taiwan",
           "x": 19.57,
           "y": 26
         }
@@ -523,26 +531,31 @@
       "tags": [
         {
           "name": "玉山主峰",
+          "region": "taiwan",
           "x": 30.46,
           "y": 9.6
         },
         {
           "name": "玉山東峰",
+          "region": "taiwan",
           "x": 37.12,
           "y": 11.01
         },
         {
           "name": "玉山南峰",
+          "region": "taiwan",
           "x": 24.19,
           "y": 10
         },
         {
           "name": "南雙頭山",
+          "region": "taiwan",
           "x": 35.77,
           "y": 19.91
         },
         {
           "name": "南雙頭山",
+          "region": "taiwan",
           "x": 47.74,
           "y": 20.75
         }
@@ -565,6 +578,7 @@
       "tags": [
         {
           "name": "布拉克桑山",
+          "region": "taiwan",
           "x": 76.36,
           "y": 37.31
         }
@@ -579,16 +593,19 @@
       "tags": [
         {
           "name": "新康山",
+          "region": "taiwan",
           "x": 60.71,
           "y": 20.83
         },
         {
           "name": "新仙山",
+          "region": "taiwan",
           "x": 18.76,
           "y": 36.3
         },
         {
           "name": "連理山",
+          "region": "taiwan",
           "x": 50.46,
           "y": 40.38
         }
@@ -603,6 +620,7 @@
       "tags": [
         {
           "name": "三叉山",
+          "region": "taiwan",
           "x": 90.98,
           "y": 34.38
         }
@@ -649,11 +667,13 @@
       "tags": [
         {
           "name": "向陽山",
+          "region": "taiwan",
           "x": 72.1,
           "y": 44.09
         },
         {
           "name": "關山",
+          "region": "taiwan",
           "x": 32.41,
           "y": 47.91
         }
@@ -668,11 +688,13 @@
       "tags": [
         {
           "name": "玉山主峰",
+          "region": "taiwan",
           "x": 50.31,
           "y": 36.18
         },
         {
           "name": "玉山東峰",
+          "region": "taiwan",
           "x": 62.37,
           "y": 39.74
         }
@@ -703,11 +725,13 @@
       "tags": [
         {
           "name": "新康山",
+          "region": "taiwan",
           "x": 57.59,
           "y": 32.19
         },
         {
           "name": "新仙山",
+          "region": "taiwan",
           "x": 23.03,
           "y": 45.63
         }
@@ -722,21 +746,25 @@
       "tags": [
         {
           "name": "向陽山",
+          "region": "taiwan",
           "x": 86.45,
           "y": 37.4
         },
         {
           "name": "關山",
+          "region": "taiwan",
           "x": 56.52,
           "y": 39.97
         },
         {
           "name": "小關山",
+          "region": "taiwan",
           "x": 22.06,
           "y": 44.95
         },
         {
           "name": "小關山北峰",
+          "region": "taiwan",
           "x": 18.11,
           "y": 44.94
         }
@@ -751,6 +779,7 @@
       "tags": [
         {
           "name": "向陽山",
+          "region": "taiwan",
           "x": 57.41,
           "y": 28.71
         }
@@ -765,6 +794,7 @@
       "tags": [
         {
           "name": "向陽山",
+          "region": "taiwan",
           "x": 61.05,
           "y": 8.15
         }
@@ -779,6 +809,7 @@
       "tags": [
         {
           "name": "向陽山",
+          "region": "taiwan",
           "x": 58,
           "y": 22.81
         }
@@ -793,6 +824,7 @@
       "tags": [
         {
           "name": "關山",
+          "region": "taiwan",
           "x": 77.08,
           "y": 16.41
         }
@@ -807,6 +839,7 @@
       "tags": [
         {
           "name": "關山",
+          "region": "taiwan",
           "x": 68.81,
           "y": 23.38
         }
@@ -821,11 +854,13 @@
       "tags": [
         {
           "name": "卑南主山",
+          "region": "taiwan",
           "x": 51.81,
           "y": 41.55
         },
         {
           "name": "卑南主山北峰",
+          "region": "taiwan",
           "x": 63.37,
           "y": 42.63
         }
@@ -840,11 +875,13 @@
       "tags": [
         {
           "name": "卑南主山",
+          "region": "taiwan",
           "x": 49.75,
           "y": 37.75
         },
         {
           "name": "卑南主山北峰",
+          "region": "taiwan",
           "x": 66.19,
           "y": 37.04
         }
@@ -859,16 +896,19 @@
       "tags": [
         {
           "name": "北大武山",
+          "region": "taiwan",
           "x": 50.26,
           "y": 36.7
         },
         {
           "name": "霧頭山",
+          "region": "taiwan",
           "x": 56.7,
           "y": 42.16
         },
         {
           "name": "南大武山",
+          "region": "taiwan",
           "x": 43.71,
           "y": 40.4
         }
@@ -883,16 +923,19 @@
       "tags": [
         {
           "name": "北大武山",
+          "region": "taiwan",
           "x": 49.98,
           "y": 36.16
         },
         {
           "name": "霧頭山",
+          "region": "taiwan",
           "x": 58.09,
           "y": 42.91
         },
         {
           "name": "南大武山",
+          "region": "taiwan",
           "x": 41.52,
           "y": 40.4
         }
@@ -907,6 +950,7 @@
       "tags": [
         {
           "name": "布拉克桑山",
+          "region": "taiwan",
           "x": 75.41,
           "y": 34.38
         }
@@ -921,6 +965,7 @@
       "tags": [
         {
           "name": "布拉克桑山",
+          "region": "taiwan",
           "x": 69.65,
           "y": 28.66
         }
@@ -935,21 +980,25 @@
       "tags": [
         {
           "name": "玉山主峰",
+          "region": "taiwan",
           "x": 49.79,
           "y": 37.13
         },
         {
           "name": "玉山東峰",
+          "region": "taiwan",
           "x": 71.83,
           "y": 39.54
         },
         {
           "name": "玉山南峰",
+          "region": "taiwan",
           "x": 27.38,
           "y": 38.85
         },
         {
           "name": "南雙頭山",
+          "region": "taiwan",
           "x": 65.99,
           "y": 71
         }
@@ -964,21 +1013,25 @@
       "tags": [
         {
           "name": "玉山主峰",
+          "region": "taiwan",
           "x": 51.04,
           "y": 39.45
         },
         {
           "name": "玉山東峰",
+          "region": "taiwan",
           "x": 80.11,
           "y": 44.18
         },
         {
           "name": "玉山南峰",
+          "region": "taiwan",
           "x": 21.84,
           "y": 42.07
         },
         {
           "name": "南雙頭山",
+          "region": "taiwan",
           "x": 71.77,
           "y": 84.94
         }
@@ -993,31 +1046,37 @@
       "tags": [
         {
           "name": "玉山主峰",
+          "region": "taiwan",
           "x": 49.78,
           "y": 41.6
         },
         {
           "name": "玉山東峰",
+          "region": "taiwan",
           "x": 58.36,
           "y": 42.04
         },
         {
           "name": "玉山南峰",
+          "region": "taiwan",
           "x": 41.2,
           "y": 42.25
         },
         {
           "name": "南雙頭山",
+          "region": "taiwan",
           "x": 56.22,
           "y": 54.73
         },
         {
           "name": "南雙頭山",
+          "region": "taiwan",
           "x": 73.14,
           "y": 55.1
         },
         {
           "name": "玉山小南山",
+          "region": "taiwan",
           "x": 16.77,
           "y": 46.9
         }
@@ -1040,21 +1099,25 @@
       "tags": [
         {
           "name": "關山",
+          "region": "taiwan",
           "x": 71.34,
           "y": 39.81
         },
         {
           "name": "小關山",
+          "region": "taiwan",
           "x": 57.33,
           "y": 42.22
         },
         {
           "name": "卑南主山",
+          "region": "taiwan",
           "x": 44.06,
           "y": 42.47
         },
         {
           "name": "北大武山",
+          "region": "taiwan",
           "x": 34.13,
           "y": 42.47
         }
@@ -1069,6 +1132,7 @@
       "tags": [
         {
           "name": "三叉山",
+          "region": "taiwan",
           "x": 55.75,
           "y": 33.47
         }
@@ -1083,6 +1147,7 @@
       "tags": [
         {
           "name": "新康山",
+          "region": "taiwan",
           "x": 76.12,
           "y": 36
         }
@@ -1105,6 +1170,7 @@
       "tags": [
         {
           "name": "布拉克桑山",
+          "region": "taiwan",
           "x": 63.25,
           "y": 16.02
         }
@@ -1119,6 +1185,7 @@
       "tags": [
         {
           "name": "布拉克桑山",
+          "region": "taiwan",
           "x": 52.7,
           "y": 21.38
         }
@@ -1181,56 +1248,67 @@
       "tags": [
         {
           "name": "玉山主峰",
+          "region": "taiwan",
           "x": 52.05,
           "y": 32.73
         },
         {
           "name": "玉山東峰",
+          "region": "taiwan",
           "x": 57.18,
           "y": 33.4
         },
         {
           "name": "玉山南峰",
+          "region": "taiwan",
           "x": 46.81,
           "y": 33.5
         },
         {
           "name": "南雙頭山",
+          "region": "taiwan",
           "x": 54.91,
           "y": 40.65
         },
         {
           "name": "南雙頭山",
+          "region": "taiwan",
           "x": 64.8,
           "y": 40.94
         },
         {
           "name": "玉山小南山",
+          "region": "taiwan",
           "x": 32.75,
           "y": 36.44
         },
         {
           "name": "雲峰",
+          "region": "taiwan",
           "x": 8.79,
           "y": 36.26
         },
         {
           "name": "雲峰中峰",
+          "region": "taiwan",
           "x": 17.14,
           "y": 36.19
         },
         {
           "name": "雲峰東峰",
+          "region": "taiwan",
           "x": 28.34,
           "y": 37.77
         },
         {
           "name": "達芬尖山",
+          "region": "taiwan",
           "x": 82.8,
           "y": 40.01
         },
         {
           "name": "轆轆山",
+          "region": "taiwan",
           "x": 60.39,
           "y": 40.01
         }
@@ -1245,31 +1323,37 @@
       "tags": [
         {
           "name": "玉山主峰",
+          "region": "taiwan",
           "x": 49.72,
           "y": 30.23
         },
         {
           "name": "玉山東峰",
+          "region": "taiwan",
           "x": 68.43,
           "y": 32.33
         },
         {
           "name": "玉山南峰",
+          "region": "taiwan",
           "x": 30.18,
           "y": 31.17
         },
         {
           "name": "南雙頭山",
+          "region": "taiwan",
           "x": 59.38,
           "y": 59.06
         },
         {
           "name": "南雙頭山",
+          "region": "taiwan",
           "x": 97.15,
           "y": 58.81
         },
         {
           "name": "轆轆山",
+          "region": "taiwan",
           "x": 80.11,
           "y": 56.56
         }
@@ -1284,16 +1368,19 @@
       "tags": [
         {
           "name": "玉山主峰",
+          "region": "taiwan",
           "x": 48.95,
           "y": 29.16
         },
         {
           "name": "玉山東峰",
+          "region": "taiwan",
           "x": 85.53,
           "y": 33.22
         },
         {
           "name": "玉山南峰",
+          "region": "taiwan",
           "x": 11.53,
           "y": 30.99
         }
@@ -1308,11 +1395,13 @@
       "tags": [
         {
           "name": "向陽山",
+          "region": "taiwan",
           "x": 51.93,
           "y": 11.14
         },
         {
           "name": "關山",
+          "region": "taiwan",
           "x": 33.7,
           "y": 15.5
         }
@@ -1327,6 +1416,7 @@
       "tags": [
         {
           "name": "向陽山",
+          "region": "taiwan",
           "x": 53.8,
           "y": 7.03
         }
@@ -1341,51 +1431,61 @@
       "tags": [
         {
           "name": "玉山主峰",
+          "region": "taiwan",
           "x": 49.19,
           "y": 27.71
         },
         {
           "name": "玉山東峰",
+          "region": "taiwan",
           "x": 51.6,
           "y": 27.53
         },
         {
           "name": "玉山南峰",
+          "region": "taiwan",
           "x": 46.39,
           "y": 27.51
         },
         {
           "name": "雲峰",
+          "region": "taiwan",
           "x": 24.67,
           "y": 28.8
         },
         {
           "name": "雲峰中峰",
+          "region": "taiwan",
           "x": 29.01,
           "y": 28.8
         },
         {
           "name": "雲峰東峰",
+          "region": "taiwan",
           "x": 35.1,
           "y": 29.81
         },
         {
           "name": "八通關山",
+          "region": "taiwan",
           "x": 65.11,
           "y": 30.1
         },
         {
           "name": "大水窟山",
+          "region": "taiwan",
           "x": 74.19,
           "y": 28.8
         },
         {
           "name": "秀姑巒山",
+          "region": "taiwan",
           "x": 80.37,
           "y": 28.22
         },
         {
           "name": "馬利加南山",
+          "region": "taiwan",
           "x": 98.32,
           "y": 29.52
         }
@@ -1400,31 +1500,37 @@
       "tags": [
         {
           "name": "玉山主峰",
+          "region": "taiwan",
           "x": 50.12,
           "y": 18.61
         },
         {
           "name": "玉山東峰",
+          "region": "taiwan",
           "x": 60.23,
           "y": 19.19
         },
         {
           "name": "玉山南峰",
+          "region": "taiwan",
           "x": 39.61,
           "y": 19.24
         },
         {
           "name": "南雙頭山",
+          "region": "taiwan",
           "x": 41.36,
           "y": 26.09
         },
         {
           "name": "南雙頭山",
+          "region": "taiwan",
           "x": 61.4,
           "y": 25.7
         },
         {
           "name": "玉山小南山",
+          "region": "taiwan",
           "x": 11.59,
           "y": 21.67
         }
@@ -1439,11 +1545,13 @@
       "tags": [
         {
           "name": "大水窟山",
+          "region": "taiwan",
           "x": 34.16,
           "y": 21.28
         },
         {
           "name": "秀姑巒山",
+          "region": "taiwan",
           "x": 54.01,
           "y": 19.85
         }
@@ -1458,16 +1566,19 @@
       "tags": [
         {
           "name": "三叉山",
+          "region": "taiwan",
           "x": 38.86,
           "y": 9.87
         },
         {
           "name": "小關山",
+          "region": "taiwan",
           "x": 87.7,
           "y": 21.67
         },
         {
           "name": "小關山北峰",
+          "region": "taiwan",
           "x": 84.23,
           "y": 22.13
         }
@@ -1498,11 +1609,13 @@
       "tags": [
         {
           "name": "向陽山",
+          "region": "taiwan",
           "x": 50.15,
           "y": 2.6
         },
         {
           "name": "小關山",
+          "region": "taiwan",
           "x": 26.6,
           "y": 9.75
         }
@@ -1517,46 +1630,55 @@
       "tags": [
         {
           "name": "玉山主峰",
+          "region": "taiwan",
           "x": 50.62,
           "y": 38.15
         },
         {
           "name": "玉山東峰",
+          "region": "taiwan",
           "x": 57.06,
           "y": 39.33
         },
         {
           "name": "玉山南峰",
+          "region": "taiwan",
           "x": 42.88,
           "y": 39.06
         },
         {
           "name": "南雙頭山",
+          "region": "taiwan",
           "x": 37.27,
           "y": 46.58
         },
         {
           "name": "南雙頭山",
+          "region": "taiwan",
           "x": 51.93,
           "y": 47.17
         },
         {
           "name": "玉山小南山",
+          "region": "taiwan",
           "x": 23.81,
           "y": 42.68
         },
         {
           "name": "八通關山",
+          "region": "taiwan",
           "x": 93.76,
           "y": 45.9
         },
         {
           "name": "郡大山",
+          "region": "taiwan",
           "x": 75.17,
           "y": 45.9
         },
         {
           "name": "達芬尖山",
+          "region": "taiwan",
           "x": 89.71,
           "y": 47.83
         }
@@ -1571,26 +1693,31 @@
       "tags": [
         {
           "name": "玉山主峰",
+          "region": "taiwan",
           "x": 50.58,
           "y": 22.77
         },
         {
           "name": "玉山東峰",
+          "region": "taiwan",
           "x": 63.09,
           "y": 24.68
         },
         {
           "name": "玉山南峰",
+          "region": "taiwan",
           "x": 36.52,
           "y": 23.81
         },
         {
           "name": "南雙頭山",
+          "region": "taiwan",
           "x": 27.22,
           "y": 39.25
         },
         {
           "name": "南雙頭山",
+          "region": "taiwan",
           "x": 54.27,
           "y": 39.12
         }
@@ -1605,26 +1732,31 @@
       "tags": [
         {
           "name": "達芬尖山",
+          "region": "taiwan",
           "x": 12.32,
           "y": 43.88
         },
         {
           "name": "八通關山",
+          "region": "taiwan",
           "x": 16.47,
           "y": 41.43
         },
         {
           "name": "大水窟山",
+          "region": "taiwan",
           "x": 38.38,
           "y": 37.76
         },
         {
           "name": "秀姑巒山",
+          "region": "taiwan",
           "x": 51.6,
           "y": 36.19
         },
         {
           "name": "馬利加南山",
+          "region": "taiwan",
           "x": 85.38,
           "y": 39.43
         }
@@ -1639,11 +1771,13 @@
       "tags": [
         {
           "name": "大水窟山",
+          "region": "taiwan",
           "x": 22.74,
           "y": 13.41
         },
         {
           "name": "秀姑巒山",
+          "region": "taiwan",
           "x": 49.07,
           "y": 11.8
         }
@@ -1658,11 +1792,13 @@
       "tags": [
         {
           "name": "大水窟山",
+          "region": "taiwan",
           "x": 9.92,
           "y": 17.88
         },
         {
           "name": "秀姑巒山",
+          "region": "taiwan",
           "x": 50.32,
           "y": 14.31
         }
@@ -1677,6 +1813,7 @@
       "tags": [
         {
           "name": "秀姑巒山",
+          "region": "taiwan",
           "x": 47.87,
           "y": 12.34
         }
@@ -1691,6 +1828,7 @@
       "tags": [
         {
           "name": "馬利加南山",
+          "region": "taiwan",
           "x": 49.67,
           "y": 34.85
         }
@@ -1705,11 +1843,13 @@
       "tags": [
         {
           "name": "向陽山",
+          "region": "taiwan",
           "x": 44.9,
           "y": 11.98
         },
         {
           "name": "向陽山北峰",
+          "region": "taiwan",
           "x": 17.25,
           "y": 17
         }
@@ -1724,31 +1864,37 @@
       "tags": [
         {
           "name": "南雙頭山",
+          "region": "taiwan",
           "x": 80.11,
           "y": 31.37
         },
         {
           "name": "玉山主峰",
+          "region": "taiwan",
           "x": 89.76,
           "y": 27.61
         },
         {
           "name": "南雙頭山",
+          "region": "taiwan",
           "x": 90.72,
           "y": 31.43
         },
         {
           "name": "雲峰",
+          "region": "taiwan",
           "x": 46.63,
           "y": 27.19
         },
         {
           "name": "雲峰中峰",
+          "region": "taiwan",
           "x": 52.11,
           "y": 27.42
         },
         {
           "name": "雲峰東峰",
+          "region": "taiwan",
           "x": 61.16,
           "y": 29.39
         }
@@ -1763,16 +1909,19 @@
       "tags": [
         {
           "name": "雲峰",
+          "region": "taiwan",
           "x": 46.92,
           "y": 9.72
         },
         {
           "name": "雲峰中峰",
+          "region": "taiwan",
           "x": 55.86,
           "y": 10.8
         },
         {
           "name": "雲峰東峰",
+          "region": "taiwan",
           "x": 72.06,
           "y": 12.76
         }
@@ -1787,16 +1936,19 @@
       "tags": [
         {
           "name": "玉山主峰",
+          "region": "taiwan",
           "x": 46.81,
           "y": 9.25
         },
         {
           "name": "玉山東峰",
+          "region": "taiwan",
           "x": 66.07,
           "y": 11.61
         },
         {
           "name": "玉山南峰",
+          "region": "taiwan",
           "x": 24.63,
           "y": 10.12
         }
@@ -1819,11 +1971,13 @@
       "tags": [
         {
           "name": "新康山",
+          "region": "taiwan",
           "x": 54.01,
           "y": 9.64
         },
         {
           "name": "新仙山",
+          "region": "taiwan",
           "x": 53.44,
           "y": 16.22
         }
@@ -1838,11 +1992,13 @@
       "tags": [
         {
           "name": "向陽山",
+          "region": "taiwan",
           "x": 47.74,
           "y": 35.14
         },
         {
           "name": "向陽山北峰",
+          "region": "taiwan",
           "x": 65.5,
           "y": 38.69
         }
@@ -1857,11 +2013,13 @@
       "tags": [
         {
           "name": "向陽山",
+          "region": "taiwan",
           "x": 41.66,
           "y": 23.47
         },
         {
           "name": "向陽山北峰",
+          "region": "taiwan",
           "x": 59.71,
           "y": 21.32
         }
@@ -1892,6 +2050,7 @@
       "tags": [
         {
           "name": "三叉山",
+          "region": "taiwan",
           "x": 49.77,
           "y": 16.56
         }
@@ -1906,6 +2065,7 @@
       "tags": [
         {
           "name": "三叉山",
+          "region": "taiwan",
           "x": 53.15,
           "y": 23.44
         }
@@ -1952,6 +2112,7 @@
       "tags": [
         {
           "name": "向陽山",
+          "region": "taiwan",
           "x": 49.86,
           "y": 23.73
         }
@@ -1966,11 +2127,13 @@
       "tags": [
         {
           "name": "三叉山",
+          "region": "taiwan",
           "x": 66.18,
           "y": 45.13
         },
         {
           "name": "向陽山北峰",
+          "region": "taiwan",
           "x": 50.54,
           "y": 38.91
         }

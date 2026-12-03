@@ -1,7 +1,8 @@
 import { validateLocalPhotoFilename } from './albums/keys.ts';
+import type { PhotoTag } from './albums/types.ts';
+import { isSameMountain, mountainKey, type MountainRef } from './mountains/ref.ts';
 
-export type Tag = { name: string; x: number; y: number };
-export type MountainEntry = { name: string; elevation: number | null; description: string };
+export type Tag = PhotoTag;
 export type TagMap = Record<string, Tag[]>;
 
 const TAG_EPSILON = 0.1;
@@ -13,6 +14,7 @@ function roundCoord(value: number) {
 function normalizeTag(tag: Tag): Tag {
     return {
         name: tag.name,
+        region: tag.region,
         x: roundCoord(tag.x),
         y: roundCoord(tag.y),
     };
@@ -20,7 +22,7 @@ function normalizeTag(tag: Tag): Tag {
 
 function isSameTag(left: Tag, right: Tag) {
     return (
-        left.name === right.name
+        isSameMountain(left, right)
         && Math.abs(left.x - right.x) < TAG_EPSILON
         && Math.abs(left.y - right.y) < TAG_EPSILON
     );
@@ -92,6 +94,8 @@ export function parseTagMapInput(input: unknown): TagMap {
                 || Array.isArray(tag)
                 || typeof tag.name !== 'string'
                 || !tag.name.trim()
+                || typeof tag.region !== 'string'
+                || !tag.region
                 || typeof tag.x !== 'number'
                 || !Number.isFinite(tag.x)
                 || tag.x < 0
@@ -109,25 +113,16 @@ export function parseTagMapInput(input: unknown): TagMap {
     return normalized;
 }
 
-export function mergeMountainEntries(mountains: MountainEntry[], tagNames: string[]): MountainEntry[] {
-    const seenNames = new Set(mountains.map((mountain) => mountain.name));
-    const additions: MountainEntry[] = [];
-
-    for (const tagName of tagNames) {
-        if (!seenNames.has(tagName)) {
-            seenNames.add(tagName);
-            additions.push({ name: tagName, elevation: null, description: '' });
-        }
+/** The distinct Mountains tagged anywhere in the map. */
+export function collectTaggedMountains(tagMap: TagMap): MountainRef[] {
+    const mountains = new Map<string, MountainRef>();
+    for (const { region, name } of Object.values(tagMap).flat()) {
+        mountains.set(mountainKey({ region, name }), { region, name });
     }
-
-    return [...mountains, ...additions].sort((left, right) => left.name.localeCompare(right.name, 'zh-Hant'));
+    return [...mountains.values()];
 }
 
-export function collectTagNames(tagMap: TagMap): string[] {
-    return [...new Set(Object.values(tagMap).flat().map((tag) => tag.name))];
-}
-
-export function findNewTagNames(previousTagMap: TagMap, nextTagMap: TagMap): string[] {
-    const previousNames = new Set(collectTagNames(previousTagMap));
-    return collectTagNames(nextTagMap).filter((name) => !previousNames.has(name));
+export function findNewlyTaggedMountains(previousTagMap: TagMap, nextTagMap: TagMap): MountainRef[] {
+    const previousKeys = new Set(collectTaggedMountains(previousTagMap).map(mountainKey));
+    return collectTaggedMountains(nextTagMap).filter((mountain) => !previousKeys.has(mountainKey(mountain)));
 }

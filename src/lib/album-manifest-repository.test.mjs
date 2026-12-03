@@ -77,7 +77,7 @@ test("production Album and Tag rendering read manifests through the catalog", ()
     const albumBlocks = fs.readFileSync(path.join(sourceRoot, "components/AlbumBlocks.astro"), "utf8");
     const photoComponent = fs.readFileSync(path.join(sourceRoot, "components/Photo.astro"), "utf8");
     const photoFallback = fs.readFileSync(path.join(sourceRoot, "scripts/dev-tool/photo-fallback.ts"), "utf8");
-    const tagPage = fs.readFileSync(path.join(sourceRoot, "pages/yama/tags/[tag].astro"), "utf8");
+    const tagPage = fs.readFileSync(path.join(sourceRoot, "pages/yama/tags/[region]/[tag].astro"), "utf8");
 
     assert.doesNotMatch(albumPage, /astro:content|albumEntry/);
     for (const field of ["title", "info", "gap"]) assert.match(albumPage, new RegExp(`albumRecord\\.${field}`));
@@ -95,7 +95,7 @@ test("production Album and Tag rendering read manifests through the catalog", ()
     );
     assert.match(photoFallback, /const controller = new AbortController\(\)/);
     assert.match(photoFallback, /controller\.abort\(\)/);
-    assert.match(tagPage, /getTaggedPhotos\(decodedTag\)/);
+    assert.match(tagPage, /getTaggedPhotos\(mountainRef\)/);
     assert.match(tagPage, /sourceAlbumSlug/);
     assert.doesNotMatch(tagPage, /getAllPhotosWithTags|utils\/tags/);
     assert.equal(fs.existsSync(path.join(sourceRoot, "utils/tags.ts")), false);

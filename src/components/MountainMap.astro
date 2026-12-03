@@ -10,6 +10,7 @@ import {
     type MapSource,
 } from "../lib/mountains/map";
 import { allMountains } from "../lib/mountains/catalog";
+import { mountainTagHref } from "../lib/mountains/ref";
 
 interface Props {
     latitude: number;
@@ -48,7 +49,7 @@ const peaks = allMountains.flatMap((mountain) => {
     }
     return [{
         name: mountain.name,
-        href: `/yama/tags/${encodeURIComponent(mountain.name)}`,
+        href: mountainTagHref(mountain),
         ...projectCoordinates(peakLocation.latitude, peakLocation.longitude),
     }];
 });

@@ -54,6 +54,3 @@ export const allMountains: MountainWithRegion[] = Object.entries(
         region: region as MountainSourceRegion,
     })),
 );
-
-export const findMountain = (name: string) =>
-    allMountains.find((mountain) => mountain.name === name);

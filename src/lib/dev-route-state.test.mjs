@@ -13,8 +13,9 @@ test('mountain tag index is not an album or tag detail page', () => {
 });
 
 test('mountain tag detail is distinct from a normal album route', () => {
-    assert.equal(isMountainTagPage('/yama/tags/%E5%8D%97%E5%A4%A7'), true);
-    assert.equal(isMountainTagIndex('/yama/tags/%E5%8D%97%E5%A4%A7'), false);
+    assert.equal(isMountainTagPage('/yama/tags/taiwan/%E5%8D%97%E5%A4%A7'), true);
+    assert.equal(isMountainTagIndex('/yama/tags/taiwan/%E5%8D%97%E5%A4%A7'), false);
+    assert.equal(isMountainTagPage('/yama/tags/%E5%8D%97%E5%A4%A7'), false);
     assert.equal(isMountainTagIndex('/yama/2026-jiaminghu-2'), false);
     assert.equal(isMountainTagPage('/yama/2026-jiaminghu-2'), false);
 });

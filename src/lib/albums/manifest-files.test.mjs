@@ -140,14 +140,14 @@ test("updatePhotoTags validates the local filename and atomically replaces one p
     await writeFile(project.file, JSON.stringify(manifest()), "utf8");
 
     const updated = await updatePhotoTags(project.root, albumSlug, "view.jpg", [
-        { name: "Snow Peak", x: 12.345, y: 67.891 },
+        { name: "Snow Peak", region: "taiwan", x: 12.345, y: 67.891 },
     ]);
 
     assert.deepEqual(updated.photos[1].tags, [
-        { name: "Snow Peak", x: 12.345, y: 67.891 },
+        { name: "Snow Peak", region: "taiwan", x: 12.345, y: 67.891 },
     ]);
     assert.deepEqual((await readAlbumManifestFile(project.root, albumSlug)).photos[1].tags, [
-        { name: "Snow Peak", x: 12.345, y: 67.891 },
+        { name: "Snow Peak", region: "taiwan", x: 12.345, y: 67.891 },
     ]);
     await assert.rejects(
         updatePhotoTags(project.root, albumSlug, "../view.jpg", []),
@@ -165,20 +165,20 @@ test("replaceAlbumPhotoTags applies a complete tag map in one validated manifest
         project.file,
         JSON.stringify(manifest({
             photos: [
-                { filename: "cover.jpg", tags: [{ name: "Old", x: 1, y: 2 }] },
-                { filename: "view.jpg", tags: [{ name: "Remove", x: 3, y: 4 }] },
+                { filename: "cover.jpg", tags: [{ name: "Old", region: "taiwan", x: 1, y: 2 }] },
+                { filename: "view.jpg", tags: [{ name: "Remove", region: "taiwan", x: 3, y: 4 }] },
             ],
         })),
         "utf8",
     );
 
     await replaceAlbumPhotoTags(project.root, albumSlug, {
-        "cover.jpg": [{ name: "New", x: 10, y: 20 }],
+        "cover.jpg": [{ name: "New", region: "taiwan", x: 10, y: 20 }],
     });
 
     const loaded = await readAlbumManifestFile(project.root, albumSlug);
     assert.deepEqual(loaded.photos.map(({ filename, tags }) => ({ filename, tags })), [
-        { filename: "cover.jpg", tags: [{ name: "New", x: 10, y: 20 }] },
+        { filename: "cover.jpg", tags: [{ name: "New", region: "taiwan", x: 10, y: 20 }] },
         { filename: "view.jpg", tags: [] },
     ]);
     await assert.rejects(
@@ -191,7 +191,7 @@ test("save-tags pipeline rejects invalid and unknown empty keys without clearing
     const project = await tempProject();
     const originalManifest = manifest({
         photos: [
-            { filename: "cover.jpg", tags: [{ name: "Keep", x: 10, y: 20 }] },
+            { filename: "cover.jpg", tags: [{ name: "Keep", region: "taiwan", x: 10, y: 20 }] },
             { filename: "view.jpg", tags: [] },
         ],
     });
@@ -245,7 +245,7 @@ test("concurrent caption and tag mutations serialize per manifest without losing
         "Concurrent caption",
     );
     const tagMutation = updatePhotoTags(project.root, albumSlug, "view.jpg", [
-        { name: "Concurrent tag", x: 10, y: 20 },
+        { name: "Concurrent tag", region: "taiwan", x: 10, y: 20 },
     ]);
     const unrelatedDirectory = path.join(project.root, "src", "albums", "k");
     await mkdir(unrelatedDirectory, { recursive: true });
@@ -272,7 +272,7 @@ test("concurrent caption and tag mutations serialize per manifest without losing
 
     const photo = (await readAlbumManifestFile(project.root, albumSlug)).photos[1];
     assert.equal(photo.caption, "Concurrent caption");
-    assert.deepEqual(photo.tags, [{ name: "Concurrent tag", x: 10, y: 20 }]);
+    assert.deepEqual(photo.tags, [{ name: "Concurrent tag", region: "taiwan", x: 10, y: 20 }]);
     assert.equal(
         (await readAlbumManifestFile(project.root, "k/other")).photos[1].caption,
         "Unrelated caption",
@@ -327,7 +327,7 @@ test("updateAlbumCover stores another tracked Album photo externally without cop
             title: "Source",
             photos: [
                 { filename: "cover.jpg", tags: [] },
-                { filename: "shared.jpg", caption: "Source caption", tags: [{ name: "Peak", x: 10, y: 20 }] },
+                { filename: "shared.jpg", caption: "Source caption", tags: [{ name: "Peak", region: "taiwan", x: 10, y: 20 }] },
             ],
         })),
         "utf8",

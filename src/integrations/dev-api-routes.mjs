@@ -1,7 +1,6 @@
 export const DEV_API_ROUTES = Object.freeze({
     'delete-album-page': './src/dev-api/delete-album-page.ts',
     'edit-caption': './src/dev-api/edit-caption.ts',
-    'edit-tag': './src/dev-api/edit-tag.ts',
     'get-data': './src/dev-api/get-data.ts',
     'get-folder-structure': './src/dev-api/get-folder-structure.ts',
     'get-page-structure': './src/dev-api/get-page-structure.ts',

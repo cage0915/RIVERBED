@@ -7,7 +7,6 @@ import devApiRoutes, { DEV_API_ROUTES } from '../integrations/dev-api-routes.mjs
 const expectedNames = [
     'delete-album-page',
     'edit-caption',
-    'edit-tag',
     'get-data',
     'get-folder-structure',
     'get-page-structure',

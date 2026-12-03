@@ -46,19 +46,21 @@ test('mountain navigation uses the static yama tag route hierarchy', () => {
     const devTool = readDevToolSource();
     const mountainDevTool = readProjectFile('src/components/MountainDevTool.astro');
     const siteDevTools = readProjectFile('src/components/SiteDevTools.astro');
+    const mountainMap = readProjectFile('src/components/MountainMap.astro');
 
-    assert.match(mountainGrid, /\/yama\/tags\/\$\{encodeURIComponent\(mountain\.name\)\}/);
     assert.match(folderPage, /href=[{]["']\/yama\/tags["'][}]/);
-    for (const source of [photo, devTool, mountainDevTool, siteDevTools]) {
-        assert.doesNotMatch(source, /["'`]\/tags\//);
-        assert.match(source, /\/yama\/tags\//);
+    for (const source of [mountainGrid, photo, devTool, mountainDevTool, mountainMap]) {
+        assert.doesNotMatch(source, /\/tags\/\$\{/);
+        assert.match(source, /mountainTagHref/);
     }
+    assert.doesNotMatch(siteDevTools, /["'`]\/tags\//);
+    assert.match(siteDevTools, /\/yama\/tags\//);
     assert.equal(
         existsSync(new URL('../pages/tags/[tag].astro', import.meta.url)),
         false,
     );
     assert.equal(
-        existsSync(new URL('../pages/yama/tags/[tag].astro', import.meta.url)),
+        existsSync(new URL('../pages/yama/tags/[region]/[tag].astro', import.meta.url)),
         true,
     );
 });
@@ -896,15 +898,15 @@ test('inline editor provides F1 tag, F2 merge, and F3 split shortcuts', () => {
 test('copied tags paste directly on right click and Escape clears the copy state', () => {
     const devTool = readDevToolSource();
 
-    assert.match(devTool, /let copiedTagName: string \| null = null;/);
-    assert.match(devTool, /const setCopiedTagName = \(name: string \| null\) =>/);
+    assert.match(devTool, /let copiedTag: MountainRef \| null = null;/);
+    assert.match(devTool, /const setCopiedTag = \(tag: MountainRef \| null\) =>/);
     assert.match(devTool, /html\.dev-tag-copy-active[\s\S]*?cursor: url\("data:image\/svg\+xml/);
     assert.match(devTool, /fill='%23facc15'/);
     assert.match(devTool, /M12 4v6M12 14v6M4 12h6M14 12h6/);
     assert.match(devTool, /const pasteCopiedTagAtPointer = \(e: MouseEvent, wrapper: HTMLElement\) =>/);
     assert.match(devTool, /if \(pasteCopiedTagAtPointer\(e as MouseEvent, wrapper as HTMLElement\)\) return;/);
-    assert.match(devTool, /setCopiedTagName\(tagName\);/);
-    assert.match(devTool, /if \(activeTagMode && copiedTagName\) \{[\s\S]*?setCopiedTagName\(null\);/);
+    assert.match(devTool, /setCopiedTag\(\{ region, name: tagName \}\);/);
+    assert.match(devTool, /if \(activeTagMode && copiedTag\) \{[\s\S]*?setCopiedTag\(null\);/);
 });
 
 test('page-level add controls expose every block gap and insert at the selected gap', () => {
@@ -1013,10 +1015,9 @@ test('all remaining spacing inputs use unitless rem values', () => {
 test('tag and photo-caption APIs persist metadata only through Album manifests', () => {
     const getData = readProjectFile('src/dev-api/get-data.ts');
     const saveTags = readProjectFile('src/dev-api/save-tags.ts');
-    const editTag = readProjectFile('src/dev-api/edit-tag.ts');
     const editCaption = readProjectFile('src/dev-api/edit-caption.ts');
     const mountainCover = readProjectFile('src/dev-api/mountain-cover.ts');
-    const routes = [getData, saveTags, editTag, editCaption, mountainCover];
+    const routes = [getData, saveTags, editCaption, mountainCover];
 
     for (const source of routes) {
         assert.doesNotMatch(source, /src\/album-tags|\/src\/album-tags/);
@@ -1030,12 +1031,8 @@ test('tag and photo-caption APIs persist metadata only through Album manifests',
             < saveTags.indexOf('readAlbumManifestFile(cwd'),
         'untrusted tagsMap must be parsed before touching a manifest',
     );
-    assert.match(editTag, /sourceAlbumSlug/);
-    assert.match(editTag, /filename/);
-    assert.match(editTag, /updatePhotoTags/);
-    assert.doesNotMatch(editTag, /photoId/);
     assert.ok(
-        editTag.indexOf('await updatePhotoTags') < editTag.indexOf('await writeMountainRegion'),
+        saveTags.indexOf('await replaceAlbumPhotoTags') < saveTags.indexOf('await writeMountainRegion'),
         'photo tags must validate and persist before creating mountain metadata',
     );
     assert.match(editCaption, /updatePhotoCaption/);
@@ -1078,7 +1075,7 @@ test('Mountain data uses one canonical schema and validated read boundaries', ()
     const mountains = readProjectFile('src/lib/mountains/catalog.ts');
     const files = readProjectFile('src/lib/mountains/files.ts');
     const profile = readProjectFile('src/components/MountainProfile.astro');
-    const tagPage = readProjectFile('src/pages/yama/tags/[tag].astro');
+    const tagPage = readProjectFile('src/pages/yama/tags/[region]/[tag].astro');
 
     assert.match(mountains, /parseMountainRegionSource/);
     assert.match(files, /parseMountainRegionSource/);
@@ -1471,7 +1468,7 @@ test('album blocks use native margin collapsing for predictable spacing', () => 
 test("covered client scripts do not retain after-swap initializers", () => {
     const paths = [
         "src/pages/[folder]/[album].astro",
-        "src/pages/yama/tags/[tag].astro",
+        "src/pages/yama/tags/[region]/[tag].astro",
         "src/components/MountainTagGrid.astro",
         "src/components/DevTool.astro",
         "src/scripts/dev-tool/index.ts",
@@ -1492,7 +1489,7 @@ test("covered client scripts do not retain after-swap initializers", () => {
     }
 
     const mountainTagPage = readProjectFile(
-        "src/pages/yama/tags/[tag].astro",
+        "src/pages/yama/tags/[region]/[tag].astro",
     );
     const albumPage = readProjectFile("src/pages/[folder]/[album].astro");
     assert.match(albumPage, /data-album-page/);
