@@ -194,7 +194,6 @@ const isYama = folder === "yama";
         background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
         z-index: 10;
         pointer-events: none;
-        transition: opacity var(--duration-moderate) var(--ease-standard);
     }
 
     .album-title {
@@ -216,19 +215,9 @@ const isYama = folder === "yama";
         color: var(--color-on-photo-soft);
     }
 
-    /* Pointer devices reveal the caption on hover; touch devices always show it. */
     @media (hover: hover) {
-        .album-overlay {
-            opacity: 0;
-        }
-
         .album-card:hover .album-cover img {
             transform: scale(calc(var(--zoom) * 1.05));
-        }
-
-        .album-card:hover .album-overlay,
-        .album-card:focus-within .album-overlay {
-            opacity: 1;
         }
     }
 </style>
