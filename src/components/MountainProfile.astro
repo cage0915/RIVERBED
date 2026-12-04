@@ -128,6 +128,8 @@ const hasMap =
     }
 
     .mountain-profile__details {
+        --mountain-description-line-height: calc(0.875rem * 1.6);
+
         min-width: 0;
         padding: 0;
     }
@@ -151,7 +153,7 @@ const hasMap =
     }
 
     .mountain-profile__name {
-        margin: 0 0 1.5rem;
+        margin: 0 0 var(--mountain-description-line-height);
         color: var(--color-fg);
         font-family: "Noto Sans TC", "Noto Sans JP", sans-serif;
         font-size: clamp(1.75rem, 3.8vw, 2.5rem);
@@ -165,7 +167,7 @@ const hasMap =
     }
 
     .mountain-profile__alternate-name {
-        margin: 0 0 1.5rem 0.35rem;
+        margin: 0 0 var(--mountain-description-line-height) 0.35rem;
         color: var(--color-subtle);
         font-family: "Noto Sans TC", "Noto Sans JP", "Mountain Alternate IPA", sans-serif;
         font-size: 0.8125rem;
@@ -195,17 +197,17 @@ const hasMap =
     .mountain-profile__description {
         max-width: 32rem;
         max-height: min(18rem, 40vh);
-        margin: 1.5rem 0 0;
+        margin: var(--mountain-description-line-height) 0 0;
         padding-right: 0.75rem;
         overflow-y: auto;
         overscroll-behavior: contain;
         scrollbar-color: var(--color-scrollbar) transparent;
         scrollbar-width: thin;
         color: var(--color-muted);
-        font-size: 0.8125rem;
+        font-size: 0.875rem;
         font-weight: 300;
-        line-height: 1.9;
-        letter-spacing: 0.035em;
+        line-height: var(--mountain-description-line-height);
+        letter-spacing: 0.05em;
     }
 
     .mountain-profile__description::-webkit-scrollbar {
@@ -215,6 +217,12 @@ const hasMap =
     .mountain-profile__description::-webkit-scrollbar-thumb {
         border-radius: 999px;
         background: var(--color-scrollbar);
+    }
+
+    @media (min-width: 640px) {
+        .mountain-profile__description {
+            text-align: justify;
+        }
     }
 
     @media (max-width: 767px) {
@@ -238,7 +246,7 @@ const hasMap =
         }
 
         .mountain-profile__name {
-            margin-bottom: 1.25rem;
+            margin-bottom: var(--mountain-description-line-height);
         }
 
         .mountain-profile__name--with-alternate {
@@ -246,7 +254,7 @@ const hasMap =
         }
 
         .mountain-profile__alternate-name {
-            margin-bottom: 1.25rem;
+            margin-bottom: var(--mountain-description-line-height);
         }
     }
 </style>
