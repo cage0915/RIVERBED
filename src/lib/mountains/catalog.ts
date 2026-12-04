@@ -86,7 +86,7 @@ for (const mountain of allMountains) {
 }
 
 for (const family of allMountainFamilies) {
-    if (allMountains.some((mountain) => mountain.map === family.map && mountain.name === family.name)) {
+    if (allMountains.some((mountain) => mountain.map === family.map && mountain.name === family.name && mountain.familyId !== family.id)) {
         throw new Error(`Mountain family name collides with Mountain ${family.map}/${family.name}`);
     }
 }

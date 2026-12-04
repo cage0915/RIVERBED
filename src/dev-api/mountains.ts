@@ -85,7 +85,7 @@ const validateFamilyMembership = (
 ) => {
     for (const family of families) {
         if (mountains.some((mountain) =>
-            mountain.map === family.map && mountain.name === family.name
+            mountain.map === family.map && mountain.name === family.name && mountain.familyId !== family.id
         )) {
             throw new Error(`Family name collides with mountain: ${family.name}`);
         }
@@ -230,6 +230,14 @@ export const POST: APIRoute = async ({ request }) => {
             ),
         );
         validateFamilyMembership(finalMountains, families);
+        // A same-named member shares the family's contour file. Only the
+        // family geometry should be published at that path.
+        for (let index = contourJobs.length - 1; index >= 0; index--) {
+            const job = contourJobs[index];
+            if (families.some((family) => family.map === job.map && family.name === job.name)) {
+                contourJobs.splice(index, 1);
+            }
+        }
         const familyTags = await familyTagsInAlbums();
         const orphanedTag = familyTags.find((tag) => !families.some(
             (family) => family.map === tag.map && family.id === tag.familyId,

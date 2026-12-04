@@ -2940,7 +2940,7 @@
             const { name, alternateName } = readFamilyForm();
             if (!name) return setStatus("Enter a family name.", true);
             if (managerData.mountains.some(
-                (mountain) => mountain.map === currentMountain!.map && mountain.name === name,
+                (mountain) => mountain.map === currentMountain!.map && mountain.name === name && mountain.name !== currentMountain!.name,
             )) {
                 return setStatus(`“${name}” is already a mountain name.`, true);
             }
@@ -2978,7 +2978,9 @@
             const { name, alternateName } = readFamilyForm();
             if (!name) return setStatus("Enter a family name.", true);
             if (managerData.mountains.some(
-                (mountain) => mountain.map === family.map && mountain.name === name,
+                (mountain) => mountain.map === family.map && mountain.name === name &&
+                    (currentMountain && isSameMountain(mountain, currentMountain)
+                        ? currentFamilyId : familyIdForMountain(mountain)) !== family.id,
             ) || managerData.families.some(
                 (candidate) =>
                     candidate !== family && candidate.map === family.map && candidate.name === name,

@@ -68,7 +68,7 @@ const mountain = mountainsData.find((entry) => isSameMountain(entry, mountainRef
 const family = getMountainFamilyByName(map, decodedTag);
 if (mountain?.familyId) {
     const parent = getMountainFamily(mountain.map, mountain.familyId);
-    if (parent) return Astro.redirect(mountainFamilyTagHref(parent), 301);
+    if (parent && parent.name !== decodedTag) return Astro.redirect(mountainFamilyTagHref(parent), 301);
 }
 const familyMembers = family ? getMountainFamilyMembers(family) : [];
 const matchingPhotos = family

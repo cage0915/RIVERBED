@@ -886,8 +886,14 @@ async function main() {
       throw new Error(`Unsupported contour map: ${map}`);
     }
     const mountains = selectedFamily ? [] : await loadMountains(map);
-    const families = selectedMountain ? [] : await loadFamilies(map);
-    const contourTargets = [...mountains, ...families];
+    const families = selectedMountain && overriddenLocation
+      ? []
+      : (await loadFamilies(map)).filter((family) => !selectedMountain || family.name === selectedMountain);
+    // A same-named family owns the shared asset; its geometry includes the member.
+    const contourTargets = [
+      ...mountains.filter((mountain) => !families.some((family) => family.name === mountain.name)),
+      ...families,
+    ];
     const outputDirectory = path.join(outputRoot, map);
     await fs.mkdir(outputDirectory, { recursive: true });
     for (const mountain of contourTargets) {

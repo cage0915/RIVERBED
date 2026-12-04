@@ -729,7 +729,8 @@ function showTagDialog(options: {
 
         titleEl.textContent = options.title;
         coordsEl.textContent = `${options.photoId.split('/').pop()}  x:${options.x.toFixed(1)}%  y:${options.y.toFixed(1)}%`;
-        input.value = options.initial ? tagLabel(options.initial) : "";
+        const dialogTagLabel = (tag: MountainTagRef) => `${isMountainFamilyRef(tag) ? 'f:' : ''}${tagLabel(tag)}`;
+        input.value = options.initial ? dialogTagLabel(options.initial) : "";
         mapSelect.innerHTML = [
             '<option value="">Choose a map</option>',
             ...mountainMaps.map(
@@ -820,14 +821,9 @@ function showTagDialog(options: {
                 (family) => family.map === map && regionOnMap(map, family.region) === region,
             );
             datalist.innerHTML = [
-                ...mapFamilies.map(
-                    (family) => `<option value="${escapeHtml(family.name)}" label="Family"></option>`,
-                ),
-                ...mapMountains.map(
-                    (mountain) => `<option value="${escapeHtml(mountain.name)}"></option>`,
-                ),
-            ]
-                .join("");
+                ...mapFamilies.map((family) => `<option value="f:${escapeHtml(family.name)}"></option>`),
+                ...mapMountains.map((mountain) => `<option value="${escapeHtml(mountain.name)}"></option>`),
+            ].join('');
             input.disabled = !map;
             input.placeholder = map
                 ? 'Mountain name (choose or enter a new name)'
@@ -868,7 +864,7 @@ function showTagDialog(options: {
             const map = mapSelect.value as MountainMapId | '';
             if (!name || !map) return null;
             const family = familyCache.find(
-                (candidate) => candidate.map === map && candidate.name === name,
+                (candidate) => candidate.map === map && `f:${candidate.name}` === name,
             );
             return family
                 ? { kind: 'family', map, familyId: family.id }
@@ -920,7 +916,7 @@ function showTagDialog(options: {
                     renderRegions(tagRegion(stored));
                     renderMapMountains();
                 }
-                input.value = tagLabel(stored);
+                input.value = dialogTagLabel(stored);
                 showToast(`📋 Pasted "${tagLabel(stored)}"`);
                 pasteBtn.style.display = 'none';
             }
