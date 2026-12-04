@@ -39,13 +39,25 @@
   },
   {
     "name": "九仙山",
-    "elevation": null,
-    "description": ""
+    "elevation": 2987,
+    "description": "",
+    "familyId": "九仙山-基隆山",
+    "location": {
+      "latitude": 24.1704,
+      "longitude": 121.0719,
+      "region": "tw-xueshan-range"
+    }
   },
   {
     "name": "二尖山",
-    "elevation": null,
-    "description": ""
+    "elevation": 1274,
+    "description": "",
+    "familyId": "大尖山",
+    "location": {
+      "latitude": 23.5811,
+      "longitude": 120.6186,
+      "region": "tw-alishan-range"
+    }
   },
   {
     "name": "八仙山",
@@ -133,7 +145,7 @@
     "name": "大尖山",
     "elevation": 1305,
     "description": "",
-    "coverKey": "dalin/dalin-2025/07.jpg",
+    "familyId": "大尖山",
     "location": {
       "latitude": 23.589997,
       "longitude": 120.623146,
@@ -149,6 +161,7 @@
     "name": "大雪山",
     "elevation": 3530,
     "description": "",
+    "alternateName": "Babo Rinisan",
     "coverKey": "yama/2026-daxueshan/KCS02985.jpg",
     "location": {
       "latitude": 24.330786,
@@ -187,6 +200,7 @@
     "name": "大劍山",
     "elevation": 3594,
     "description": "",
+    "alternateName": "Rgyax Btuwan Nomin",
     "coverKey": "yama/2024-dajian/KCS01587.jpg",
     "location": {
       "latitude": 24.340966,
@@ -255,9 +269,9 @@
   {
     "name": "中央尖山",
     "elevation": 3705,
-    "description": "第一次注意到中央尖山是在2024年[志佳陽上雪山](/yama/2024-zhijiayang-xueshan)，第二天從飄簞山屋往志佳陽大山的路線上。當時將要日出，中央尖背著橘紅色天空的剪影很是醒目。從雪山山脈一帶看過去的山形形似鯊魚背鰭，從南北方向望去則是一座由石英砂岩和礫岩構成的金字塔。\n路線有挑戰性，是一座我想在更有經驗後才拜訪的一座山。",
+    "description": "",
     "alternateName": "B'bu Sgaga",
-    "coverKey": "yama/2024-hehuanbei/KCS03808.jpg",
+    "familyId": "中央尖山",
     "location": {
       "latitude": 24.310175,
       "longitude": 121.416257,
@@ -266,8 +280,14 @@
   },
   {
     "name": "中央尖山東峰",
-    "elevation": null,
-    "description": ""
+    "elevation": 3580,
+    "description": "",
+    "familyId": "中央尖山",
+    "location": {
+      "latitude": 24.308165,
+      "longitude": 121.423615,
+      "region": "tw-central-range-north"
+    }
   },
   {
     "name": "中雪山",
@@ -318,6 +338,7 @@
     "name": "巴紗拉雲山",
     "elevation": 3407,
     "description": "",
+    "alternateName": "Pasarayun",
     "coverKey": "yama/2025-da-xiao-bajianshan/KCS00550.jpg",
     "location": {
       "latitude": 24.439004,
@@ -480,7 +501,7 @@
   {
     "name": "玉山主峰",
     "elevation": 3952,
-    "description": "台灣最高峰，東北亞第一高峰。",
+    "description": "",
     "alternateName": "Patungkuonʉ",
     "coverKey": "yama/2024-alishan-yushan/KCS00743.jpg",
     "location": {
@@ -559,14 +580,21 @@
   },
   {
     "name": "白姑-基隆山",
-    "elevation": null,
-    "description": ""
+    "elevation": 2957,
+    "description": "",
+    "familyId": "九仙山-基隆山",
+    "location": {
+      "latitude": 24.17167,
+      "longitude": 121.06472,
+      "region": "tw-xueshan-range"
+    }
   },
   {
     "name": "白姑大山",
     "elevation": 3341,
     "description": "",
-    "coverKey": "yama/2026-daxueshan/KCS03004.jpg",
+    "alternateName": "Xalut",
+    "familyId": "白姑大山",
     "location": {
       "latitude": 24.2025,
       "longitude": 121.109,
@@ -575,14 +603,20 @@
   },
   {
     "name": "白姑大山西南峰",
-    "elevation": null,
-    "description": ""
+    "elevation": 3171,
+    "description": "",
+    "familyId": "白姑大山",
+    "location": {
+      "latitude": 24.18469,
+      "longitude": 121.09098,
+      "region": "tw-xueshan-range"
+    }
   },
   {
     "name": "白姑大山西峰",
     "elevation": 3251,
     "description": "",
-    "coverKey": "yama/2026-daxueshan/KCS02983.jpg",
+    "familyId": "白姑大山",
     "location": {
       "latitude": 24.1906,
       "longitude": 121.09399,
@@ -642,7 +676,8 @@
     "name": "向陽山",
     "elevation": 3603,
     "description": "",
-    "coverKey": "yama/2026-jiaminghu-2/KCS03965.jpg",
+    "alternateName": "Aliavtini",
+    "familyId": "向陽山",
     "location": {
       "latitude": 23.284301,
       "longitude": 120.992489,
@@ -653,7 +688,7 @@
     "name": "向陽山北峰",
     "elevation": 3458,
     "description": "",
-    "coverKey": "yama/2026-jiaminghu-2/KCS04370.jpg",
+    "familyId": "向陽山",
     "location": {
       "latitude": 23.2913,
       "longitude": 121.00848,
@@ -743,7 +778,8 @@
     "name": "卑南主山",
     "elevation": 3293,
     "description": "",
-    "coverKey": "yama/2026-jiaminghu-1/KCS04422.jpg",
+    "alternateName": "Sakakivan",
+    "familyId": "卑南主山",
     "location": {
       "latitude": 23.051099,
       "longitude": 120.87421,
@@ -752,8 +788,14 @@
   },
   {
     "name": "卑南主山北峰",
-    "elevation": null,
-    "description": ""
+    "elevation": 3267,
+    "description": "",
+    "familyId": "卑南主山",
+    "location": {
+      "latitude": 23.060183,
+      "longitude": 120.869303,
+      "region": "tw-central-range-south"
+    }
   },
   {
     "name": "卓社大山",
@@ -769,6 +811,7 @@
     "name": "奇萊主山",
     "elevation": 3560,
     "description": "",
+    "alternateName": "Dgiyaq Klbiyun",
     "coverKey": "y/2025/019.jpg",
     "location": {
       "latitude": 24.086327,
@@ -780,6 +823,7 @@
     "name": "奇萊北峰",
     "elevation": 3607,
     "description": "",
+    "alternateName": "Dgiyaq Klbiyun",
     "coverKey": "yama/2024-hehuanbei/KCS03869.jpg",
     "location": {
       "latitude": 24.118527,
@@ -869,6 +913,7 @@
     "name": "油婆蘭山",
     "elevation": 3308,
     "description": "",
+    "alternateName": "Babo Yuburan",
     "coverKey": "yama/2024-dajian/KCS01481.jpg",
     "location": {
       "latitude": 24.3222,
@@ -945,6 +990,7 @@
     "name": "品田山",
     "elevation": 3524,
     "description": "",
+    "alternateName": "B'bu' Pucing Bsilung",
     "coverKey": "yama/2024-zhijiayang-xueshan/KCS01724.jpg",
     "location": {
       "latitude": 24.430077,
@@ -977,6 +1023,7 @@
     "name": "桃山",
     "elevation": 3325,
     "description": "",
+    "alternateName": "Tumaw Miquy",
     "coverKey": "yama/2025-taoshan/KCS02978.jpg",
     "location": {
       "latitude": 24.432585,
@@ -1030,7 +1077,8 @@
     "name": "郡大山",
     "elevation": 3278,
     "description": "",
-    "coverKey": "yama/2026-tataka/KCS00741.jpg",
+    "alternateName": "Ludun-bukun",
+    "familyId": "郡大山",
     "location": {
       "latitude": 23.57732,
       "longitude": 120.96274,
@@ -1039,8 +1087,14 @@
   },
   {
     "name": "郡大山北峰",
-    "elevation": null,
-    "description": ""
+    "elevation": 3241,
+    "description": "",
+    "familyId": "郡大山",
+    "location": {
+      "latitude": 23.58868,
+      "longitude": 120.95542,
+      "region": "tw-yushan-range"
+    }
   },
   {
     "name": "郡東山",
@@ -1070,14 +1124,20 @@
   },
   {
     "name": "馬鞍山",
-    "elevation": null,
-    "description": ""
+    "elevation": 1265,
+    "description": "",
+    "familyId": "大尖山",
+    "location": {
+      "latitude": 23.5613,
+      "longitude": 120.6007,
+      "region": "tw-alishan-range"
+    }
   },
   {
     "name": "基隆山",
     "elevation": 588,
     "description": "",
-    "coverKey": "y/2026-keelungyu/KCS03505.jpg",
+    "familyId": "雞籠山",
     "location": {
       "latitude": 25.118889,
       "longitude": 121.849189,
@@ -1088,7 +1148,7 @@
     "name": "基隆山東峰",
     "elevation": 467,
     "description": "",
-    "coverKey": "y/2025-shisunjian/KCS02300.jpg",
+    "familyId": "雞籠山",
     "location": {
       "latitude": 25.1201,
       "longitude": 121.85528,
@@ -1121,6 +1181,7 @@
     "name": "畢祿山",
     "elevation": 3371,
     "description": "",
+    "alternateName": "Dgiyaq Ngahu",
     "coverKey": "yama/2024-dajian/KCS01314.jpg",
     "location": {
       "latitude": 24.213596,
@@ -1130,9 +1191,14 @@
   },
   {
     "name": "連理山",
-    "elevation": null,
+    "elevation": 3136,
     "description": "",
-    "coverKey": "yama/2026-jiaminghu-2/KCS03901.jpg"
+    "familyId": "新康山",
+    "location": {
+      "latitude": 23.3119,
+      "longitude": 121.1033,
+      "region": "tw-central-range-south"
+    }
   },
   {
     "name": "都蘭山",
@@ -1161,6 +1227,7 @@
     "name": "雪山北峰",
     "elevation": 3703,
     "description": "",
+    "alternateName": "b'bu' Talahqsya",
     "coverKey": "yama/2025-da-xiao-bajianshan/KCS00456.jpg",
     "location": {
       "latitude": 24.414715,
@@ -1282,14 +1349,21 @@
   },
   {
     "name": "新仙山",
-    "elevation": null,
-    "description": ""
+    "elevation": 3124,
+    "description": "",
+    "familyId": "新康山",
+    "location": {
+      "latitude": 23.3119,
+      "longitude": 121.1194,
+      "region": "tw-central-range-south"
+    }
   },
   {
     "name": "新康山",
     "elevation": 3331,
     "description": "",
-    "coverKey": "yama/2026-jiaminghu-2/KCS03901.jpg",
+    "alternateName": "Simkan",
+    "familyId": "新康山",
     "location": {
       "latitude": 23.316461,
       "longitude": 121.127403,
@@ -1396,7 +1470,8 @@
   {
     "name": "劍山",
     "elevation": 3253,
-    "description": "",
+    "description": "劍山常與大劍山合稱「大小劍」，也因此多被稱為小劍山，讓人誤以為先有大劍才有小劍。然而命名的先後可能恰好相反。日治時期日本人自大甲溪警備道小澤臺一帶仰望，見其山形酷似日本北阿爾卑斯山脈的[剱岳](/yama/tags/剱岳)，[因而得名](https://sunriver.com.tw/blog/%E5%8A%8D%E5%B1%B1/)。當時的大劍山，仍稱作バツトアノーミン山（巴多瓦諾敏山）。\n\n從[東卯山](/yama/2026-dongmao-xiaojian/#KCS00618)遠眺，視角近似於自小澤臺仰望，劍山確實尖銳如劍；而從[大雪山森林遊樂區](/yama/2026-daxueshan/#KCS03010)望去，則更能感受到它如剱岳一般，岩壁層層鎧覆險峻的姿態。",
+    "alternateName": "Babo Rehon",
     "coverKey": "yama/2026-daxueshan/KCS02968.jpg",
     "location": {
       "latitude": 24.295523,
@@ -1422,7 +1497,8 @@
   {
     "name": "穆特勒布山",
     "elevation": 3623,
-    "description": "",
+    "description": "人生第一次百岳之行，是三天兩夜的大小霸縱走。比起五百元鈔票上熟悉的大霸尖山，穆特勒布山斜傾如刀削的岩壁，更是我未曾見過的山岳景象。\n\n後來在登山家劉思沂前輩的[臉書貼文](https://www.facebook.com/share/p/18gf5w1GQr/?mibextid=wwXIfr)看見自布秀蘭遠眺的穆特勒布山，山峰宛如一片碎裂的玻璃斜插在大地之上。期待有一天也能站在同樣的位置，親眼望見這般山容。",
+    "alternateName": "b'bu' Mutorop",
     "coverKey": "yama/2023-da-xiao-bajianshan/10.jpg",
     "location": {
       "latitude": 24.425,

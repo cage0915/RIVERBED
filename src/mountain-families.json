@@ -35,11 +35,89 @@
     "coverKey": "y/2023-fishroad/011.jpg"
   },
   {
+    "id": "九仙山-基隆山",
+    "map": "taiwan",
+    "region": "tw-xueshan-range",
+    "name": "九仙山-基隆山",
+    "description": "",
+    "coverKey": "yama/2026-daxueshan/KCS02993.jpg"
+  },
+  {
+    "id": "大尖山",
+    "map": "taiwan",
+    "region": "tw-alishan-range",
+    "name": "大尖山",
+    "description": "天氣晴朗時，從嘉義市便能望見玉山，但在嘉義縣最北端的大林，視線則會被大尖山遮擋。記憶中小時候雨後山容總是格外清晰，甚至能看到山腰的聚落。自從買了相機開始拍山，每次回大林總不忘帶上相機，卻反而難得再見記憶中那般清晰的大尖山。",
+    "coverKey": "dalin/dalin-2025/08.jpg"
+  },
+  {
+    "id": "中央尖山",
+    "map": "taiwan",
+    "region": "tw-central-range-north",
+    "name": "中央尖山",
+    "alternateName": "B'bu Sgaga",
+    "description": "第一次注意到中央尖山是在2024年[志佳陽上雪山](/yama/2024-zhijiayang-xueshan)，第二天從飄簞山屋往志佳陽大山的路線上。當時將要日出，中央尖背著橘紅色天空的剪影很是醒目。從雪山山脈一帶看過去的山形形似鯊魚背鰭，從南北方向望去則是一座由石英砂岩和礫岩構成的金字塔。\n路線有挑戰性，是一座我想在更有經驗後才拜訪的一座山。",
+    "coverKey": "yama/2024-hehuanbei/KCS03808.jpg"
+  },
+  {
+    "id": "白姑大山",
+    "map": "taiwan",
+    "region": "tw-xueshan-range",
+    "name": "白姑大山",
+    "alternateName": "Xalut",
+    "description": "",
+    "coverKey": "yama/2026-daxueshan/KCS03004.jpg"
+  },
+  {
+    "id": "向陽山",
+    "map": "taiwan",
+    "region": "tw-central-range-south",
+    "name": "向陽山",
+    "alternateName": "Aliavtini",
+    "description": "",
+    "coverKey": "yama/2026-jiaminghu-2/KCS03965.jpg"
+  },
+  {
+    "id": "卑南主山",
+    "map": "taiwan",
+    "region": "tw-central-range-south",
+    "name": "卑南主山",
+    "alternateName": "Sakakivan",
+    "description": "",
+    "coverKey": "yama/2026-jiaminghu-2/KCS03977.jpg"
+  },
+  {
+    "id": "郡大山",
+    "map": "taiwan",
+    "region": "tw-yushan-range",
+    "name": "郡大山",
+    "alternateName": "Ludun-bukun",
+    "description": "",
+    "coverKey": "yama/2026-tataka/KCS00736.jpg"
+  },
+  {
+    "id": "雞籠山",
+    "map": "taiwan",
+    "region": "tw-keelung-group",
+    "name": "基隆山",
+    "description": "",
+    "coverKey": "y/2025-shisunjian/KCS02300.jpg"
+  },
+  {
     "id": "雲峰",
     "map": "taiwan",
     "region": "tw-central-range-south",
     "name": "雲峰",
     "description": "",
     "coverKey": "yama/2026-jiaminghu-2/KCS04254.jpg"
+  },
+  {
+    "id": "新康山",
+    "map": "taiwan",
+    "region": "tw-central-range-south",
+    "name": "新康山",
+    "alternateName": "Simkan",
+    "description": "",
+    "coverKey": "yama/2026-jiaminghu-2/KCS03901.jpg"
   }
 ]
