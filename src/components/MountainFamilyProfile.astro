@@ -152,6 +152,18 @@ const peakFinderEnabled = resolveFeatureFlag(
         font-size: 0.875rem;
     }
 
+    /* Bullet: a small dot. */
+    .mountain-family-profile__member-name::before {
+        content: "";
+        display: inline-block;
+        width: 0.25rem;
+        height: 0.25rem;
+        margin-right: 0.6rem;
+        border-radius: 50%;
+        background: var(--color-subtle);
+        vertical-align: 0.25em;
+    }
+
     .mountain-family-profile__member-elevation {
         margin-left: auto;
         font-family: "PT Sans", sans-serif;

@@ -75,19 +75,7 @@
                     </div>
                     <div class="dev-mountain-grid dev-mountain-grid--lookup">
                         <div class="dev-mountain-field">
-                            <span class="dev-mountain-field-heading">
-                                Mountain
-                                <button
-                                    id="dev-mountain-family-add"
-                                    class="dev-mountain-family-add"
-                                    type="button"
-                                    title="Add to a family"
-                                    aria-label="Add this mountain to a family"
-                                    aria-haspopup="true"
-                                    aria-expanded="false"
-                                    aria-controls="dev-mountain-family-menu"
-                                >＋</button>
-                            </span>
+                            <span>Mountain</span>
                             <div id="dev-mountain-picker" class="dev-mountain-dropdown">
                                 <button
                                     id="dev-mountain-trigger"
@@ -101,7 +89,6 @@
                                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5 5 5-5"></path></svg>
                                 </button>
                                 <div id="dev-mountain-menu" class="dev-mountain-dropdown-menu" role="listbox" hidden></div>
-                                <div id="dev-mountain-family-menu" class="dev-mountain-dropdown-menu" hidden></div>
                                 <select id="dev-mountain-select" tabindex="-1" aria-hidden="true"></select>
                             </div>
                         </div>
@@ -127,18 +114,34 @@
                             <span aria-hidden="true">G</span>
                         </button>
                     </div>
-                    <div id="dev-mountain-family-row" class="dev-mountain-family-row" hidden>
-                        <button id="dev-mountain-family-badge" class="dev-mountain-family-badge" type="button"></button>
-                        <button id="dev-mountain-family-remove" class="dev-mountain-family-remove" type="button" title="Remove from family" aria-label="Remove this mountain from its family">×</button>
+                    <!-- Same columns as the Mountain row, so the input matches its width
+                         and the family button or badge lines up with Search Wikidata. -->
+                    <div class="dev-mountain-grid dev-mountain-grid--alternate">
+                        <label class="dev-mountain-field">
+                            <span>Alternate Name / Kana</span>
+                            <input
+                                id="dev-mountain-alternate-name"
+                                type="text"
+                                maxlength="200"
+                            />
+                        </label>
+                        <button
+                            id="dev-mountain-family-add"
+                            class="dev-mountain-secondary-button dev-mountain-grid-action"
+                            type="button"
+                            title="Add to a family"
+                            aria-label="Add this mountain to a family"
+                            aria-haspopup="true"
+                            aria-expanded="false"
+                            aria-controls="dev-mountain-family-menu"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                        </button>
+                        <div id="dev-mountain-family-row" class="dev-mountain-family-row" hidden>
+                            <button id="dev-mountain-family-badge" class="dev-mountain-family-badge" type="button"></button>
+                        </div>
+                        <div id="dev-mountain-family-menu" class="dev-mountain-dropdown-menu" hidden></div>
                     </div>
-                    <label class="dev-mountain-field">
-                        <span>Alternate Name / Kana</span>
-                        <input
-                            id="dev-mountain-alternate-name"
-                            type="text"
-                            maxlength="200"
-                        />
-                    </label>
                     <div id="dev-mountain-lookup-status" class="dev-mountain-help"></div>
                     <div id="dev-mountain-candidates" class="dev-mountain-candidates"></div>
                     <div class="dev-mountain-grid dev-mountain-grid--location">
@@ -556,34 +559,19 @@
 
     .dev-mountain-grid--scope { grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr) 2.25rem; }
     .dev-mountain-grid--lookup { grid-template-columns: minmax(0, 1fr) repeat(2, 2.25rem); margin-top: 0.7rem; }
+    .dev-mountain-grid--alternate { position: relative; grid-template-columns: minmax(0, 1fr) repeat(2, 2.25rem); margin-top: 0.7rem; }
+    .dev-mountain-grid--alternate .dev-mountain-grid-action[hidden] { display: none; }
     .dev-mountain-grid--location { grid-template-columns: minmax(0, 0.72fr) repeat(2, minmax(0, 1fr)) repeat(2, 2.25rem); }
 
-    .dev-mountain-field-heading {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-    }
-
-    .dev-mountain-family-add,
-    .dev-mountain-family-remove {
-        border: 0;
-        background: transparent;
-        color: #64748b;
-        cursor: pointer;
-        font: inherit;
-    }
-
-    .dev-mountain-family-add {
-        padding: 0 0.25rem;
-        font-size: 1rem;
-        line-height: 1;
-    }
-
+    /* Sits where the add button does, across the Wikidata and Google columns. */
     .dev-mountain-family-row {
         display: flex;
-        width: fit-content;
+        grid-column: 2 / -1;
+        min-width: 0;
+        height: 2.25rem;
+        box-sizing: border-box;
+        align-self: end;
         align-items: center;
-        margin-top: 0.55rem;
         overflow: hidden;
         border: 1px solid #bfdbfe;
         border-radius: 999px;
@@ -592,18 +580,22 @@
 
     .dev-mountain-family-row[hidden] { display: none; }
 
-    .dev-mountain-family-badge,
-    .dev-mountain-family-remove {
-        padding: 0.28rem 0.55rem;
+    .dev-mountain-family-badge {
+        padding: 0 0.55rem;
         border: 0;
         background: transparent;
         color: #1d4ed8;
         font: inherit;
         font-size: 0.68rem;
         cursor: pointer;
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        overflow: hidden;
+        text-align: center;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
-
-    .dev-mountain-family-remove { padding-left: 0.1rem; }
 
     .dev-mountain-field {
         display: flex;
@@ -837,6 +829,26 @@
     @media (hover: none) {
         .dev-mountain-dropdown-action[data-region-action="pin"][aria-pressed="false"] { visibility: visible; opacity: 0.45; }
     }
+    .dev-mountain-dropdown-option--region-create {
+        display: flex;
+        justify-content: center;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .dev-mountain-region-create {
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: 2rem;
+        border: 0;
+        background: transparent;
+        color: #64748b;
+        cursor: pointer;
+    }
+
+    .dev-mountain-region-create:hover { color: #0f172a; }
+    .dev-mountain-region-create svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+
     .dev-mountain-dropdown-count { margin-left: 0.35rem; color: #94a3b8; font-weight: 400; }
 
     .dev-mountain-region-tools {
@@ -856,6 +868,7 @@
         padding: 0 0.3rem 0.35rem;
     }
 
+    .dev-mountain-region-form--family-edit { grid-template-columns: minmax(0, 1fr) repeat(3, 2rem); }
     .dev-mountain-region-form input[data-region-field="id"],
     .dev-mountain-region-form input[data-family-field="alternateName"] { grid-column: 1 / -1; }
     .dev-mountain-family-menu-heading { margin: 0.35rem 0.3rem 0.3rem; color: #94a3b8; font-size: 0.62rem; letter-spacing: 0.04em; }
@@ -1132,8 +1145,10 @@
         .dev-mountain-manager__form-column { border-right: 0; }
         .dev-mountain-grid--scope,
         .dev-mountain-grid--lookup,
+        .dev-mountain-grid--alternate,
         .dev-mountain-grid--location { grid-template-columns: minmax(0, 1fr); }
         .dev-mountain-grid-action { width: 100%; }
+        .dev-mountain-family-row { grid-column: auto; }
     }
     /* Match the page's floating buttons, which sit 1rem from the edge on phones. */
     @media (max-width: 639px) {
@@ -1299,10 +1314,11 @@
         const familyAddButton = byId<HTMLButtonElement>("dev-mountain-family-add")!;
         const familyRow = byId<HTMLElement>("dev-mountain-family-row")!;
         const familyBadge = byId<HTMLButtonElement>("dev-mountain-family-badge")!;
-        const familyRemoveButton = byId<HTMLButtonElement>("dev-mountain-family-remove")!;
         const familyMenu = byId<HTMLElement>("dev-mountain-family-menu")!;
         /** "add": join one of the map's families or create one. "edit": rename the current family. */
         let familyMenuMode: "add" | "edit" = "add";
+        /** Whether the add menu shows the new-family form instead of its "+" row. */
+        let familyCreateOpen = false;
         const lookupButton = byId<HTMLButtonElement>("dev-mountain-lookup-button")!;
         const googleSearchButton = byId<HTMLButtonElement>("dev-mountain-google-button")!;
         const lookupStatus = byId<HTMLElement>("dev-mountain-lookup-status")!;
@@ -2028,17 +2044,12 @@
         const regionMenuDetail = (region: RegionConfig) => {
             const mode = regionMenuMode;
             if (mode.kind === "tools" && mode.regionId === region.id) {
-                const tools = region.protected
-                    ? regionActionButton("add", region.id, `Create a region from ${region.label}`, REGION_ICONS.add)
-                    : regionActionButton("edit", region.id, `Edit ${region.label}`, REGION_ICONS.edit) +
-                        regionActionButton("delete", region.id, `Delete ${region.label}`, REGION_ICONS.delete, true);
+                const tools = regionActionButton("edit", region.id, `Edit ${region.label}`, REGION_ICONS.edit) +
+                    regionActionButton("delete", region.id, `Delete ${region.label}`, REGION_ICONS.delete, true);
                 return `<div class="dev-mountain-region-tools">${tools}</div>`;
             }
             if (mode.kind === "edit" && mode.regionId === region.id) {
                 return regionForm("save-edit", region.id, region.id, region.label);
-            }
-            if (mode.kind === "create" && mode.baseRegionId === region.id) {
-                return regionForm("save-create", region.id, "", "");
             }
             return "";
         };
@@ -2059,12 +2070,23 @@
             );
         };
 
+        /** The last row: a centred "+" that opens the form to create a region from the map's base region. */
+        const regionCreateRow = (baseRegion: RegionConfig) => {
+            if (regionMenuMode.kind === "create" && regionMenuMode.baseRegionId === baseRegion.id) {
+                return `<div class="dev-mountain-dropdown-option dev-mountain-dropdown-option--region">${regionForm("save-create", baseRegion.id, "", "")}</div>`;
+            }
+            const label = `Create a region from ${baseRegion.label}`;
+            return `<div class="dev-mountain-dropdown-option dev-mountain-dropdown-option--region-create"><button class="dev-mountain-region-create" type="button" data-region-action="add" data-region-id="${escapeHtml(baseRegion.id)}" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}">${REGION_ICONS.add}</button></div>`;
+        };
+
         const renderRegionMenu = () => {
             if (!managerData) return;
             const unassignedPinned = currentMountain && listedRegionId(currentMountain) === "";
+            // Base map regions are not listed; they only seed new regions from the "+" row.
+            const baseRegions = mapRegions().filter((region) => region.protected);
             regionMenu.innerHTML = [
                 `<div class="dev-mountain-dropdown-option dev-mountain-dropdown-option--region">${regionChoice("", "Unassigned")}${unassignedPinned ? regionPin("", "Unassigned") : "<span></span>"}<span></span></div>`,
-                ...mapRegions().map((region) => {
+                ...mapRegions().filter((region) => !region.protected).map((region) => {
                     const toolsOpen = regionMenuMode.kind !== "browse" &&
                         (regionMenuMode.kind === "create" ? regionMenuMode.baseRegionId : regionMenuMode.regionId) === region.id;
                     return `<div class="dev-mountain-dropdown-option dev-mountain-dropdown-option--region">${regionChoice(region.id, region.label)}${regionPin(region.id, region.label)}` +
@@ -2075,6 +2097,7 @@
                         regionMenuDetail(region) +
                         `</div>`;
                 }),
+                ...baseRegions.map(regionCreateRow),
             ].join("");
         };
 
@@ -2868,10 +2891,13 @@
         });
 
         const familyForm = (action: "create" | "rename", name: string, alternateName: string) =>
-            `<div class="dev-mountain-region-form">` +
+            `<div class="dev-mountain-region-form${action === "rename" ? " dev-mountain-region-form--family-edit" : ""}">` +
             `<input data-family-field="name" type="text" value="${escapeHtml(name)}" placeholder="${action === "create" ? "New family name" : "Family name"}" aria-label="Family name" />` +
             regionActionButton(`family-${action}`, "", action === "create" ? "Create family" : "Save family", REGION_ICONS.confirm) +
             regionActionButton("family-cancel", "", "Cancel", REGION_ICONS.cancel) +
+            (action === "rename"
+                ? regionActionButton("family-remove", "", "Remove this mountain from the family", REGION_ICONS.delete, true)
+                : "") +
             `<input data-family-field="alternateName" type="text" value="${escapeHtml(alternateName)}" placeholder="Alternate name / kana" aria-label="Family alternate name" />` +
             `</div>`;
 
@@ -2887,16 +2913,19 @@
             const families = managerData.families.filter(
                 (family) => family.map === currentMountain!.map,
             );
+            // Like the Region menu: the families, then a centred "+" that opens the
+            // new-family form. With no families yet, the form shows straight away.
             familyMenu.innerHTML = [
                 ...(families.length
                     ? [
                         `<p class="dev-mountain-family-menu-heading">Join a family</p>`,
                         ...families.map((family) =>
                             `<div class="dev-mountain-dropdown-option"><button class="dev-mountain-dropdown-choice" type="button" data-family-id="${escapeHtml(family.id)}">${escapeHtml(family.name)}</button></div>`),
-                        `<p class="dev-mountain-family-menu-heading">Or create one</p>`,
                     ]
                     : []),
-                familyForm("create", "", ""),
+                familyCreateOpen || !families.length
+                    ? familyForm("create", "", "")
+                    : `<div class="dev-mountain-dropdown-option dev-mountain-dropdown-option--region-create"><button class="dev-mountain-region-create" type="button" data-region-action="family-new" title="Create a family" aria-label="Create a family">${REGION_ICONS.add}</button></div>`,
             ].join("");
         };
 
@@ -2910,10 +2939,21 @@
             if (!managerData || !currentMountain) return;
             closeMountainMenu();
             familyMenuMode = mode;
+            familyCreateOpen = false;
             renderFamilyMenu();
             familyMenu.hidden = false;
             familyAddButton.setAttribute("aria-expanded", String(mode === "add"));
-            familyMenu.querySelector<HTMLInputElement>('[data-family-field="name"]')?.focus();
+            (familyMenu.querySelector<HTMLElement>('[data-family-field="name"]') ??
+                familyMenu.querySelector<HTMLElement>("button"))?.focus();
+        };
+
+        /** Shows or hides the new-family form in the add menu. */
+        const showFamilyCreateForm = (open: boolean) => {
+            familyCreateOpen = open;
+            renderFamilyMenu();
+            (open
+                ? familyMenu.querySelector<HTMLElement>('[data-family-field="name"]')
+                : familyMenu.querySelector<HTMLElement>('[data-region-action="family-new"]'))?.focus();
         };
 
         const readFamilyForm = () => {
@@ -3019,11 +3059,19 @@
                 return;
             }
             switch (target.dataset.regionAction) {
+                case "family-new":
+                    return showFamilyCreateForm(true);
                 case "family-create":
                     return createFamily();
                 case "family-rename":
                     return renameFamily();
+                case "family-remove":
+                    return removeFromFamily();
                 case "family-cancel":
+                    // Cancelling a new family goes back to the "+" row when there are families to join.
+                    if (familyMenuMode === "add" && familyMenu.querySelector("[data-family-id]")) {
+                        return showFamilyCreateForm(false);
+                    }
                     return closeFamilyMenu(true);
             }
         });
@@ -3034,9 +3082,7 @@
                 event.stopPropagation();
                 return closeFamilyMenu(true);
             }
-            if (event.key !== "Enter" || !(event.target as Element).closest("[data-family-field]")) return;
-            event.preventDefault();
-            familyMenuMode === "edit" ? renameFamily() : createFamily();
+            // Enter does not save; only the ✓ button creates or renames a family.
         });
 
         // composedPath, not contains: a click that re-renders the menu detaches its target.
@@ -3048,12 +3094,14 @@
             }
         });
 
-        familyRemoveButton.addEventListener("click", () => {
+        /** Takes the current mountain out of its family, deleting the family when no member is left. */
+        const removeFromFamily = () => {
             if (!managerData || !currentMountain) return;
             const family = currentFamily();
             if (!family || !window.confirm(`Remove “${currentMountain.name}” from ${family.name}?`)) {
                 return;
             }
+            closeFamilyMenu(true);
             currentFamilyId = "";
             descriptionInput.value = family.description;
             const hasOtherMember = managerData.mountains.some(
@@ -3081,7 +3129,7 @@
             renderFamilyBadge();
             refreshContour(false, true);
             updateSaveButtonState();
-        });
+        };
 
         /** Open a mountain in the manager, as choosing it from the Mountain dropdown does. */
         const selectMountain = async (selected: MountainRef) => {
