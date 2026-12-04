@@ -280,8 +280,8 @@ function chunkArray<T>(array: T[], size: number): T[][] {
                 albums.map((album) => (
                     <div class="tag-album-group group border-b border-divider pb-12 last:border-0">
                         <div class="mb-6 flex items-baseline justify-between px-2">
-                            <h2 class="text-[10px] font-medium tracking-[0.2em] text-subtle uppercase">
-                                {album.albumTitle}
+                            <h2 class="tag-album-title">
+                                <a href={`/${album.sourceAlbumSlug}`}>{album.albumTitle}</a>
                             </h2>
                         </div>
 
@@ -323,14 +323,6 @@ function chunkArray<T>(array: T[], size: number): T[][] {
                             ))}
                         </div>
 
-                        <div class="mt-8 flex justify-end items-center px-2">
-                            <a
-                                href={`/${album.sourceAlbumSlug}`}
-                                class="text-[10px] text-muted hover:text-fg-strong transition-colors tracking-widest uppercase border-b border-transparent hover:border-line-strong pb-0.5"
-                            >
-                                View Full Album →
-                            </a>
-                        </div>
                     </div>
                 ))
             }
@@ -419,6 +411,32 @@ function chunkArray<T>(array: T[], size: number): T[][] {
 
     .tag-photos {
         width: 100%;
+    }
+
+    /* Source album title: same size as a post's caption text, linked
+       to the album with the same underline treatment. */
+    .tag-album-title {
+        font-family: "Noto Sans TC", "Noto Sans JP", sans-serif;
+        font-size: 0.875rem;
+        font-weight: 300;
+        letter-spacing: 0.05em;
+        color: var(--color-muted);
+    }
+
+    .tag-album-title a {
+        color: inherit;
+        text-decoration-line: underline;
+        text-decoration-color: var(--color-subtle);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+        transition:
+            color var(--duration-quick) var(--ease-standard),
+            text-decoration-color var(--duration-quick) var(--ease-standard);
+    }
+
+    .tag-album-title a:hover {
+        color: var(--color-fg);
+        text-decoration-color: currentColor;
     }
 
     .tag-album-group {
