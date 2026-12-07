@@ -312,6 +312,11 @@
     }
   },
   {
+    "name": "內鳥嘴山",
+    "elevation": null,
+    "description": ""
+  },
+  {
     "name": "天雲山",
     "elevation": 1355,
     "description": "",
@@ -742,6 +747,11 @@
     "description": ""
   },
   {
+    "name": "李崠山",
+    "elevation": null,
+    "description": ""
+  },
+  {
     "name": "牡丹山",
     "elevation": null,
     "description": ""
@@ -974,6 +984,11 @@
       "longitude": 121.439461,
       "region": "tw-central-range-north"
     }
+  },
+  {
+    "name": "南勢角山",
+    "elevation": null,
+    "description": ""
   },
   {
     "name": "南雙頭山",
@@ -1402,6 +1417,11 @@
       "longitude": 120.968403,
       "region": "tw-central-range-south"
     }
+  },
+  {
+    "name": "獅仔頭山",
+    "elevation": null,
+    "description": ""
   },
   {
     "name": "達芬尖山",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "title": "陽明山十連峰",
-  "info": "2026.1",
+  "title": "陽明山10+3連峰",
+  "info": "2026.1, 2026.7",
   "order": 210,
   "walker": "cow",
   "cover": {
@@ -16,6 +16,13 @@
     }
   },
   "blocks": [
+    {
+      "type": "Text",
+      "align": "left",
+      "size": "title",
+      "blockMargin": "1.5rem",
+      "text": "2026.1"
+    },
     {
       "type": "Row",
       "photos": [
@@ -32,12 +39,6 @@
       "type": "Row",
       "photos": [
         "KCS00943.jpg"
-      ]
-    },
-    {
-      "type": "Row",
-      "photos": [
-        "KCS00937.jpg"
       ]
     },
     {
@@ -171,8 +172,31 @@
     },
     {
       "type": "Row",
+      "blockMargin": "5rem",
       "photos": [
         "KCS01101.jpg"
+      ]
+    },
+    {
+      "type": "Text",
+      "align": "left",
+      "size": "title",
+      "blockMargin": "1.5rem",
+      "text": "2026.7"
+    },
+    {
+      "type": "PhotoCarousel",
+      "photos": [
+        "KCS04722.jpg",
+        "KCS04728.jpg",
+        "KCS04723.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS04760.jpg",
+        "KCS04783.jpg"
       ]
     }
   ],
@@ -227,14 +251,6 @@
           "y": 61.03
         }
       ]
-    },
-    {
-      "filename": "KCS00937.jpg",
-      "width": 3000,
-      "height": 2000,
-      "color": "#85887d",
-      "thumbhash": "YPghDYCId3iPiHd5d2h3h1hwqPWm",
-      "tags": []
     },
     {
       "filename": "KCS00965.jpg",
@@ -611,6 +627,84 @@
           "y": 35.74
         }
       ]
+    },
+    {
+      "filename": "KCS04722.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#7b7b5d",
+      "thumbhash": "3PgZJYR3d3iPiId5h3iIh2SQYwYZ",
+      "tags": []
+    },
+    {
+      "filename": "KCS04728.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#8a948d",
+      "thumbhash": "I+gRFYRnd3ePd4eJh4h4hneQewe5",
+      "tags": [
+        {
+          "name": "南插天山",
+          "map": "taiwan",
+          "x": 73.5,
+          "y": 30.95
+        },
+        {
+          "name": "北插天山",
+          "map": "taiwan",
+          "x": 40.88,
+          "y": 30.37
+        },
+        {
+          "name": "獅仔頭山",
+          "map": "taiwan",
+          "x": 28.14,
+          "y": 37.89
+        },
+        {
+          "name": "南勢角山",
+          "map": "taiwan",
+          "x": 60.38,
+          "y": 52.08
+        }
+      ]
+    },
+    {
+      "filename": "KCS04723.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#798072",
+      "thumbhash": "XvgNHYZneHh/d3eYd3d4hneAiAdn",
+      "tags": [
+        {
+          "name": "內鳥嘴山",
+          "map": "taiwan",
+          "x": 50.05,
+          "y": 27.3
+        },
+        {
+          "name": "李崠山",
+          "map": "taiwan",
+          "x": 28.52,
+          "y": 26.43
+        }
+      ]
+    },
+    {
+      "filename": "KCS04760.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#7a6f5e",
+      "thumbhash": "mxgGBYIOWHfmqoqpdblnRJ8l3VB9",
+      "tags": []
+    },
+    {
+      "filename": "KCS04783.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#96876e",
+      "thumbhash": "IBkGDYBhWHdPd3eVcquXc7Qv6WUJ",
+      "tags": []
     }
   ]
 }
