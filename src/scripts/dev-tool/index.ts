@@ -750,7 +750,10 @@ function showTagDialog(options: {
                 : '';
 
         // Like the Mountain Manager: a family member is listed under its family's region,
-        // and "" lists the mountains with no region on this map.
+        // and "" lists the mountains with no region on this map. ALL_REGIONS lists the whole map.
+        const ALL_REGIONS = '*';
+        const inSelectedRegion = (regionId: string) =>
+            regionSelect.value === ALL_REGIONS || regionSelect.value === regionId;
         const regionOnMap = (map: string, regionId: string | undefined) =>
             regionId && regionCache.some((region) => region.map === map && region.id === regionId)
                 ? regionId
@@ -795,6 +798,7 @@ function showTagDialog(options: {
                         || left.label.localeCompare(right.label),
                 );
             regionSelect.innerHTML = [
+                `<option value="${ALL_REGIONS}">All regions</option>`,
                 ...regions.map(
                     (region) =>
                         `<option value="${escapeHtml(region.id)}">${escapeHtml(region.label)}</option>`,
@@ -806,19 +810,20 @@ function showTagDialog(options: {
             regionSelect.value = candidates.find(
                 (candidate): candidate is string =>
                     typeof candidate === 'string'
-                    && (candidate === '' || regions.some((region) => region.id === candidate)),
+                    && (candidate === ''
+                        || candidate === ALL_REGIONS
+                        || regions.some((region) => region.id === candidate)),
             ) ?? '';
             regionSelect.disabled = !map;
         };
 
         const renderMapMountains = () => {
             const map = mapSelect.value;
-            const region = regionSelect.value;
             const mapMountains = mountains.filter(
-                (mountain) => mountain.map === map && mountainRegion(mountain) === region,
+                (mountain) => mountain.map === map && inSelectedRegion(mountainRegion(mountain)),
             );
             const mapFamilies = familyCache.filter(
-                (family) => family.map === map && regionOnMap(map, family.region) === region,
+                (family) => family.map === map && inSelectedRegion(regionOnMap(map, family.region)),
             );
             datalist.innerHTML = [
                 ...mapFamilies.map((family) => `<option value="f:${escapeHtml(family.name)}"></option>`),
