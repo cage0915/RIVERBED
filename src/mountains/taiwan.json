@@ -953,6 +953,11 @@
     "description": ""
   },
   {
+    "name": "保羅尖",
+    "elevation": null,
+    "description": ""
+  },
+  {
     "name": "南大武山",
     "elevation": 2841,
     "description": "",
@@ -962,6 +967,11 @@
       "longitude": 120.74861,
       "region": "tw-central-range-south"
     }
+  },
+  {
+    "name": "南子吝山",
+    "elevation": null,
+    "description": ""
   },
   {
     "name": "南玉山",
@@ -1085,6 +1095,11 @@
   },
   {
     "name": "茶岩山",
+    "elevation": null,
+    "description": ""
+  },
+  {
+    "name": "草山",
     "elevation": null,
     "description": ""
   },
@@ -1501,6 +1516,11 @@
   },
   {
     "name": "劍南尖山",
+    "elevation": null,
+    "description": ""
+  },
+  {
+    "name": "劍龍稜",
     "elevation": null,
     "description": ""
   },

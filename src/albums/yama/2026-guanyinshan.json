@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 2,
+  "title": "觀音山",
+  "info": "2026.12",
+  "publishedAt": "2026-12-20",
+  "order": 330,
+  "cover": {
+    "photo": {
+      "kind": "local",
+      "filename": "KCS07929.jpg"
+    },
+    "zoom": 1,
+    "offset": {
+      "x": 50,
+      "y": 50
+    }
+  },
+  "blocks": [
+    {
+      "type": "Row",
+      "caption": "從凌雲禪寺起登。登觀音山不難，難的是到登山口的交通，和大屯山七星山相比班次少很多。聽司機大哥說過去沿途土雞城很有名，只是開始取締酒駕後生意就沒落了，大概也是這一帶要叫車下山不容易。",
+      "captionPosition": "left bottom",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07880.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "水氣一陣一陣，其實蠻享受這種等待空檔的時間。",
+      "captionPosition": "left bottom",
+      "blockMargin": "1.5rem",
+      "photos": [
+        "KCS07886.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "三重蘆洲地區",
+      "blockMargin": "1.5rem",
+      "photos": [
+        "KCS07888.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "基隆河、淡水河匯流處",
+      "blockMargin": "1.5rem",
+      "photos": [
+        "KCS07889.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "越過大屯山的水氣撲向北投關渡。",
+      "captionPosition": "left bottom",
+      "blockMargin": "1.5rem",
+      "photos": [
+        "KCS07893.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "關渡大橋",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07894.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        {
+          "column": [
+            "KCS07902.jpg",
+            "KCS07934.jpg"
+          ]
+        },
+        "KCS07907.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "喜歡這種飄在低空一大朵的雲。",
+      "captionPosition": "left bottom",
+      "photos": [
+        "KCS07908.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS07911.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "重陽大橋",
+      "blockMargin": "1.5rem",
+      "photos": [
+        "KCS07909.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "以前都是從七星山、大屯山望向觀音山。",
+      "blockMargin": "1.5rem",
+      "photos": [
+        "KCS07912.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS07914.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07939.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "更大範圍的水氣從淡水河口方向入侵。",
+      "captionPosition": "left bottom",
+      "photos": [
+        "KCS07918.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS07924.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "淡江大橋",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07920.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "關渡平原",
+      "blockMargin": "1.5rem",
+      "photos": [
+        "KCS07928.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "關渡宮",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07933.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07929.jpg"
+      ]
+    },
+    {
+      "type": "PhotoCarousel",
+      "caption": "積雪的大屯山",
+      "blockMargin": "0.5rem",
+      "photos": [
+        "KCS07930.jpg",
+        "KCS07931.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS07935.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        {
+          "column": [
+            "KCS07938.jpg",
+            "KCS07936.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS07937.jpg"
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "filename": "KCS07880.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#757f6c",
+      "thumbhash": "XegNNYaVeYiPiIeId3dnd0iAdAQ4",
+      "tags": []
+    },
+    {
+      "filename": "KCS07886.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#43798d",
+      "thumbhash": "m5YRDYR3d3d/h4d4h4iHd1RpMHYF",
+      "tags": []
+    },
+    {
+      "filename": "KCS07888.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#4b737e",
+      "thumbhash": "GrcRFYSId4h/d3iIeId3h3WGUEcI",
+      "tags": []
+    },
+    {
+      "filename": "KCS07889.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#4f7889",
+      "thumbhash": "3KYRHYiJeIh/h4eFeGiHdnaAYAcY",
+      "tags": []
+    },
+    {
+      "filename": "KCS07893.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#5c7e87",
+      "thumbhash": "HbcNHYhoeHd/h4d3eGiHh1aVcEYJ",
+      "tags": []
+    },
+    {
+      "filename": "KCS07894.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#476871",
+      "thumbhash": "GLcRDYJ5iIiPeHh3iJh4iF939kaY",
+      "tags": []
+    },
+    {
+      "filename": "KCS07902.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#3c798c",
+      "thumbhash": "WoYFJYoxZ3dwiIeReKiHdHeAZwd4",
+      "tags": []
+    },
+    {
+      "filename": "KCS07934.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#1385aa",
+      "thumbhash": "GhUFDYJZaGiAiHd1d1iIeTV4QPQX",
+      "tags": []
+    },
+    {
+      "filename": "KCS07907.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#2c708a",
+      "thumbhash": "GHYNLZB3eHePh3hxeHd3imiAgQc4",
+      "tags": []
+    },
+    {
+      "filename": "KCS07908.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#548599",
+      "thumbhash": "npYNFYZmeHiPd4iIeHiIdkVyUAUI",
+      "tags": []
+    },
+    {
+      "filename": "KCS07911.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#527c8c",
+      "thumbhash": "3KYNHYhnh3ePiHd2iGeHeFeAcAYI",
+      "tags": []
+    },
+    {
+      "filename": "KCS07909.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#527680",
+      "thumbhash": "G7cFDYJldnhPl3d2eHiIioN/JPhY",
+      "tags": []
+    },
+    {
+      "filename": "KCS07912.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#54757a",
+      "thumbhash": "W8cRHYiIiIiPd3h4d2d4hZtwtAko",
+      "tags": [
+        {
+          "kind": "family",
+          "familyId": "七星山",
+          "map": "taiwan",
+          "x": 52.36,
+          "y": 32.35
+        }
+      ]
+    },
+    {
+      "filename": "KCS07914.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#3a362f",
+      "thumbhash": "TQgGDYIrUDZsd4dAnJlkkhxWoDUG",
+      "tags": []
+    },
+    {
+      "filename": "KCS07939.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#364f57",
+      "thumbhash": "UscJFYJmd3ePd4eDiIiHinaJUFcI",
+      "tags": []
+    },
+    {
+      "filename": "KCS07918.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#4a7893",
+      "thumbhash": "XKYVFYSFh3h/iHiIh3d4hoZgegmn",
+      "tags": []
+    },
+    {
+      "filename": "KCS07924.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#5c8ba7",
+      "thumbhash": "YaYVDYJ2h4ePeIdoeHh3iDRvbfP1",
+      "tags": []
+    },
+    {
+      "filename": "KCS07920.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#4d7c91",
+      "thumbhash": "nKYVDYJ3d4iPd4d5iIiIh51Q3gr1",
+      "tags": []
+    },
+    {
+      "filename": "KCS07928.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#3d4f4f",
+      "thumbhash": "ktcNDYJ4iHePeId3eKd3eG2Z8DQq",
+      "tags": []
+    },
+    {
+      "filename": "KCS07933.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#547783",
+      "thumbhash": "G7cFDYJ6dndPeXjFh+dVcYqPovg4",
+      "tags": []
+    },
+    {
+      "filename": "KCS07929.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#507a82",
+      "thumbhash": "G6cRFYZ4eHd/h3iHeHiIdmdwcgc4",
+      "tags": []
+    },
+    {
+      "filename": "KCS07930.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#3f7583",
+      "thumbhash": "mpYNHYZ2h3d/d4eJh1eIdGaUcCcJ",
+      "tags": []
+    },
+    {
+      "filename": "KCS07931.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#437787",
+      "thumbhash": "mpYNHYZ2h3h/d4eLhzeHdlaZcHYJ",
+      "tags": []
+    },
+    {
+      "filename": "KCS07935.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#3c697f",
+      "thumbhash": "mKYRFYh3d3d/d3d1d0eHdkmRoAZI",
+      "tags": []
+    },
+    {
+      "filename": "KCS07938.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#252525",
+      "thumbhash": "CQgGBYAmeYiMdohwaoeGmQAAAAAA",
+      "tags": []
+    },
+    {
+      "filename": "KCS07936.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#2e2e2e",
+      "thumbhash": "CwgGBYAoaoeNhneAakiYdgAAAAAA",
+      "tags": []
+    },
+    {
+      "filename": "KCS07937.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#055683",
+      "thumbhash": "UlUBBYAId2h3iIeDeYd4ePaHST+X",
+      "tags": []
+    }
+  ]
+}

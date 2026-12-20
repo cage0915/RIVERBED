@@ -1,0 +1,888 @@
+{
+  "schemaVersion": 2,
+  "title": "劍龍稜",
+  "info": "2026.12",
+  "publishedAt": "2026-12-20",
+  "order": 320,
+  "cover": {
+    "photo": {
+      "kind": "local",
+      "filename": "KCS07714.jpg"
+    },
+    "zoom": 1.44,
+    "offset": {
+      "x": 46.5,
+      "y": 13.7
+    }
+  },
+  "blocks": [
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07683.jpg"
+      ]
+    },
+    {
+      "type": "PhotoCarousel",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07688.jpg",
+        "KCS07690.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "2026-1202-0740-57.879.jpg",
+        "2026-1205-0742-06.656.jpg",
+        "2026-1205-0818-38.796.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07691.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS07697.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "中間依稀可辨的線條會不會是當初通往礦區的車道？",
+      "captionPosition": "left bottom",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07701.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07709.jpg",
+        "KCS07708.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07713.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS07714.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07725.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS07753.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07760.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07757.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "鼻頭角",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07761.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "這個角度的雙峰讓我想到鹿島槍。",
+      "photos": [
+        "KCS07763.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07772.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07771.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS07793.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS07791.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "牛伏礦體",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07786.jpg",
+        "KCS07857.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07796.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "夜總會。去年三月就是從那個方向看過來。",
+      "captionPosition": "left bottom",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07814.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07815.jpg"
+      ]
+    },
+    {
+      "type": "PhotoPanorama",
+      "initialView": "panorama",
+      "panoramaSlices": 2,
+      "photos": [
+        "KCS07830.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "草山雷達站",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07831.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "去年看到這一條稜線時印象深刻。",
+      "captionPosition": "left bottom",
+      "photos": [
+        "KCS07835.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07840.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07862.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07836.jpg"
+      ]
+    },
+    {
+      "type": "PhotoCarousel",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS07851.jpg",
+        "KCS07847.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS07872.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS07868.jpg"
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "filename": "KCS07683.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#536e6c",
+      "thumbhash": "mccRLYiEeHdvl3iLeIh5h2qApgZY",
+      "tags": [
+        {
+          "name": "基隆山",
+          "map": "taiwan",
+          "x": 28.72,
+          "y": 8.02
+        },
+        {
+          "kind": "family",
+          "familyId": "七星山",
+          "map": "taiwan",
+          "x": 59.22,
+          "y": 27.06
+        },
+        {
+          "name": "竹子山",
+          "map": "taiwan",
+          "x": 78.52,
+          "y": 26.27
+        }
+      ]
+    },
+    {
+      "filename": "KCS07688.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#405d5f",
+      "thumbhash": "VccNRY6WdoifeHePh1h4hHeAhgdY",
+      "tags": [
+        {
+          "name": "半屏山",
+          "map": "taiwan",
+          "x": 49.37,
+          "y": 20.79
+        },
+        {
+          "name": "無耳茶壺山",
+          "map": "taiwan",
+          "x": 70.61,
+          "y": 25.88
+        },
+        {
+          "name": "草山",
+          "map": "taiwan",
+          "x": 12.6,
+          "y": 23.2
+        }
+      ]
+    },
+    {
+      "filename": "KCS07690.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#33515b",
+      "thumbhash": "EscRJYiZd4ePiId6h3h3dniAhQdI",
+      "tags": [
+        {
+          "name": "半屏山",
+          "map": "taiwan",
+          "x": 51.98,
+          "y": 15.58
+        },
+        {
+          "name": "無耳茶壺山",
+          "map": "taiwan",
+          "x": 93.77,
+          "y": 25.23
+        }
+      ]
+    },
+    {
+      "filename": "2026-1202-0740-57.879.jpg",
+      "width": 2000,
+      "height": 2667,
+      "color": "#3f3d28",
+      "thumbhash": "jQgGDQIHh7x1CJqYhGpneAe9UNAa",
+      "tags": []
+    },
+    {
+      "filename": "2026-1205-0742-06.656.jpg",
+      "width": 2000,
+      "height": 2667,
+      "color": "#46402c",
+      "thumbhash": "jwgGDQIGiKZqaYh4l6WImAillZBJ",
+      "tags": []
+    },
+    {
+      "filename": "2026-1205-0818-38.796.jpg",
+      "width": 2000,
+      "height": 2667,
+      "color": "#2d3633",
+      "thumbhash": "zOcJFQIFt453aKeZeph3iXZwkAgn",
+      "tags": []
+    },
+    {
+      "filename": "KCS07691.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#536a6a",
+      "thumbhash": "mNcRLYibiHh/eHd5d1dnhVdgdAZX",
+      "tags": [
+        {
+          "name": "南子吝山",
+          "map": "taiwan",
+          "x": 50.82,
+          "y": 22.6
+        }
+      ]
+    },
+    {
+      "filename": "KCS07697.jpg",
+      "width": 2000,
+      "height": 3000,
+      "color": "#364644",
+      "thumbhash": "0OcRHQZ1d394t4eYeJdnaGigkQYZ",
+      "tags": [
+        {
+          "name": "劍龍稜",
+          "map": "taiwan",
+          "x": 53.43,
+          "y": 17.37
+        }
+      ]
+    },
+    {
+      "filename": "KCS07701.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#3d473f",
+      "thumbhash": "EOgNHYR3aIePeXiLeKh4eFVxcAYH",
+      "tags": [
+        {
+          "name": "半屏山",
+          "map": "taiwan",
+          "x": 49.76,
+          "y": 7.78
+        },
+        {
+          "name": "劍龍稜",
+          "map": "taiwan",
+          "x": 93.87,
+          "y": 18.88
+        }
+      ]
+    },
+    {
+      "filename": "KCS07709.jpg",
+      "width": 2000,
+      "height": 3000,
+      "color": "#203a44",
+      "thumbhash": "TccRNQqZh494qHeXZ3dnd3dwcwZI",
+      "tags": [
+        {
+          "name": "保羅尖",
+          "map": "taiwan",
+          "x": 73.83,
+          "y": 12.22
+        }
+      ]
+    },
+    {
+      "filename": "KCS07708.jpg",
+      "width": 2000,
+      "height": 3000,
+      "color": "#1c333a",
+      "thumbhash": "S9cNLQqpho95h3eJd4mIeEygsQQp",
+      "tags": []
+    },
+    {
+      "filename": "KCS07713.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#3d534f",
+      "thumbhash": "0tcNLYSceIh/eId9d6d4eGhgZgdH",
+      "tags": [
+        {
+          "name": "南子吝山",
+          "map": "taiwan",
+          "x": 48.79,
+          "y": 11.84
+        }
+      ]
+    },
+    {
+      "filename": "KCS07714.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#4d6963",
+      "thumbhash": "18cJPYqReIdfl4i1hpiJiW2Q1gZK",
+      "tags": [
+        {
+          "name": "劍龍稜",
+          "map": "taiwan",
+          "x": 55.16,
+          "y": 23.69
+        }
+      ]
+    },
+    {
+      "filename": "KCS07725.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#4b5f59",
+      "thumbhash": "1dcFTYzTdoePiYa6h4h4Z2mAlQZI",
+      "tags": [
+        {
+          "name": "劍龍稜",
+          "map": "taiwan",
+          "x": 66.75,
+          "y": 22.07
+        }
+      ]
+    },
+    {
+      "filename": "KCS07753.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#657a71",
+      "thumbhash": "3NcRLYaCd4d/h3eJeId4l3iQkgco",
+      "tags": [
+        {
+          "name": "基隆山",
+          "map": "taiwan",
+          "x": 45.42,
+          "y": 17.12
+        },
+        {
+          "name": "基隆山東峰",
+          "map": "taiwan",
+          "x": 52.65,
+          "y": 19.44
+        }
+      ]
+    },
+    {
+      "filename": "KCS07760.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#546d68",
+      "thumbhash": "2McNLYaViHd/iIeKh5doh2pwlQZH",
+      "tags": [
+        {
+          "name": "基隆山",
+          "map": "taiwan",
+          "x": 38.56,
+          "y": 10.87
+        },
+        {
+          "name": "基隆山東峰",
+          "map": "taiwan",
+          "x": 65.11,
+          "y": 21.08
+        }
+      ]
+    },
+    {
+      "filename": "KCS07757.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#3e656a",
+      "thumbhash": "FrcRPY50d3ePd4eZd3eJhomQkwg5",
+      "tags": [
+        {
+          "name": "無耳茶壺山",
+          "map": "taiwan",
+          "x": 49.57,
+          "y": 23.66
+        }
+      ]
+    },
+    {
+      "filename": "KCS07761.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#285361",
+      "thumbhash": "0qYRNYqId3h/d4h4iEiIhXZwVwdn",
+      "tags": []
+    },
+    {
+      "filename": "KCS07763.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#215063",
+      "thumbhash": "kaYRPY6ph4ifh4d3hmh3h2iAhQZo",
+      "tags": [
+        {
+          "name": "半屏山",
+          "map": "taiwan",
+          "x": 53.23,
+          "y": 22.05
+        }
+      ]
+    },
+    {
+      "filename": "KCS07772.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#2d5561",
+      "thumbhash": "E7cRPYy8mHh/d4hnhmd3h3mAlAdJ",
+      "tags": [
+        {
+          "name": "半屏山",
+          "map": "taiwan",
+          "x": 51.01,
+          "y": 20.79
+        }
+      ]
+    },
+    {
+      "filename": "KCS07771.jpg",
+      "width": 2000,
+      "height": 3000,
+      "color": "#384444",
+      "thumbhash": "0OcNDQB3iI+IyHjHeHqYmGaAeAnY",
+      "tags": []
+    },
+    {
+      "filename": "KCS07793.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#536259",
+      "thumbhash": "FugRJYaEh3ePeIeKh5h4iGegkQcp",
+      "tags": [
+        {
+          "name": "基隆山",
+          "map": "taiwan",
+          "x": 62.98,
+          "y": 15.41
+        },
+        {
+          "kind": "family",
+          "familyId": "七星山",
+          "map": "taiwan",
+          "x": 31.42,
+          "y": 13.46
+        },
+        {
+          "name": "竹子山",
+          "map": "taiwan",
+          "x": 45.13,
+          "y": 13.17
+        },
+        {
+          "name": "無耳茶壺山",
+          "map": "taiwan",
+          "x": 22.15,
+          "y": 10.34
+        },
+        {
+          "name": "基隆山東峰",
+          "map": "taiwan",
+          "x": 81.13,
+          "y": 23.74
+        },
+        {
+          "name": "基隆嶼",
+          "map": "taiwan",
+          "x": 88.08,
+          "y": 20.99
+        }
+      ]
+    },
+    {
+      "filename": "KCS07791.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#586962",
+      "thumbhash": "2NcRJYaHd3d/iIeLh4d4d2mAlAY4",
+      "tags": [
+        {
+          "kind": "family",
+          "familyId": "七星山",
+          "map": "taiwan",
+          "x": 71.03,
+          "y": 19.77
+        },
+        {
+          "name": "無耳茶壺山",
+          "map": "taiwan",
+          "x": 50.23,
+          "y": 15.55
+        }
+      ]
+    },
+    {
+      "filename": "KCS07786.jpg",
+      "width": 2000,
+      "height": 3000,
+      "color": "#2c3220",
+      "thumbhash": "SvgFBQBFWa93d5ZId5Z2iCfub5IH",
+      "tags": []
+    },
+    {
+      "filename": "KCS07857.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#525b34",
+      "thumbhash": "EukFFYKPeWh4eHiEd2eVeH9RdQVG",
+      "tags": []
+    },
+    {
+      "filename": "KCS07796.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#3f4748",
+      "thumbhash": "0fcRDYCHh3ePd4h7h4d3d2WQWgbX",
+      "tags": [
+        {
+          "name": "草山",
+          "map": "taiwan",
+          "x": 68.97,
+          "y": 18.72
+        }
+      ]
+    },
+    {
+      "filename": "KCS07814.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#4a6364",
+      "thumbhash": "lscNHYR2d3iPd4h7iJeHiIeAhQhY",
+      "tags": []
+    },
+    {
+      "filename": "KCS07815.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#646c69",
+      "thumbhash": "2vcVFYK3lniPiYeKhoZodz+T9lGK",
+      "tags": []
+    },
+    {
+      "filename": "KCS07830.jpg",
+      "width": 4910,
+      "height": 2000,
+      "color": "#58767e",
+      "thumbhash": "W8cVG4SGd3iPeJd3aZC5Brk=",
+      "tags": [
+        {
+          "name": "基隆山",
+          "map": "taiwan",
+          "x": 56.81,
+          "y": 25.55
+        },
+        {
+          "kind": "family",
+          "familyId": "七星山",
+          "map": "taiwan",
+          "x": 5.94,
+          "y": 12.04
+        },
+        {
+          "name": "竹子山",
+          "map": "taiwan",
+          "x": 20.42,
+          "y": 11.93
+        },
+        {
+          "name": "無耳茶壺山",
+          "map": "taiwan",
+          "x": 90.4,
+          "y": 60.51
+        },
+        {
+          "name": "基隆山東峰",
+          "map": "taiwan",
+          "x": 77.65,
+          "y": 39.18
+        },
+        {
+          "name": "基隆嶼",
+          "map": "taiwan",
+          "x": 66.36,
+          "y": 24.72
+        }
+      ]
+    },
+    {
+      "filename": "KCS07831.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#5f6b66",
+      "thumbhash": "2ecVDYB3iHd/eHeJd4h3hxVwRAGH",
+      "tags": [
+        {
+          "name": "草山",
+          "map": "taiwan",
+          "x": 50.92,
+          "y": 19.16
+        }
+      ]
+    },
+    {
+      "filename": "KCS07835.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#636b5e",
+      "thumbhash": "WfgRDYB5h4iPeHeLeKd4eYpxoLcM",
+      "tags": []
+    },
+    {
+      "filename": "KCS07840.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#4e5c59",
+      "thumbhash": "1ecRLYaXiIdfeHhrd2d1dnVQRgdD",
+      "tags": [
+        {
+          "name": "半屏山",
+          "map": "taiwan",
+          "x": 73.21,
+          "y": 25.05
+        }
+      ]
+    },
+    {
+      "filename": "KCS07862.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#3d4e4b",
+      "thumbhash": "0dcNJYR6iIiPh4d9h4iHeXVwSAeW",
+      "tags": []
+    },
+    {
+      "filename": "KCS07836.jpg",
+      "width": 2000,
+      "height": 3000,
+      "color": "#597269",
+      "thumbhash": "2ccJRQ63ho9pmHdYV3Z2iGdwZAYm",
+      "tags": [
+        {
+          "name": "無耳茶壺山",
+          "map": "taiwan",
+          "x": 58.35,
+          "y": 12.47
+        }
+      ]
+    },
+    {
+      "filename": "KCS07851.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#3a667d",
+      "thumbhash": "l6YJPYptmoWqeHdAaod2eqRwOAuX",
+      "tags": [
+        {
+          "name": "基隆山",
+          "map": "taiwan",
+          "x": 31.42,
+          "y": 59.34
+        },
+        {
+          "name": "基隆山東峰",
+          "map": "taiwan",
+          "x": 47.06,
+          "y": 66.07
+        },
+        {
+          "name": "基隆嶼",
+          "map": "taiwan",
+          "x": 42.13,
+          "y": 62.67
+        }
+      ]
+    },
+    {
+      "filename": "KCS07847.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#3d6576",
+      "thumbhash": "16YNNYpna3iPl4d1eUiHhoZwZwh2",
+      "tags": [
+        {
+          "name": "基隆山",
+          "map": "taiwan",
+          "x": 31.23,
+          "y": 41.97
+        },
+        {
+          "name": "基隆山東峰",
+          "map": "taiwan",
+          "x": 51.98,
+          "y": 51.23
+        }
+      ]
+    },
+    {
+      "filename": "KCS07872.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#495a56",
+      "thumbhash": "1NcRHYSWiIh/iXiLh6h4iGmAlQZY",
+      "tags": [
+        {
+          "name": "基隆山",
+          "map": "taiwan",
+          "x": 37.6,
+          "y": 7.85
+        },
+        {
+          "name": "基隆山東峰",
+          "map": "taiwan",
+          "x": 78.33,
+          "y": 20.15
+        }
+      ]
+    },
+    {
+      "filename": "KCS07868.jpg",
+      "width": 2000,
+      "height": 3000,
+      "color": "#43544e",
+      "thumbhash": "09cNHQR2d393t4ioeImHeGqQtQZZ",
+      "tags": [
+        {
+          "name": "基隆山東峰",
+          "map": "taiwan",
+          "x": 51.21,
+          "y": 15.87
+        },
+        {
+          "name": "基隆嶼",
+          "map": "taiwan",
+          "x": 37.02,
+          "y": 17.48
+        }
+      ]
+    }
+  ]
+}
