@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 2,
+  "title": "軽井沢",
+  "info": "2025.7",
+  "publishedAt": "2026-12-21",
+  "order": 10,
+  "walker": "cow",
+  "cover": {
+    "photo": {
+      "kind": "local",
+      "filename": "KCS06002.jpg"
+    },
+    "zoom": 1,
+    "offset": {
+      "x": 49.5,
+      "y": 68.4
+    }
+  },
+  "blocks": [
+    {
+      "type": "Text",
+      "align": "left",
+      "size": "title",
+      "blockMargin": "1.5rem",
+      "text": "台北 - 東京"
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS05860.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS05868.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS05877.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "5rem",
+      "photos": [
+        {
+          "column": [
+            "KCS05855.jpg",
+            "KCS05870.jpg"
+          ]
+        },
+        "KCS05890.jpg"
+      ]
+    },
+    {
+      "type": "Text",
+      "align": "left",
+      "size": "title",
+      "blockMargin": "1.5rem",
+      "text": "東京 - 軽井沢"
+    },
+    {
+      "type": "Row",
+      "caption": "鏑川",
+      "blockMargin": "5rem",
+      "photos": [
+        "KCS06002.jpg"
+      ]
+    },
+    {
+      "type": "Text",
+      "align": "left",
+      "size": "title",
+      "blockMargin": "1.5rem",
+      "text": "軽井沢"
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS06031.jpg",
+        "KCS06066.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "軽井沢的沢並不是中文沼澤的意思，在日文中其中一個意思是像照片中的這種小溪谷。",
+      "captionPosition": "left bottom",
+      "photos": [
+        "KCS06057.jpg",
+        "KCS06049.jpg",
+        "KCS06059.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS06065.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS06089.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "碓氷峠見晴台",
+      "blockMargin": "1.5rem",
+      "photos": [
+        "KCS06094.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "白糸の滝",
+      "blockMargin": "5rem",
+      "photos": [
+        "KCS06123.jpg"
+      ]
+    },
+    {
+      "type": "Text",
+      "align": "left",
+      "size": "title",
+      "blockMargin": "1.5rem",
+      "text": "軽井沢 - 田沢"
+    },
+    {
+      "type": "Row",
+      "caption": "篠ノ井線。看到冠着山時車輛開始爬坡。",
+      "captionPosition": "left bottom",
+      "blockMargin": "1.5rem",
+      "photos": [
+        "KCS06143.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "路線轉90度左右後，從樹林間開始看得到善光寺平（長野盆地）。",
+      "captionPosition": "left bottom",
+      "blockMargin": "1.5rem",
+      "photos": [
+        "KCS06150.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS06168.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "姨捨駅，當時看到站名角的很有趣，據說與日本的棄老傳說有關。窗外景色被譽為日本鐵道三大車窗之一。姨捨站屬於折返式車站（Switchback），當年為因應 25‰ 連續陡坡與蒸汽火車牽引力不足，在主線旁闢建水平站場供列車安全停靠。如今則供普通車上下客與待避；進站時列車會先切入側線再倒退停靠，發車後再折返駛回主線。",
+      "captionPosition": "left bottom",
+      "blockMargin": "1.5rem",
+      "photos": [
+        "KCS06176.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS06180.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "到田沢駅時狂風驟雨，很擔心隔天的行程。雨停後的景色是我對北阿爾卑斯山脈的第一印象。",
+      "captionPosition": "left bottom",
+      "blockMargin": "1.5rem",
+      "photos": [
+        "KCS06208.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "豊科駅站前的彩虹。",
+      "captionPosition": "left bottom",
+      "photos": [
+        "KCS06210.jpg"
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "filename": "KCS05860.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#2b6f93",
+      "thumbhash": "2XUJFYRGaGiPh3eFebh2iHB2B0eG",
+      "tags": []
+    },
+    {
+      "filename": "KCS05868.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#778890",
+      "thumbhash": "YdcJDYIvaWdpeXhrl2aHdS5z/yL3",
+      "tags": []
+    },
+    {
+      "filename": "KCS05877.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#6f8694",
+      "thumbhash": "INcNFYR9eXdvdod4iId4h45f6veU",
+      "tags": []
+    },
+    {
+      "filename": "KCS05855.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#3c5e71",
+      "thumbhash": "1rYNFYQFeXiIeYeDeXiIdwVyUhAn",
+      "tags": []
+    },
+    {
+      "filename": "KCS05870.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#79858c",
+      "thumbhash": "oOcFDYIZWZcyqIiAhtiIiWVQVAdF",
+      "tags": []
+    },
+    {
+      "filename": "KCS05890.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#55798e",
+      "thumbhash": "3bYFDYIHV2h3iHeWd3iGlJN3T3j3",
+      "tags": []
+    },
+    {
+      "filename": "KCS06002.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#49757c",
+      "thumbhash": "GqcJLYhod3iPeIeFhyh4d4iAhghY",
+      "tags": [
+        {
+          "name": "東御荷鉾山",
+          "map": "japan",
+          "x": 36.05,
+          "y": 43.47
+        },
+        {
+          "name": "西御荷鉾山",
+          "map": "japan",
+          "x": 54.39,
+          "y": 42.89
+        },
+        {
+          "name": "赤久縄山",
+          "map": "japan",
+          "x": 88.08,
+          "y": 44.34
+        }
+      ]
+    },
+    {
+      "filename": "KCS06031.jpg",
+      "width": 2000,
+      "height": 3000,
+      "color": "#435b45",
+      "thumbhash": "U9gJDQJKVo9ltldHhoiHmGdvugKr",
+      "tags": []
+    },
+    {
+      "filename": "KCS06066.jpg",
+      "width": 2000,
+      "height": 3000,
+      "color": "#516759",
+      "thumbhash": "FtgJDQIPlF10SIV6eHyFePkqbEf5",
+      "tags": []
+    },
+    {
+      "filename": "KCS06057.jpg",
+      "width": 2000,
+      "height": 3000,
+      "color": "#4e674e",
+      "thumbhash": "VcgFDQIElY9nxogol2t3ZmZ/dwXY",
+      "tags": []
+    },
+    {
+      "filename": "KCS06049.jpg",
+      "width": 2000,
+      "height": 3000,
+      "color": "#546f4f",
+      "thumbhash": "lsgFDQTPfJ976I0mmE3XNpePlgio",
+      "tags": []
+    },
+    {
+      "filename": "KCS06059.jpg",
+      "width": 2000,
+      "height": 3000,
+      "color": "#566b4c",
+      "thumbhash": "ltgNFQJXiG+Ih3hniYeIaGhvZwWH",
+      "tags": []
+    },
+    {
+      "filename": "KCS06065.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#556d52",
+      "thumbhash": "V9gJDYJQbIibWXl5h1d5hjF/Vwq4",
+      "tags": []
+    },
+    {
+      "filename": "KCS06089.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#696865",
+      "thumbhash": "GQgOBYBqiHiPh3d5eId3eDeAw/Ao",
+      "tags": []
+    },
+    {
+      "filename": "KCS06094.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#6d726f",
+      "thumbhash": "G/gZDYJ4eHiPd3d3eFh3h3iPh/d4",
+      "tags": []
+    },
+    {
+      "filename": "KCS06123.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#3d543a",
+      "thumbhash": "UdgJHYI4dXdvdnmLd3iIeGePdgeY",
+      "tags": []
+    },
+    {
+      "filename": "KCS06143.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#678485",
+      "thumbhash": "nscNDYJ2d3dfeId4eIiHh2VRX3f1",
+      "tags": [
+        {
+          "name": "冠着山",
+          "map": "japan",
+          "x": 67.71,
+          "y": 35.94
+        }
+      ]
+    },
+    {
+      "filename": "KCS06150.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#5c7976",
+      "thumbhash": "m8cRFYJXZ3d/d3d1iWh4h6VwVgwF",
+      "tags": []
+    },
+    {
+      "filename": "KCS06168.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#628580",
+      "thumbhash": "nrcVFYJmd4iPiHiIh4h4hniAnln4",
+      "tags": [
+        {
+          "name": "飯縄山",
+          "map": "japan",
+          "x": 44.16,
+          "y": 21.43
+        }
+      ]
+    },
+    {
+      "filename": "KCS06176.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#849a9a",
+      "thumbhash": "pNcNDYKXV5iPiIeDhoh4iUJgEFMG",
+      "tags": []
+    },
+    {
+      "filename": "KCS06180.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#62848a",
+      "thumbhash": "XrcNDYJneHd5iIhwiJd2alNQByVD",
+      "tags": []
+    },
+    {
+      "filename": "KCS06208.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#7c7f80",
+      "thumbhash": "3/cNDYJleHh+eHiAeGd4elJhABQG",
+      "tags": [
+        {
+          "name": "常念岳",
+          "map": "japan",
+          "x": 65.97,
+          "y": 46.41
+        },
+        {
+          "name": "蝶槍",
+          "map": "japan",
+          "x": 34.89,
+          "y": 49.59
+        },
+        {
+          "name": "蝶ヶ岳",
+          "map": "japan",
+          "x": 19.45,
+          "y": 49.02
+        }
+      ]
+    },
+    {
+      "filename": "KCS06210.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#676f64",
+      "thumbhash": "GvgJHYZDeVaPaIeViId3eGiAdgaI",
+      "tags": []
+    }
+  ]
+}

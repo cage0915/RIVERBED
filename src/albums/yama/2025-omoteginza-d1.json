@@ -18,15 +18,6 @@
   "blocks": [
     {
       "type": "Row",
-      "caption": "到田沢駅時狂風驟雨，很擔心隔天的行程。雨停後的景色是我對北阿爾卑斯山脈的第一印象。",
-      "captionPosition": "left bottom",
-      "blockMargin": "1.5rem",
-      "photos": [
-        "KCS06208.jpg"
-      ]
-    },
-    {
-      "type": "Row",
       "caption": "很幸運是面向山的房間。眼前的蝶ヶ岳是展望槍・穂高連峰的極佳展望台。",
       "captionPosition": "left bottom",
       "blockMargin": "1.5rem",
@@ -292,33 +283,6 @@
     }
   ],
   "photos": [
-    {
-      "filename": "KCS06208.jpg",
-      "width": 3000,
-      "height": 2000,
-      "color": "#7d7f81",
-      "thumbhash": "3/cNDYJleHh+eHiAeGd4elJxEBQG",
-      "tags": [
-        {
-          "name": "常念岳",
-          "map": "japan",
-          "x": 66.03,
-          "y": 46.39
-        },
-        {
-          "name": "蝶槍",
-          "map": "japan",
-          "x": 35.1,
-          "y": 50.48
-        },
-        {
-          "name": "蝶ヶ岳",
-          "map": "japan",
-          "x": 19.31,
-          "y": 48.92
-        }
-      ]
-    },
     {
       "filename": "KCS06223.jpg",
       "width": 3000,

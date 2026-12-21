@@ -242,6 +242,11 @@
     }
   },
   {
+    "name": "西御荷鉾山",
+    "elevation": null,
+    "description": ""
+  },
+  {
     "name": "西鎌尾根",
     "elevation": null,
     "description": ""
@@ -274,6 +279,11 @@
       "longitude": 137.7592,
       "region": "jp-northern-alps"
     }
+  },
+  {
+    "name": "赤久縄山",
+    "elevation": null,
+    "description": ""
   },
   {
     "name": "赤牛岳",
@@ -320,6 +330,11 @@
     "description": ""
   },
   {
+    "name": "東御荷鉾山",
+    "elevation": null,
+    "description": ""
+  },
+  {
     "name": "阿弥陀岳",
     "elevation": null,
     "description": ""
@@ -335,6 +350,11 @@
       "longitude": 137.553602,
       "region": "jp-northern-alps"
     }
+  },
+  {
+    "name": "冠着山",
+    "elevation": null,
+    "description": ""
   },
   {
     "name": "前常念岳",
