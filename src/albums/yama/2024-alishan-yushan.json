@@ -3,6 +3,7 @@
   "title": "阿里山望玉山",
   "info": "2024.2",
   "order": 20,
+  "walker": "hiker",
   "cover": {
     "photo": {
       "kind": "local",

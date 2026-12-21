@@ -64,7 +64,7 @@ export type AlbumManifest = {
     publishedAt?: string;
     order: number;
     gap?: string;
-    /** Which walker a Yama page shows (default: the hiker). */
+    /** Which walker the page shows; none unless set. */
     walker?: AlbumWalker;
     cover: {
         photo: LocalCoverPhoto | ExternalCoverPhoto;

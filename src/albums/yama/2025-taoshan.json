@@ -3,6 +3,7 @@
   "title": "桃山",
   "info": "2025.3",
   "order": 90,
+  "walker": "hiker",
   "cover": {
     "photo": {
       "kind": "local",

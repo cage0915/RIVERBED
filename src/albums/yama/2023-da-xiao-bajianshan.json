@@ -3,6 +3,7 @@
   "title": "尖霸尖山",
   "info": "2023.6",
   "order": 10,
+  "walker": "hiker",
   "cover": {
     "photo": {
       "kind": "local",

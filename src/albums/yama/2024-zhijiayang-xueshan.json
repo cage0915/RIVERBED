@@ -3,6 +3,7 @@
   "title": "志佳陽上雪山",
   "info": "2024.3",
   "order": 30,
+  "walker": "hiker",
   "cover": {
     "photo": {
       "kind": "local",

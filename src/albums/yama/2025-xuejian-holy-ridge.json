@@ -3,6 +3,7 @@
   "title": "雪見望聖稜線",
   "info": "2025.1, 2025.2",
   "order": 80,
+  "walker": "hiker",
   "cover": {
     "photo": {
       "kind": "local",

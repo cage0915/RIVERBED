@@ -3,6 +3,7 @@
   "title": "合歡北峰",
   "info": "2024.10",
   "order": 70,
+  "walker": "hiker",
   "cover": {
     "photo": {
       "kind": "local",

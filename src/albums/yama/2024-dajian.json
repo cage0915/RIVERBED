@@ -3,6 +3,7 @@
   "title": "大劍山",
   "info": "2024.7",
   "order": 50,
+  "walker": "hiker",
   "cover": {
     "photo": {
       "kind": "local",
