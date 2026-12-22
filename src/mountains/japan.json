@@ -105,7 +105,7 @@
     "elevation": 2814,
     "description": "",
     "alternateName": "ごりゅうだけ",
-    "coverKey": "yama/2026-hakuba/KCS01562.jpg",
+    "coverKey": "palette/2026-hakuba/KCS01562.jpg",
     "location": {
       "latitude": 36.65833,
       "longitude": 137.75278,
@@ -149,7 +149,7 @@
     "elevation": 2551,
     "description": "",
     "alternateName": "きたくずだけ",
-    "coverKey": "yama/2026-shinano-omachi/KCS01682.jpg",
+    "coverKey": "palette/2026-shinano-omachi/KCS01682.jpg",
     "location": {
       "latitude": 36.5175,
       "longitude": 137.705278,
@@ -198,7 +198,7 @@
     "elevation": 2932,
     "description": "",
     "alternateName": "しろうまだけ",
-    "coverKey": "yama/2026-hakuba/KCS01420.jpg",
+    "coverKey": "palette/2026-hakuba/KCS01420.jpg",
     "location": {
       "latitude": 36.758611,
       "longitude": 137.758611,
@@ -210,7 +210,7 @@
     "elevation": 2903,
     "description": "",
     "alternateName": "しろうまやりがたけ",
-    "coverKey": "yama/2026-hakuba/KCS01471.jpg",
+    "coverKey": "palette/2026-hakuba/KCS01471.jpg",
     "location": {
       "latitude": 36.73133,
       "longitude": 137.75537,
@@ -234,7 +234,7 @@
     "elevation": 2268,
     "description": "",
     "alternateName": "ありやけやま",
-    "coverKey": "yama/2026-matsumoto-suwa-azumino/KCS01798.jpg",
+    "coverKey": "palette/2026-matsumoto-suwa-azumino/KCS01798.jpg",
     "location": {
       "latitude": 36.391391,
       "longitude": 137.770508,
@@ -273,7 +273,7 @@
     "elevation": 2812,
     "description": "",
     "alternateName": "しゃくしだけ",
-    "coverKey": "yama/2026-hakuba/KCS01478.jpg",
+    "coverKey": "palette/2026-hakuba/KCS01478.jpg",
     "location": {
       "latitude": 36.7406,
       "longitude": 137.7592,
@@ -344,7 +344,7 @@
     "elevation": 3026,
     "description": "",
     "alternateName": "のりくらだけ",
-    "coverKey": "yama/2026-matsumoto-suwa-azumino/KCS01278.jpg",
+    "coverKey": "palette/2026-matsumoto-suwa-azumino/KCS01278.jpg",
     "location": {
       "latitude": 36.10652,
       "longitude": 137.553602,
@@ -395,7 +395,7 @@
     "elevation": 2696,
     "description": "",
     "alternateName": "からまつだけ",
-    "coverKey": "yama/2026-hakuba/KCS01424.jpg",
+    "coverKey": "palette/2026-hakuba/KCS01424.jpg",
     "location": {
       "latitude": 36.687158,
       "longitude": 137.75461,
@@ -448,7 +448,7 @@
     "elevation": 2857,
     "description": "",
     "alternateName": "じょうねんだけ",
-    "coverKey": "yama/2026-matsumoto-suwa-azumino/KCS01819.jpg",
+    "coverKey": "palette/2026-matsumoto-suwa-azumino/KCS01819.jpg",
     "location": {
       "latitude": 36.325496,
       "longitude": 137.727607,
@@ -494,7 +494,7 @@
     "elevation": 2889,
     "description": "",
     "alternateName": "かしまやりがたけ",
-    "coverKey": "yama/2026-shinano-omachi/KCS01691.jpg",
+    "coverKey": "palette/2026-shinano-omachi/KCS01691.jpg",
     "location": {
       "latitude": 36.6244,
       "longitude": 137.74699,
@@ -596,7 +596,7 @@
     "elevation": 2670,
     "description": "",
     "alternateName": "じいがたけ",
-    "coverKey": "yama/2026-shinano-omachi/KCS01776.jpg",
+    "coverKey": "palette/2026-shinano-omachi/KCS01776.jpg",
     "location": {
       "latitude": 36.588292,
       "longitude": 137.750885,
@@ -645,7 +645,7 @@
     "elevation": 2798,
     "description": "",
     "alternateName": "れんげだけ",
-    "coverKey": "yama/2026-shinano-omachi/KCS01696.jpg",
+    "coverKey": "palette/2026-shinano-omachi/KCS01696.jpg",
     "location": {
       "latitude": 36.53577,
       "longitude": 137.71054,
@@ -679,7 +679,7 @@
     "elevation": 2647,
     "description": "",
     "alternateName": "がきだけ",
-    "coverKey": "yama/2026-shinano-omachi/KCS01684.jpg",
+    "coverKey": "palette/2026-shinano-omachi/KCS01684.jpg",
     "location": {
       "latitude": 36.44722,
       "longitude": 137.73604,

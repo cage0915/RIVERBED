@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("the first Panorama on screen hints its view toggle once per visitor", async ({ page }) => {
-    await page.goto("/yama/2026-hakuba");
+    await page.goto("/palette/2026-hakuba");
 
     const section = page.locator("[data-photo-panorama]").first();
     const toggle = section.locator(".photo-panorama-view-toggle");
