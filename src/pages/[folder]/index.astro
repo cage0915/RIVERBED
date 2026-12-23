@@ -82,7 +82,7 @@ const folderText = sanitizeFolderTexts(folderTextData)[folder];
                     data-text={isDev ? folderText?.text ?? "" : undefined}
                     hidden={!folderText}
                 >
-                    <Text align={folderText?.align} size={folderText?.size}>
+                    <Text align={folderText?.align} size={folderText?.size} blockMargin="1.5rem">
                         <p>{folderText && <RichText text={folderText.text} />}</p>
                     </Text>
                 </div>
@@ -164,6 +164,12 @@ const folderText = sanitizeFolderTexts(folderTextData)[folder];
     .folder-text :global(p) {
         margin: calc(0.5rem * var(--space-scale)) 0;
         line-height: 1.6;
+    }
+
+    /* Three times the usual gaps: 3rem under the navbar (main gives 1rem),
+       1.5rem above the grid (the block margin). */
+    .folder-text {
+        padding-top: calc(2rem * var(--space-scale));
     }
 
     .folder-text[hidden] {
