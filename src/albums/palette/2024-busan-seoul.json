@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 2,
+  "title": "부산.서울",
+  "info": "2024.9",
+  "publishedAt": "2026-12-23",
+  "order": 10,
+  "cover": {
+    "photo": {
+      "kind": "local",
+      "filename": "KCS03331.jpg"
+    },
+    "zoom": 1,
+    "offset": {
+      "x": 44.3,
+      "y": 46.7
+    }
+  },
+  "blocks": [
+    {
+      "type": "Text",
+      "align": "left",
+      "size": "title",
+      "blockMargin": "1.5rem",
+      "text": "台北 - 釜山"
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS03161.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "5rem",
+      "photos": [
+        "KCS03164.jpg"
+      ]
+    },
+    {
+      "type": "Text",
+      "align": "left",
+      "size": "title",
+      "blockMargin": "1.5rem",
+      "text": "釜山"
+    },
+    {
+      "type": "PhotoPanorama",
+      "caption": "＠ 二妓台",
+      "captionPosition": "center top",
+      "blockMargin": "3rem",
+      "initialView": "panorama",
+      "panoramaSlices": 3,
+      "photos": [
+        "KCS03209.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "蓬萊山 |\n釜山是個適合走路的城市。對市區興趣不大，要拍照又得等到下午三點後光線角度才比較好，所以早上逛完市場後常常不知道該去哪裡。那就去吃午餐吧。但吃完午餐還有很多時間，那就吃第二頓午餐吧。所以在釜山的幾天，幾乎每天都吃兩頓午餐，有點太多。\n不過釜山的冷麵真的好吃，不同於平壤冷麵以蕎麥粉為主，釜山的冷麵是以小麥粉製成，聽說和韓戰時美軍的麵粉援助有關。個人認為韓國的冷麵比台灣的涼麵更適合夏天，水冷麵屬於湯麵，酸甜的湯汁混著由湯汁本身凍成的碎冰，比起台式涼麵的醬汁更加清爽順口。",
+      "captionPosition": "left bottom",
+      "photos": [
+        {
+          "column": [
+            "KCS03262.jpg",
+            "KCS03309.jpg"
+          ]
+        },
+        "KCS03335.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS03268.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS03331.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "0.5rem",
+      "photos": [
+        "KCS03340.jpg"
+      ]
+    },
+    {
+      "type": "PhotoCarousel",
+      "photos": [
+        "KCS03387.jpg",
+        "KCS03390.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "0.5rem",
+      "photos": [
+        "KCS03410.jpg"
+      ]
+    },
+    {
+      "type": "PhotoCarousel",
+      "blockMargin": "5rem",
+      "photos": [
+        "KCS03415.jpg",
+        "KCS03419.jpg"
+      ]
+    },
+    {
+      "type": "Text",
+      "align": "left",
+      "size": "title",
+      "blockMargin": "1.5rem",
+      "text": "首爾"
+    },
+    {
+      "type": "Row",
+      "caption": "@ 漢江",
+      "captionPosition": "center top",
+      "photos": [
+        "KCS03426.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS03468.jpg"
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "filename": "KCS03161.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#437287",
+      "thumbhash": "mqYNDYJ1eHh/eIiJeHeHdnN/K/jH",
+      "tags": [
+        {
+          "name": "觀音山",
+          "map": "taiwan",
+          "x": 76.5,
+          "y": 45.26
+        },
+        {
+          "name": "大屯山",
+          "map": "taiwan",
+          "x": 15.4,
+          "y": 39.54
+        }
+      ]
+    },
+    {
+      "filename": "KCS03164.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#5a7b90",
+      "thumbhash": "3bYNFYSWeIiPiIeFh1d3dnN/N/iH",
+      "tags": [
+        {
+          "name": "觀音山",
+          "map": "taiwan",
+          "x": 92.33,
+          "y": 55.23
+        },
+        {
+          "name": "大屯山",
+          "map": "taiwan",
+          "x": 56.81,
+          "y": 52.48
+        }
+      ]
+    },
+    {
+      "filename": "KCS03209.jpg",
+      "width": 7747,
+      "height": 2000,
+      "color": "#638188",
+      "thumbhash": "XscNCoSWiHePiHh4mYigegc=",
+      "tags": []
+    },
+    {
+      "filename": "KCS03262.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#57747b",
+      "thumbhash": "W8cRHYh2h4iPiHh3eHeIhHdwdAdH",
+      "tags": []
+    },
+    {
+      "filename": "KCS03309.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#635136",
+      "thumbhash": "EykGJYYVBnuVR1ljmyuohjSYUHQJ",
+      "tags": []
+    },
+    {
+      "filename": "KCS03335.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#626f66",
+      "thumbhash": "GegVFYKHh3h/d3eKh5h3dmhvhsYE",
+      "tags": []
+    },
+    {
+      "filename": "KCS03268.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#525d58",
+      "thumbhash": "1ucNDYJah4h/d4h4iNd4egqMn1C4",
+      "tags": []
+    },
+    {
+      "filename": "KCS03331.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#806f4a",
+      "thumbhash": "WikOHYRKeId/dniKiNd4ekiPefSI",
+      "tags": []
+    },
+    {
+      "filename": "KCS03340.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#63533f",
+      "thumbhash": "1BgOLYZ5mHh/d3h6iLeIdjd/d/JX",
+      "tags": []
+    },
+    {
+      "filename": "KCS03387.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#3e5456",
+      "thumbhash": "k9cRHYZ3d3d/h4h3iEeIc2R1QEUH",
+      "tags": []
+    },
+    {
+      "filename": "KCS03390.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#474e49",
+      "thumbhash": "EvgRHYZ3eHh/iHd8eJiIhXR/R/dX",
+      "tags": []
+    },
+    {
+      "filename": "KCS03410.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#0c2027",
+      "thumbhash": "R9cFFYS3mIiPiYiRh3eJe4iAiAiY",
+      "tags": []
+    },
+    {
+      "filename": "KCS03415.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#1a3137",
+      "thumbhash": "S9cFFYSDh4i1d3dgl7eHl3hwmAeX",
+      "tags": []
+    },
+    {
+      "filename": "KCS03419.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#1b292c",
+      "thumbhash": "iecFDYJbh3dzh3hgibd4enVgNQhk",
+      "tags": []
+    },
+    {
+      "filename": "KCS03426.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#6e7c86",
+      "thumbhash": "XucNDYJZeId/h3d2iHeHc0ZyUDUG",
+      "tags": []
+    },
+    {
+      "filename": "KCS03468.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#9fa5a1",
+      "thumbhash": "KPgNBYCGiHh/iIiJeEiIhTZwmxf2",
+      "tags": []
+    }
+  ]
+}
