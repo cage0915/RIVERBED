@@ -26,6 +26,7 @@ const expectedNames = [
     'rename-photos',
     'save-album-cover',
     'save-folder-order',
+    'save-folder-text',
     'save-page-manager',
     'save-tags',
 ];

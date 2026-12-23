@@ -21,6 +21,7 @@ import { openPhotoRenameDryRun } from "./photo-rename";
 import { openMapManager } from "./map-manager";
 import { initFolderCoverEditors } from "./folder-cover";
 import { openFolderManager } from "./folder-manager";
+import { initFolderTextEditor } from "./folder-text";
 import { openR2Manager } from "./r2-manager";
 import "./photo-fallback";
 
@@ -4503,6 +4504,7 @@ const init = () => {
     initInlineBlockAdder();
     initAlbumMetadataEditor();
     initFolderCoverEditors();
+    initFolderTextEditor();
     const isAlbumPage = !isRootPage() && !isFolderPage() && !isMountainTagIndex(window.location.pathname);
     if (isAlbumPage) {
         document.getElementById('dev-gear-btn')?.remove();

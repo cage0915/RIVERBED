@@ -20,6 +20,7 @@ export const DEV_API_ROUTES = Object.freeze({
     'rename-photos': './src/dev-api/rename-photos.ts',
     'save-album-cover': './src/dev-api/save-album-cover.ts',
     'save-folder-order': './src/dev-api/save-folder-order.ts',
+    'save-folder-text': './src/dev-api/save-folder-text.ts',
     'save-page-manager': './src/dev-api/save-page-manager.ts',
     'save-tags': './src/dev-api/save-tags.ts',
 });
