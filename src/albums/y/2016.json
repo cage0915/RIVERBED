@@ -240,8 +240,15 @@
     },
     {
       "type": "Row",
+      "blockMargin": "3rem",
       "photos": [
         "038.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "IMG_3888.JPG"
       ]
     }
   ],
@@ -548,6 +555,14 @@
       "height": 1232,
       "color": "#7e7c79",
       "thumbhash": "HwgOBYIHVIeLeIZtd1eIdfBleqj3",
+      "tags": []
+    },
+    {
+      "filename": "IMG_3888.JPG",
+      "width": 3000,
+      "height": 2000,
+      "color": "#010101",
+      "thumbhash": "AAgCBYAH+RZ4h3iAf2GYfgd4cIAH",
       "tags": []
     }
   ]

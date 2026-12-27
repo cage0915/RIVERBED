@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "２０１７",
-  "order": 20,
+  "order": 30,
   "cover": {
     "photo": {
       "kind": "local",
@@ -40,13 +40,34 @@
       "type": "Row",
       "blockMargin": "1.5rem",
       "photos": [
+        "2017-06-015.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
         "04.JPG"
       ]
     },
     {
       "type": "Row",
+      "photos": [
+        "2017-06-008.jpg",
+        "2017-06-010.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "石龜溪",
+      "blockMargin": "3rem",
+      "photos": [
+        "2017-06-020.jpg"
+      ]
+    },
+    {
+      "type": "Row",
       "caption": "母校大林國中，不曉得操場是不是也改鋪成現在常見的PU了。",
-      "captionPosition": "center top",
+      "blockMargin": "1.5rem",
       "photos": [
         "05.JPG",
         "06.JPG"
@@ -85,11 +106,43 @@
       "tags": []
     },
     {
+      "filename": "2017-06-015.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#8a858d",
+      "thumbhash": "4gcOFYKGund/iHiKeFZoemiAdwWI",
+      "tags": []
+    },
+    {
       "filename": "04.JPG",
       "width": 1840,
       "height": 1232,
       "color": "#8c8a88",
       "thumbhash": "IggSJYR3d3ePh3hmd0eIeHeAdAdo",
+      "tags": []
+    },
+    {
+      "filename": "2017-06-008.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#61564a",
+      "thumbhash": "lRgSDYJJaIh4eHdwiqhVelM4QEcA",
+      "tags": []
+    },
+    {
+      "filename": "2017-06-010.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#6e6f77",
+      "thumbhash": "3PcRFYJwiIhiiXdseUeXh52Gz0n3",
+      "tags": []
+    },
+    {
+      "filename": "2017-06-020.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#979992",
+      "thumbhash": "JfgRDYJrZndviIh7iFiXdkowu7P2",
       "tags": []
     },
     {

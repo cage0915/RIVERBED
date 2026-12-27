@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 2,
+  "title": "兄弟姐妹",
+  "info": "2016",
+  "publishedAt": "2026-12-27",
+  "order": 20,
+  "cover": {
+    "photo": {
+      "kind": "local",
+      "filename": "DSC05118.JPG"
+    },
+    "zoom": 1,
+    "offset": {
+      "x": 49.9,
+      "y": 100
+    }
+  },
+  "blocks": [
+    {
+      "type": "Text",
+      "blockMargin": "1.5rem",
+      "text": "小黃 小黑黃 理我的小黑 不理我的小黑"
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "DSC05102.JPG",
+        "DSC05105.JPG"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "DSC05112.JPG"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "DSC05113.JPG",
+        "DSC05133.JPG"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "DSC05118.JPG"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "DSC05115.JPG",
+        "DSC05122.JPG"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "DSC05143.JPG",
+        "DSC05179.JPG"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "DSC05148.JPG",
+        "DSC05158.JPG"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "DSC05159.JPG"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "DSC05126.JPG",
+        "DSC05166.JPG"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "DSC05172.JPG",
+        "DSC05173.JPG"
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "filename": "DSC05102.JPG",
+      "width": 3005,
+      "height": 2000,
+      "color": "#8c8177",
+      "thumbhash": "YBgCDYKwonYop4OHZFqIhlDBBCdr",
+      "tags": []
+    },
+    {
+      "filename": "DSC05105.JPG",
+      "width": 3005,
+      "height": 2000,
+      "color": "#837a71",
+      "thumbhash": "XhgGDYJPHXqCloZLaYqWdgiJhZBY",
+      "tags": []
+    },
+    {
+      "filename": "DSC05112.JPG",
+      "width": 3005,
+      "height": 2000,
+      "color": "#958e87",
+      "thumbhash": "YwgGBYDWGqibhnaMgGt3dV9euPSE",
+      "tags": []
+    },
+    {
+      "filename": "DSC05113.JPG",
+      "width": 3005,
+      "height": 2000,
+      "color": "#bbbcbb",
+      "thumbhash": "LvgJFYL1KqSKZoh4domHiQl2hWBn",
+      "tags": []
+    },
+    {
+      "filename": "DSC05133.JPG",
+      "width": 3005,
+      "height": 2000,
+      "color": "#74776d",
+      "thumbhash": "XPgVDYJnh3dwd3iJeJeIdwaKgwF3",
+      "tags": []
+    },
+    {
+      "filename": "DSC05118.JPG",
+      "width": 3005,
+      "height": 2000,
+      "color": "#75736e",
+      "thumbhash": "HAgKDYLxRoc0dYdYmMemeTpegAUX",
+      "tags": []
+    },
+    {
+      "filename": "DSC05115.JPG",
+      "width": 3005,
+      "height": 2000,
+      "color": "#b0afb0",
+      "thumbhash": "6wcGDYDSNa9NdYpukVmXZB+o4XAL",
+      "tags": []
+    },
+    {
+      "filename": "DSC05122.JPG",
+      "width": 3005,
+      "height": 2000,
+      "color": "#7e7d75",
+      "thumbhash": "XggODYKmVYhgd4h0l2mHeKl/thsK",
+      "tags": []
+    },
+    {
+      "filename": "DSC05143.JPG",
+      "width": 3005,
+      "height": 2000,
+      "color": "#797569",
+      "thumbhash": "XAgKDYJbeXeAd4iGd3iId1qvo5Bm",
+      "tags": []
+    },
+    {
+      "filename": "DSC05179.JPG",
+      "width": 3005,
+      "height": 2000,
+      "color": "#5b5f5a",
+      "thumbhash": "F/gFBYLeRneAl3h8cnl3eP5bzQpV",
+      "tags": []
+    },
+    {
+      "filename": "DSC05148.JPG",
+      "width": 3005,
+      "height": 2000,
+      "color": "#726e64",
+      "thumbhash": "WwgSDYKIiXeAd3iGd3d3d1ZngARI",
+      "tags": []
+    },
+    {
+      "filename": "DSC05158.JPG",
+      "width": 3005,
+      "height": 2000,
+      "color": "#5a5e5a",
+      "thumbhash": "FvgVDYKIeHdweHd4d4h4hwmBhQHm",
+      "tags": []
+    },
+    {
+      "filename": "DSC05159.JPG",
+      "width": 3005,
+      "height": 2000,
+      "color": "#62605d",
+      "thumbhash": "FwgWFYKIh3eAeHh3h4d3iFaHQCMI",
+      "tags": []
+    },
+    {
+      "filename": "DSC05126.JPG",
+      "width": 3005,
+      "height": 2000,
+      "color": "#858484",
+      "thumbhash": "4QcKDYL4WHWHeWmMg8hXeaBbCMmF",
+      "tags": []
+    },
+    {
+      "filename": "DSC05166.JPG",
+      "width": 3005,
+      "height": 2000,
+      "color": "#adaeac",
+      "thumbhash": "K/gFDYDXB6iVdoeJgmtohpMvD6TA",
+      "tags": []
+    },
+    {
+      "filename": "DSC05172.JPG",
+      "width": 3005,
+      "height": 2000,
+      "color": "#8a897c",
+      "thumbhash": "YQgKDYCnSZeQd3iUZDmIY758rwVM",
+      "tags": []
+    },
+    {
+      "filename": "DSC05173.JPG",
+      "width": 3005,
+      "height": 2000,
+      "color": "#7b7b74",
+      "thumbhash": "HvgFDYK4lGmGh3iPpIZpc6t8r/eM",
+      "tags": []
+    }
+  ]
+}
