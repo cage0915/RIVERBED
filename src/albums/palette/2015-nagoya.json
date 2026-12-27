@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 2,
+  "title": "名古屋",
+  "info": "2015.8",
+  "publishedAt": "2026-12-27",
+  "order": 20,
+  "cover": {
+    "photo": {
+      "kind": "local",
+      "filename": "2015-12-010.jpg"
+    },
+    "zoom": 1,
+    "offset": {
+      "x": 51.2,
+      "y": 33.3
+    }
+  },
+  "blocks": [
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "2015-10-033.jpg",
+        "2015-10-034.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "2015-12-010.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "2015-12-011.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "2015-12-014.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "2015-12-020.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "2015-12-007.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "2015-12-032.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "2015-12-022.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        {
+          "column": [
+            "2015-12-033.jpg",
+            "2015-12-026.jpg"
+          ]
+        }
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "filename": "2015-10-033.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#9ea29d",
+      "thumbhash": "J/gJHYSXe2hvZ3eWlpdmiCtgwwRF",
+      "tags": []
+    },
+    {
+      "filename": "2015-10-034.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#b4a39a",
+      "thumbhash": "qSgSFYZmd3h6d4iPiIeJhIlwiQjn",
+      "tags": []
+    },
+    {
+      "filename": "2015-12-010.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#59645d",
+      "thumbhash": "F+gJDYJ4Z3hjd5dgmXmXWqSZ8GKo",
+      "tags": []
+    },
+    {
+      "filename": "2015-12-011.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#66766a",
+      "thumbhash": "G+gJHYJBaHhtZodZiLdmf3Z4gEb0",
+      "tags": []
+    },
+    {
+      "filename": "2015-12-014.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#a0a8a1",
+      "thumbhash": "KOgRFYRXiHiPd3d7iWiHhWWgfPeH",
+      "tags": []
+    },
+    {
+      "filename": "2015-12-020.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#4e5457",
+      "thumbhash": "1PcJBYIDmoh2lZh9pbdGeqz6v5/I",
+      "tags": []
+    },
+    {
+      "filename": "2015-12-007.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#647765",
+      "thumbhash": "WtgNHYJsd3jFeIirefd5mHWQBrhf",
+      "tags": []
+    },
+    {
+      "filename": "2015-12-032.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#7f867f",
+      "thumbhash": "IPgRFYJmeHh9eIePd7h4iGaAOfp5",
+      "tags": []
+    },
+    {
+      "filename": "2015-12-022.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#767d7f",
+      "thumbhash": "3vcNBYJmeHdPh3iNiKiJmFwwefaG",
+      "tags": []
+    },
+    {
+      "filename": "2015-12-033.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#85908b",
+      "thumbhash": "4ucNFYJEd3hfd4h9eMd4l2hwOPXU",
+      "tags": []
+    },
+    {
+      "filename": "2015-12-026.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#474546",
+      "thumbhash": "EQgKBYAmiIhziIaAe4Z3elmfZuAX",
+      "tags": []
+    }
+  ]
+}

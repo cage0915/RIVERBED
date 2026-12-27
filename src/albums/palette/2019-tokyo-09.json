@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 2,
+  "title": "東京",
+  "info": "2019.9",
+  "publishedAt": "2026-12-27",
+  "order": 50,
+  "cover": {
+    "photo": {
+      "kind": "local",
+      "filename": "201909242018040.jpg"
+    },
+    "zoom": 1,
+    "offset": {
+      "x": 50.7,
+      "y": 39.4
+    }
+  },
+  "blocks": [
+    {
+      "type": "Row",
+      "photos": [
+        "201909200850370.jpg",
+        "201909200851130.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "201909201136160.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "201909201232140.jpg",
+        "201909201239220.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "201909201305130.jpg",
+        "201909201134450.jpg"
+      ]
+    },
+    {
+      "type": "PhotoCarousel",
+      "blockMargin": "3rem",
+      "photos": [
+        "201909211538050.jpg",
+        "201909211538221.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "201909221121230.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "201909221140510.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "201909221145240.jpg",
+        "201909221155140.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        {
+          "column": [
+            "201909221202260.jpg",
+            "201909221204540.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "201909221205570.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "201909221256070.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "201909221357380.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "201909230851370.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "201909231554160.jpg"
+      ]
+    },
+    {
+      "type": "PhotoCarousel",
+      "blockMargin": "3rem",
+      "photos": [
+        "201909241115350.jpg",
+        "201909241102200.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "201909241029090.jpg",
+        "201909241058410.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        {
+          "column": [
+            "201909241136170.jpg",
+            "201909241142580.jpg"
+          ]
+        },
+        "201909241218090.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "201909241953180.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "201909242014211.jpg",
+        "201909242016170.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        {
+          "column": [
+            "201909242018040.jpg",
+            "201909212302380.jpg"
+          ]
+        }
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "filename": "201909200850370.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#8c9aa1",
+      "thumbhash": "pecNHYSJmYlviIiDeKh3mYuQyQia",
+      "tags": []
+    },
+    {
+      "filename": "201909200851130.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#98a0aa",
+      "thumbhash": "qOcJBYD4aOd3iIeKeHqIjAh7iOCH",
+      "tags": []
+    },
+    {
+      "filename": "201909201136160.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#4a779b",
+      "thumbhash": "HaYJJYJgeId2hniCeKiXg3eAmwi6",
+      "tags": []
+    },
+    {
+      "filename": "201909201232140.jpg",
+      "width": 2995,
+      "height": 2000,
+      "color": "#524535",
+      "thumbhash": "kRgGFYIGfu2MqLiEiFeHiFZwZgSH",
+      "tags": []
+    },
+    {
+      "filename": "201909201239220.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#413930",
+      "thumbhash": "ThgKFYQJd3eUZIhzVqjIdQWTV1B5",
+      "tags": []
+    },
+    {
+      "filename": "201909201305130.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#53473d",
+      "thumbhash": "URgKDYKPZ4h0ZWebiFd3ieqPO/jH",
+      "tags": []
+    },
+    {
+      "filename": "201909201134450.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#958772",
+      "thumbhash": "4RgGDYBednjAd4eFeKeFXHdvufe2",
+      "tags": []
+    },
+    {
+      "filename": "201909211538050.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#6c686a",
+      "thumbhash": "GggKDYKHh4h/iIiGd3d4eFaAR1BZ",
+      "tags": []
+    },
+    {
+      "filename": "201909211538221.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#666060",
+      "thumbhash": "GAgKDYKHh5h/iHh3eHh4dmWQCVFb",
+      "tags": []
+    },
+    {
+      "filename": "201909221121230.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#343d2b",
+      "thumbhash": "TegFDYIPyFh7dYmYiGiXd1+JRx92",
+      "tags": []
+    },
+    {
+      "filename": "201909221140510.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#374732",
+      "thumbhash": "TugJDYIktmeQeYeNeEZ4eVV/hgxY",
+      "tags": []
+    },
+    {
+      "filename": "201909221145240.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#353c2e",
+      "thumbhash": "TfgJDYIZpXlvdYlWeIeHiQmPNAyW",
+      "tags": []
+    },
+    {
+      "filename": "201909221155140.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#455f0e",
+      "thumbhash": "D8oFHYABZodohnaRaIlphweFU0/Z",
+      "tags": []
+    },
+    {
+      "filename": "201909221202260.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#5c6950",
+      "thumbhash": "l+gRFYB2VYZ/Z3Z6hXdoiSuS4AXt",
+      "tags": []
+    },
+    {
+      "filename": "201909221204540.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#758276",
+      "thumbhash": "HugVHYS1d4d/iHd3h5eHiDZQYwVm",
+      "tags": []
+    },
+    {
+      "filename": "201909221205570.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#7e8890",
+      "thumbhash": "oecRHYR7Z4e9eHigdml5iIdweQaW",
+      "tags": []
+    },
+    {
+      "filename": "201909221256070.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#6a6860",
+      "thumbhash": "WQgODYJkZXh/aYl6eqd2dleJMJMH",
+      "tags": []
+    },
+    {
+      "filename": "201909221357380.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#626662",
+      "thumbhash": "GPgJDYIwaGh2qJZkmoZ1d1eOfwRm",
+      "tags": []
+    },
+    {
+      "filename": "201909230851370.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#444739",
+      "thumbhash": "UPgJDYALd5l4hXh6iUeIjT9/B3O3",
+      "tags": []
+    },
+    {
+      "filename": "201909231554160.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#6f7379",
+      "thumbhash": "nfcFDYJmZ2iwOod3eWeJkaqfyfx6",
+      "tags": []
+    },
+    {
+      "filename": "201909241115350.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#99a09f",
+      "thumbhash": "5/cJFYKHiHh/d3eLh0d3eXiAogcn",
+      "tags": []
+    },
+    {
+      "filename": "201909241102200.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#9da9af",
+      "thumbhash": "qecJDYJ3d3d/iHeLiWiIhLiFgEwI",
+      "tags": []
+    },
+    {
+      "filename": "201909241029090.jpg",
+      "width": 2000,
+      "height": 2994,
+      "color": "#8bb7db",
+      "thumbhash": "LKYFHQTUJ1CUunhniHW2ZnVgSwfG",
+      "tags": []
+    },
+    {
+      "filename": "201909241058410.jpg",
+      "width": 2000,
+      "height": 2994,
+      "color": "#b9c0a4",
+      "thumbhash": "7PgFJQT/GIKESoZ3hmmHmIaQhQlJ",
+      "tags": []
+    },
+    {
+      "filename": "201909241136170.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#989c99",
+      "thumbhash": "JvgNDYJKd3aPdneIiWeIeflh9D8T",
+      "tags": []
+    },
+    {
+      "filename": "201909241142580.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#929786",
+      "thumbhash": "Y/gJDYIQqHp8dXp/iEiHmZW08Kyo",
+      "tags": []
+    },
+    {
+      "filename": "201909241218090.jpg",
+      "width": 2000,
+      "height": 2994,
+      "color": "#909ba0",
+      "thumbhash": "pucNFQJZeZ+HlohXh3hoh7VwYQk4",
+      "tags": []
+    },
+    {
+      "filename": "201909241953180.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#0e0c0a",
+      "thumbhash": "AwgGDYJHiGZweoiLdmeHiHeAegao",
+      "tags": []
+    },
+    {
+      "filename": "201909242014211.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#391e0e",
+      "thumbhash": "yDgGDYIgWHmUhnd3eIh4dgOhNhBq",
+      "tags": []
+    },
+    {
+      "filename": "201909242016170.jpg",
+      "width": 1336,
+      "height": 2000,
+      "color": "#190e0a",
+      "thumbhash": "RBgGDQQHt5N4eKd4iHWpeCaAaAN5",
+      "tags": []
+    },
+    {
+      "filename": "201909242018040.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#270f09",
+      "thumbhash": "hSgGHYgnl3iAeIl5iXaHhlhwiQWX",
+      "tags": []
+    },
+    {
+      "filename": "201909212302380.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#020202",
+      "thumbhash": "wPcBBYAI5iqHeIdwn4F3jvd3f3/3",
+      "tags": []
+    }
+  ]
+}

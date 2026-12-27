@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 2,
+  "title": "Malaysia",
+  "info": "2018.2",
+  "publishedAt": "2026-12-27",
+  "order": 40,
+  "cover": {
+    "photo": {
+      "kind": "local",
+      "filename": "2018-03-005.jpg"
+    },
+    "zoom": 1,
+    "offset": {
+      "x": 50,
+      "y": 50
+    }
+  },
+  "blocks": [
+    {
+      "type": "Row",
+      "caption": "日頭赤炎炎，四季如夏的國家。",
+      "captionPosition": "left bottom",
+      "blockMargin": "1.5rem",
+      "photos": [
+        {
+          "column": [
+            "2018-03-009.jpg",
+            "2018-03-005.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "2018-03-001.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "2018-03-010.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "2018-04-001.jpg",
+        "2018-04-005.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "2018-04-004.jpg",
+        "2018-04-007.jpg",
+        "2018-04-008.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "2018-04-009.jpg"
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "filename": "2018-03-009.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#a7bed5",
+      "thumbhash": "79YFFYQod4dsdYhviJiYg2Z/evaX",
+      "tags": []
+    },
+    {
+      "filename": "2018-03-005.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#9f989a",
+      "thumbhash": "JggKFYQLhnaod3ivikeIVZqQkwhK",
+      "tags": []
+    },
+    {
+      "filename": "2018-03-001.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#6c6658",
+      "thumbhash": "mQgOFYB5iWdweId1d4iIiHiRoF4v",
+      "tags": []
+    },
+    {
+      "filename": "2018-03-010.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#b2b4ad",
+      "thumbhash": "LPgJHYJqo1jPeYhIt0ZZeoxwiVVf",
+      "tags": []
+    },
+    {
+      "filename": "2018-04-001.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#637891",
+      "thumbhash": "3tYJLYgFeKiEineGeVhndXdweAeH",
+      "tags": []
+    },
+    {
+      "filename": "2018-04-005.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#6c7a7d",
+      "thumbhash": "necJFYRAinpaamWwWZZ5Vm2w6QVb",
+      "tags": []
+    },
+    {
+      "filename": "2018-04-004.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#8b807a",
+      "thumbhash": "YBgOFYQLpoarV3mdmleGeoRwhQdZ",
+      "tags": []
+    },
+    {
+      "filename": "2018-04-007.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#7b6960",
+      "thumbhash": "mygKFYJkh1hyh4eQaFeGZ3R/Q9UG",
+      "tags": []
+    },
+    {
+      "filename": "2018-04-008.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#8a8083",
+      "thumbhash": "IRgKDYQ3mHjOeYePl5dmZ4iggwdq",
+      "tags": []
+    },
+    {
+      "filename": "2018-04-009.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#84878e",
+      "thumbhash": "ovcRDYJzh3d/hoeod2eZenqglwer",
+      "tags": []
+    }
+  ]
+}

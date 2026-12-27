@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 2,
+  "title": "東京",
+  "info": "2019.12",
+  "publishedAt": "2026-12-27",
+  "order": 60,
+  "cover": {
+    "photo": {
+      "kind": "local",
+      "filename": "201912090836030.jpg"
+    },
+    "zoom": 1,
+    "offset": {
+      "x": 50.5,
+      "y": 86.9
+    }
+  },
+  "blocks": [
+    {
+      "type": "Row",
+      "photos": [
+        "201912080511180.jpg",
+        "201912080543481.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "201912080548150.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "201912080611150.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        {
+          "column": [
+            "201912081201460.jpg",
+            "201912081156190.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "201912081149190.jpg",
+        "201912081149540.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "201912090836030.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "201912091147370.jpg",
+        "201912091140360.jpg",
+        "201912091239050.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "201912081608120.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "201912081604560.jpg",
+        "201912081612160.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "201912081616200.jpg"
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "filename": "201912080511180.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#111a28",
+      "thumbhash": "R+cFDYI3eGhqdniAeJiHh0mRjzH4",
+      "tags": []
+    },
+    {
+      "filename": "201912080543481.jpg",
+      "width": 2000,
+      "height": 2995,
+      "color": "#62727c",
+      "thumbhash": "XOcFJQaoR5WFCXe3iHOnWEeAegKo",
+      "tags": []
+    },
+    {
+      "filename": "201912080548150.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#5e7c8e",
+      "thumbhash": "3sYNLYh4eHePeIiBiJh3iYhwhweH",
+      "tags": []
+    },
+    {
+      "filename": "201912080611150.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#7b795f",
+      "thumbhash": "3AgKVYpLVXdGmIigeLdnh2dwcwc3",
+      "tags": []
+    },
+    {
+      "filename": "201912081201460.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#50300a",
+      "thumbhash": "izkKHYJ1d3d3iIiQiJh3V3ZoYGgG",
+      "tags": []
+    },
+    {
+      "filename": "201912081156190.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#6d4e15",
+      "thumbhash": "UToKHYKPfJmLqamnmamIdg0ocsA0",
+      "tags": []
+    },
+    {
+      "filename": "201912081149190.jpg",
+      "width": 2995,
+      "height": 2000,
+      "color": "#584713",
+      "thumbhash": "zykOHYBZeHafdneJdphoiVifR/Yf",
+      "tags": []
+    },
+    {
+      "filename": "201912081149540.jpg",
+      "width": 2995,
+      "height": 2000,
+      "color": "#6c6239",
+      "thumbhash": "VRkOLYSQdWiXhZVpmHeIhyt/9fA1",
+      "tags": []
+    },
+    {
+      "filename": "201912090836030.jpg",
+      "width": 2995,
+      "height": 2000,
+      "color": "#816838",
+      "thumbhash": "2DkOJYJoaGePh3iElUlneAd4g5A3",
+      "tags": []
+    },
+    {
+      "filename": "201912091147370.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#b85a18",
+      "thumbhash": "WLsKHYxvZ3mZeYd3iJiIek+ZBpd4",
+      "tags": []
+    },
+    {
+      "filename": "201912091140360.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#7c6526",
+      "thumbhash": "VioKJYqNd4qPZ4iYd4dnelZrcPk3",
+      "tags": []
+    },
+    {
+      "filename": "201912091239050.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#506148",
+      "thumbhash": "lNgJDYKgg4Zvh4dphpZ4iHuoAN/V",
+      "tags": []
+    },
+    {
+      "filename": "201912081608120.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#241c1b",
+      "thumbhash": "BwgGDYI4pXuPl2epd4aIiy+2vtT5",
+      "tags": [
+        {
+          "name": "富士山",
+          "map": "japan",
+          "x": 7.87,
+          "y": 9.42
+        }
+      ]
+    },
+    {
+      "filename": "201912081604560.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#1d1e23",
+      "thumbhash": "yPcFDYJololomHeAZHW3jIhwhghH",
+      "tags": []
+    },
+    {
+      "filename": "201912081612160.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#181210",
+      "thumbhash": "BQgGDYJ3d3qShneAeWiGilaAZAMp",
+      "tags": []
+    },
+    {
+      "filename": "201912081616200.jpg",
+      "width": 2994,
+      "height": 2000,
+      "color": "#0c0806",
+      "thumbhash": "AggCDYI3xydwiYaCebZ2iAiChSBY",
+      "tags": []
+    }
+  ]
+}

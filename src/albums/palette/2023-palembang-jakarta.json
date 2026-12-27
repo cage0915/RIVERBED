@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 2,
+  "title": "Palembang. Jakarta",
+  "info": "2023.11",
+  "publishedAt": "2026-12-27",
+  "order": 70,
+  "cover": {
+    "photo": {
+      "kind": "local",
+      "filename": "KCS231129_1556_35255.jpg"
+    },
+    "zoom": 1,
+    "offset": {
+      "x": 49.8,
+      "y": 32.6
+    }
+  },
+  "blocks": [
+    {
+      "type": "PhotoCarousel",
+      "blockMargin": "5rem",
+      "photos": [
+        "2023-1125-0949-57.935.jpg",
+        "2023-1125-0952-53.957.jpg",
+        "2023-1128-0847-46.856.jpg"
+      ]
+    },
+    {
+      "type": "Text",
+      "align": "left",
+      "size": "title",
+      "blockMargin": "1.5rem",
+      "text": "Palembang"
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS231126_1349_51316.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS231126_1637_35678.jpg",
+        "KCS231129_0941_46598.jpg",
+        "KCS231126_1414_21307.jpg"
+      ]
+    },
+    {
+      "type": "PhotoCarousel",
+      "blockMargin": "5rem",
+      "photos": [
+        "KCS231126_1521_16054.jpg",
+        "KCS231126_1520_41987.jpg"
+      ]
+    },
+    {
+      "type": "Text",
+      "align": "left",
+      "size": "title",
+      "blockMargin": "1.5rem",
+      "text": "Jakarta"
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS231129_1548_19106.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS231128_1612_38477.jpg",
+        "KCS231128_1621_42028拷貝.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS231129_1343_02220.jpg",
+        "KCS231129_1354_46529.jpg",
+        "KCS231129_1358_59972.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS231129_1438_36614.jpg",
+        "KCS231129_1440_39941.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS231129_1605_45556.jpg",
+        "KCS231129_1613_30974.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "blockMargin": "3rem",
+      "photos": [
+        "KCS231129_1619_49949.jpg",
+        "KCS231129_1652_15657.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS231129_1556_35255.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "photos": [
+        "KCS231129_1556_53117.jpg"
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "filename": "2023-1125-0949-57.935.jpg",
+      "width": 2250,
+      "height": 3000,
+      "color": "#687992",
+      "thumbhash": "39YJFQifiJ+WpnZ3eIeIeDLBfxP6",
+      "tags": []
+    },
+    {
+      "filename": "2023-1125-0952-53.957.jpg",
+      "width": 3000,
+      "height": 2250,
+      "color": "#7183a3",
+      "thumbhash": "odYNHYpzd4dvh3iomHh3iN9G9H1G",
+      "tags": []
+    },
+    {
+      "filename": "2023-1128-0847-46.856.jpg",
+      "width": 3000,
+      "height": 2250,
+      "color": "#6585a5",
+      "thumbhash": "ocYNLYaHh4iPiIeHd4iIhneQZgdZ",
+      "tags": []
+    },
+    {
+      "filename": "KCS231126_1349_51316.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#9d9684",
+      "thumbhash": "pAgODYJymJdgd3ekiGh5dy84mARF",
+      "tags": []
+    },
+    {
+      "filename": "KCS231126_1637_35678.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#826e61",
+      "thumbhash": "nCgSDYKgh2hrdniImIeIiClj8Acj",
+      "tags": []
+    },
+    {
+      "filename": "KCS231129_0941_46598.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#8a8c88",
+      "thumbhash": "IvgJFYJwu2i/Zoh5d2WHmQiGgmAn",
+      "tags": []
+    },
+    {
+      "filename": "KCS231126_1414_21307.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#524d39",
+      "thumbhash": "kggKDYKPd4eJZmeZZ4d3mV939k+m",
+      "tags": []
+    },
+    {
+      "filename": "KCS231126_1521_16054.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#9ca19f",
+      "thumbhash": "5/cJFYJph3d/eIh9eXd4hHdwegin",
+      "tags": []
+    },
+    {
+      "filename": "KCS231126_1520_41987.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#9da09c",
+      "thumbhash": "J/gNDYJ6h3hsiIiPh2eJZneQZQdI",
+      "tags": []
+    },
+    {
+      "filename": "KCS231129_1548_19106.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#6f7f80",
+      "thumbhash": "nucNHYgGV5h7dHaGiZeIlsdwowpX",
+      "tags": []
+    },
+    {
+      "filename": "KCS231128_1612_38477.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#9f8e7c",
+      "thumbhash": "4ygSJYi/enl3h4iJZ2iIiKBqCLyF",
+      "tags": []
+    },
+    {
+      "filename": "KCS231128_1621_42028拷貝.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#858885",
+      "thumbhash": "IfgJDYBnNnKPWHaGd3h4eGRwEwgF",
+      "tags": []
+    },
+    {
+      "filename": "KCS231129_1343_02220.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#837666",
+      "thumbhash": "nRgGDYIgM5qljoectHmGZmz/l/lb",
+      "tags": []
+    },
+    {
+      "filename": "KCS231129_1354_46529.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#927d66",
+      "thumbhash": "HykGFYRDj2bCiYa+M4Z7lgWKc8Ao",
+      "tags": []
+    },
+    {
+      "filename": "KCS231129_1358_59972.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#93795e",
+      "thumbhash": "HjkGFYIEW4iqe4iUhHWJhAmawNBa",
+      "tags": []
+    },
+    {
+      "filename": "KCS231129_1438_36614.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#587b35",
+      "thumbhash": "lrkJFYJqWnmvlod4dZd3iAmDQ7+3",
+      "tags": []
+    },
+    {
+      "filename": "KCS231129_1440_39941.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#516339",
+      "thumbhash": "FNkFDYKIj4x2pWlWd2qbU1qPeQY0",
+      "tags": []
+    },
+    {
+      "filename": "KCS231129_1605_45556.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#4b5439",
+      "thumbhash": "kugJDYAGypmYhXeDfYV4dhn8SxAV",
+      "tags": []
+    },
+    {
+      "filename": "KCS231129_1613_30974.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#719020",
+      "thumbhash": "2MoFFYKVo6lvi3hWeHhphjJvvBAI",
+      "tags": []
+    },
+    {
+      "filename": "KCS231129_1619_49949.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#4b5747",
+      "thumbhash": "U+gFDYD6p0b6nofTxRhGaiiA2w3o",
+      "tags": []
+    },
+    {
+      "filename": "KCS231129_1652_15657.jpg",
+      "width": 2000,
+      "height": 3000,
+      "color": "#5e7474",
+      "thumbhash": "m9cJFQSoiG96iWn3OHtJSEdwcAU3",
+      "tags": []
+    },
+    {
+      "filename": "KCS231129_1556_35255.jpg",
+      "width": 3000,
+      "height": 2000,
+      "color": "#84a5ad",
+      "thumbhash": "J7cNJYh3eId6eIdwh6h4eGdwdwd3",
+      "tags": []
+    },
+    {
+      "filename": "KCS231129_1556_53117.jpg",
+      "width": 2000,
+      "height": 3000,
+      "color": "#80a2aa",
+      "thumbhash": "JrcNLQh3eId4B3e4h4aHd2dwdwZ3",
+      "tags": []
+    }
+  ]
+}
