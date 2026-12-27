@@ -38,9 +38,18 @@
     },
     {
       "type": "Row",
-      "blockMargin": "1.5rem",
+      "blockMargin": "3rem",
       "photos": [
         "2017-06-015.jpg"
+      ]
+    },
+    {
+      "type": "Row",
+      "caption": "暑假學到一件事：出去玩要擦防曬乳",
+      "captionPosition": "left bottom",
+      "blockMargin": "3rem",
+      "photos": [
+        "2017-06-014.jpg"
       ]
     },
     {
@@ -111,6 +120,14 @@
       "height": 1232,
       "color": "#8a858d",
       "thumbhash": "4gcOFYKGund/iHiKeFZoemiAdwWI",
+      "tags": []
+    },
+    {
+      "filename": "2017-06-014.jpg",
+      "width": 1840,
+      "height": 1232,
+      "color": "#708db2",
+      "thumbhash": "Y8YFFYJAR3hWeoY0lyeUeqB6BZtY",
       "tags": []
     },
     {
